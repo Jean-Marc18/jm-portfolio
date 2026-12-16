@@ -1,0 +1,77 @@
+# Maedow Flow · MF-004 : rien ne fusionne sans ces deux jobs au vert.
+#
+# Le job `verify` exécute les scripts que le projet déclare (lint, typecheck,
+# test, build), et saute ceux qui n'existent pas encore : le même fichier sert
+# du projet vide au projet mûr. Le job `secrets` cherche des secrets dans les
+# commits de la pull request (MF-006).
+#
+# Les noms `verify` et `secrets` sont ceux qu'exige le ruleset de /flow proteger.
+# Les renommer ici impose de les renommer là-bas.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Le portfolio n'a pas de lockfile à la racine : le site (web/) et le
+      # studio Sanity (studio/) ont chacun le leur.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            studio/package-lock.json
+
+      - name: Installation
+        run: |
+          npm ci --prefix web
+          npm ci --prefix studio
+
+      # Le lint de web/ appelle `next lint`, que Next.js 16 a retiré : il revient
+      # ici quand le script passe à la CLI d'ESLint.
+
+      # Un build qui réclame des variables d'environnement les reçoit ici, depuis
+      # les secrets du dépôt GitHub, jamais en clair dans ce fichier. Les deux
+      # builds vérifient aussi le typage.
+      - name: Build du site
+        run: npm run build
+
+      - name: Build du studio
+        run: npm run build:studio
+
+      # MF-018 : un projet qui a un DESIGN.md le voit contrôlé à chaque pull
+      # request, le format du fichier puis les couleurs du code. L'outil de
+      # Google Labs est épinglé : son format est encore en version alpha.
+      - name: Design
+        if: hashFiles('DESIGN.md') != ''
+        run: |
+          npx --yes @google/design.md@0.5.0 lint DESIGN.md
+          node .github/scripts/design.mjs
+
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          extra_args: --results=verified,unknown

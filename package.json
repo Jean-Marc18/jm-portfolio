@@ -7,6 +7,8 @@
     "dev:studio": "npm --prefix studio run dev",
     "build": "npm --prefix web run build",
     "build:studio": "npm --prefix studio run build",
-    "typegen": "npm --prefix studio run typegen"
+    "typegen": "npm --prefix studio run typegen",
+    "verify": "npm run build && npm run build:studio",
+    "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   }
 }
