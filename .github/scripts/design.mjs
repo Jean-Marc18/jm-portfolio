@@ -14,6 +14,11 @@
  * tokens (variables CSS, thème Tailwind) doit bien les écrire une fois. Qu'un
  * écran emploie le token plutôt que sa valeur, c'est la revue qui le voit.
  *
+ * Une transparence d'une couleur de la palette passe aussi : rgba(0, 245, 138,
+ * 0.2), rgb(0 245 138 / 20%), hsla(…) ou #00f58a33 ne sont que #00f58a moins
+ * opaque. Le script le calcule pour l'hexadécimal, rgb() et hsl() ; une autre
+ * notation (oklch()…) doit être écrite telle que DESIGN.md la déclare.
+ *
  * Une exception se déclare sur la ligne, ou sur la ligne juste au-dessus, avec
  * sa raison : `design-exception: logo de la marque partenaire`. Sans raison,
  * elle est refusée : une exception muette ne se relit pas.
@@ -59,6 +64,55 @@ export function normaliser(couleur) {
   return valeur.replace(/\s*([(),/])\s*/g, "$1").replace(/\s+/g, " ");
 }
 
+/** Un canal rgb() : un nombre de 0 à 255, ou un pourcentage. */
+function canalRgb(texte) {
+  const m = texte.match(/^(-?[\d.]+)(%?)$/);
+  if (!m) return null;
+  const valeur = m[2] ? (Number(m[1]) * 255) / 100 : Number(m[1]);
+  return Number.isFinite(valeur) ? Math.round(Math.min(255, Math.max(0, valeur))) : null;
+}
+
+/** Une teinte hsl() en degrés, l'unité facultative. */
+function teinte(texte) {
+  const m = texte.match(/^(-?[\d.]+)(deg)?$/);
+  return m && Number.isFinite(Number(m[1])) ? ((Number(m[1]) % 360) + 360) % 360 : null;
+}
+
+/** Une saturation ou une luminosité hsl(), ramenée entre 0 et 1. */
+function part(texte) {
+  const m = texte.match(/^([\d.]+)%?$/);
+  return m && Number.isFinite(Number(m[1])) ? Math.min(1, Math.max(0, Number(m[1]) / 100)) : null;
+}
+
+/**
+ * La couleur opaque d'une couleur, en hexadécimal sur 6 chiffres, sa
+ * transparence retirée : rgba(0, 245, 138, 0.2) donne #00f58a. Null pour une
+ * notation que le script ne calcule pas, ou une valeur qu'il ne sait pas lire.
+ */
+export function opaque(couleur) {
+  const valeur = couleur.trim().toLowerCase();
+  if (valeur.startsWith("#")) {
+    let hex = valeur.slice(1);
+    if (hex.length <= 4) hex = [...hex].map((c) => c + c).join("");
+    return /^[0-9a-f]{6}([0-9a-f]{2})?$/.test(hex) ? `#${hex.slice(0, 6)}` : null;
+  }
+  const m = valeur.match(/^(rgba?|hsla?)\(([^()]*)\)$/);
+  if (!m) return null;
+  // Virgules ou espaces ; la transparence vient en quatrième, ou après « / ».
+  const parties = m[2].split("/")[0].split(/[\s,]+/).filter(Boolean).slice(0, 3);
+  if (parties.length !== 3) return null;
+  let rgb;
+  if (m[1].startsWith("rgb")) rgb = parties.map(canalRgb);
+  else {
+    const [h, s, l] = [teinte(parties[0]), part(parties[1]), part(parties[2])];
+    if ([h, s, l].includes(null)) return null;
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    rgb = [0, 8, 4].map((n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))));
+  }
+  return rgb.includes(null) ? null : `#${rgb.map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+}
+
 /** Les couleurs littérales d'un texte, telles qu'écrites. */
 function couleursLitterales(texte) {
   const fonctions = (texte.match(FONCTION) ?? []).filter((f) => /\(\s*[-+.\d]/.test(f));
@@ -78,9 +132,12 @@ export function paletteDe(design) {
 export function constater(texte, palette) {
   const lignes = texte.split(/\r?\n/);
   const ecarts = [];
+  // Les couleurs opaques de la palette, quelle que soit leur notation.
+  const bases = new Set([...palette].map(opaque).filter(Boolean));
+  const admise = (c) => palette.has(normaliser(c)) || bases.has(opaque(c));
   lignes.forEach((ligne, i) => {
     const trouvees = [
-      ...couleursLitterales(ligne).filter((c) => !palette.has(normaliser(c))).map((c) => ({ valeur: c, motif: "absente de DESIGN.md" })),
+      ...couleursLitterales(ligne).filter((c) => !admise(c)).map((c) => ({ valeur: c, motif: "absente de DESIGN.md" })),
       ...(ligne.match(TAILWIND) ?? []).map((c) => ({ valeur: c, motif: "palette par défaut de Tailwind, hors DESIGN.md" })),
     ];
     if (!trouvees.length) return;
