@@ -24,6 +24,7 @@
 
 /* ── La bande du haut ── */
 .site-band {
+  position: relative;
   display: flex;
   align-items: center;
   height: 30px;
@@ -36,6 +37,36 @@
   display: flex;
   flex: none;
   white-space: nowrap;
+}
+/* Le bouton qui arrête et relance le défilement de la bande et des tuiles,
+   au bord droit de la bande. Rien ne défile en mouvement réduit : il disparaît. */
+.site-band__toggle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: var(--color-accent-lavender);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+.site-band__toggle:focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: -3px;
+}
+.site-band__toggle svg {
+  width: 12px;
+  height: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-band__toggle {
+    display: none;
+  }
 }
 .site-band__track span {
   padding: 0 var(--space-lg);
@@ -87,6 +118,12 @@
 .flip-pill[aria-current="page"] .flip-pill__back {
   opacity: 1;
   transform: none;
+}
+/* La page en cours : soulignée, pour qu'elle se reconnaisse sans la couleur */
+.flip-pill[aria-current="page"] .flip-pill__back {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 .flip-pill:focus-visible {
   outline: 3px solid var(--color-accent-violet);
@@ -335,7 +372,6 @@
   }
   .site-nav .flip-pill__front,
   .site-nav .flip-pill__back {
-    min-height: 36px;
     padding: 0 12px;
   }
   .site-logo {

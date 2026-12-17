@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import FlipPill, { type Face } from "@/components/ui/FlipPill";
 import { routePaths } from "@/constants";
 import { useSiteContent } from "@/lib/content/SiteContentContext";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { useMarqueePaused } from "@/lib/motion/marquee";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /** L'ordre des couleurs des tuiles, celui de l'écran approuvé. */
@@ -22,6 +23,8 @@ const SiteFooter = () => {
   const { t } = useLanguage();
   const { settings } = useSiteContent();
   const tilesRef = useRef<HTMLDivElement>(null);
+  const loopRef = useRef<gsap.core.Tween | null>(null);
+  const paused = useMarqueePaused();
   const cvIsRemote = /^https?:\/\//.test(settings.cvUrl);
 
   useGSAP(
@@ -29,6 +32,7 @@ const SiteFooter = () => {
       const row = tilesRef.current;
       if (!row || prefersReducedMotion()) return;
       const loop = gsap.to(row, { xPercent: -50, repeat: -1, duration: 28, ease: "none" });
+      loopRef.current = loop;
       ScrollTrigger.create({
         trigger: row,
         start: "top bottom",
@@ -38,6 +42,12 @@ const SiteFooter = () => {
     },
     { scope: tilesRef },
   );
+
+  // Le bouton de la bande arrête aussi les tuiles.
+  useEffect(() => {
+    if (paused) loopRef.current?.pause();
+    else loopRef.current?.play();
+  }, [paused]);
 
   return (
     <footer className="site-footer">

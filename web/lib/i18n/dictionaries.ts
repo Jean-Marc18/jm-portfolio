@@ -11,6 +11,8 @@ export const dictionaries = {
       menu: "Menu",
       main: "Navigation principale",
       switchLanguage: "Afficher le site en anglais",
+      marqueePause: "Arrêter le défilement",
+      marqueePlay: "Relancer le défilement",
       available: "Disponible pour de nouveaux projets",
     },
     hero: {
@@ -695,6 +697,8 @@ export const dictionaries = {
       menu: "Menu",
       main: "Main navigation",
       switchLanguage: "View the site in French",
+      marqueePause: "Stop the scrolling text",
+      marqueePlay: "Restart the scrolling text",
       available: "Available for new projects",
     },
     hero: {
