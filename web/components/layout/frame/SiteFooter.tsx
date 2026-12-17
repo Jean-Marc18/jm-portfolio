@@ -69,7 +69,7 @@ const SiteFooter = () => {
         </FlipPill>
       </div>
 
-      <ul className="site-footer__links" aria-label={t.footer.links}>
+      <ul className="site-footer__links type-small" aria-label={t.footer.links}>
         <li>{settings.location}</li>
         {settings.socialLinks.map((link) => (
           <li key={link.url}>

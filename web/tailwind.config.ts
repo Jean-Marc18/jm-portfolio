@@ -35,6 +35,9 @@ const stylesDeTexte = plugin(({ addUtilities }) => {
     ".type-lede": texte("clamp(22px, 2.4vw, 34px)", "500", "1.15"),
     ".type-body": texte("18px", "400", "1.5"),
     ".type-action": texte("14px", "600", "1", "0.02em"),
+    ".type-action-lg": texte("15px", "600", "1", "0.02em"),
+    ".type-action-sm": texte("12px", "600", "1", "0.02em"),
+    ".type-small": texte("15px", "400", "1.5"),
     ".type-label": texte("11px", "700", "1", "0.04em"),
   });
 });

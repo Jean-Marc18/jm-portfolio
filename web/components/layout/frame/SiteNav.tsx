@@ -16,6 +16,9 @@ const FOLD: { key: RouteKey; face: Face }[] = [
   { key: "about", face: "green" },
 ];
 
+/** Sous 760 px, les pastilles passent au style action-sm (DESIGN.md, « Typography »). */
+const PILL_SMALL = "max-[760px]:type-action-sm";
+
 /** Une page de projet appartient à la rubrique Travaux. */
 const isCurrent = (key: RouteKey, pathname: string) => {
   const path = routePaths[key];
@@ -118,7 +121,12 @@ const SiteNav = () => {
             className="site-nav__fold"
             style={{ "--rang": rang } as CSSProperties}
           >
-            <FlipPill href={routePaths[key]} face={face} current={isCurrent(key, pathname)}>
+            <FlipPill
+              href={routePaths[key]}
+              face={face}
+              current={isCurrent(key, pathname)}
+              className={PILL_SMALL}
+            >
               {t.nav[key]}
             </FlipPill>
           </li>
@@ -132,6 +140,7 @@ const SiteNav = () => {
             face="lavender"
             tone="dark"
             current={isCurrent("contact", pathname)}
+            className={PILL_SMALL}
           >
             {t.nav.contact}
           </FlipPill>

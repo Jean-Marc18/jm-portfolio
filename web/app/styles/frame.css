@@ -96,7 +96,7 @@
   white-space: nowrap;
   transition:
     transform var(--motion-flip-duration) var(--motion-flip-easing),
-    opacity 150ms ease-out;
+    opacity var(--motion-fade-duration) var(--motion-fade-easing);
 }
 .flip-pill__front {
   background: var(--color-surface);
@@ -142,10 +142,7 @@
   color: var(--color-on-background);
   border-color: var(--color-on-background);
 }
-/* Les boutons : la même bascule, plus grande */
-.flip-pill.flip-pill--button {
-  font-size: 15px;
-}
+/* Les boutons : la même bascule, plus grande (type-action-lg) */
 .flip-pill--button .flip-pill__front,
 .flip-pill--button .flip-pill__back {
   min-height: 52px;
@@ -162,7 +159,7 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-full);
   background: var(--color-primary);
-  transition: transform 1s var(--motion-flip-easing);
+  transition: transform var(--motion-spin-duration) var(--motion-spin-easing);
 }
 .site-logo:hover {
   transform: rotate(360deg);
@@ -244,7 +241,7 @@
 /* La langue : le drapeau remplit le rond et tourne au survol, comme le logo */
 .site-nav__lang {
   overflow: hidden;
-  transition: transform 1s var(--motion-flip-easing);
+  transition: transform var(--motion-spin-duration) var(--motion-spin-easing);
 }
 .site-nav__lang svg {
   display: block;
@@ -301,7 +298,6 @@
   margin: 40px 0 0;
   padding: 0 var(--space-md);
   list-style: none;
-  font-size: 15px;
   color: var(--color-on-background-muted);
 }
 /* Soulignés comme dans l'écran approuvé : de la même couleur que le texte voisin,
@@ -367,9 +363,6 @@
   .site-nav {
     padding: var(--space-md) calc(var(--space-page-margin) + var(--space-md));
   }
-  .site-nav .flip-pill {
-    font-size: 12px;
-  }
   .site-nav .flip-pill__front,
   .site-nav .flip-pill__back {
     padding: 0 12px;
@@ -396,9 +389,6 @@
   }
   .site-nav__keep {
     order: -2;
-  }
-  .site-nav .site-nav__round {
-    font-size: 12px;
   }
   .site-nav__list::before {
     content: "";

@@ -41,7 +41,7 @@ const FlipPill = ({
 }: FlipPillProps) => {
   const classes = [
     "flip-pill",
-    "type-action",
+    size === "button" ? "type-action-lg" : "type-action",
     tone !== "light" && `flip-pill--${tone}`,
     size === "button" && "flip-pill--button",
     className,
