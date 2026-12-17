@@ -1,7 +1,7 @@
 # 0001. Tokens, polices et contrôle des couleurs de la refonte
 
 **Date**: 2026-12-17
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 

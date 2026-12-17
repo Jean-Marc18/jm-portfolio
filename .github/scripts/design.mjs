@@ -23,6 +23,10 @@
  * sa raison : `design-exception: logo de la marque partenaire`. Sans raison,
  * elle est refusée : une exception muette ne se relit pas.
  *
+ * Le dossier de /direction, docs/design/, n'est pas lu : les aperçus des
+ * directions écartées, les références et la planche montrent des couleurs hors
+ * palette par nature, et aucun n'entre dans le produit.
+ *
  * Sans DESIGN.md, le script n'a rien à contrôler et le dit.
  */
 import { execFileSync } from "node:child_process";
@@ -39,6 +43,9 @@ const EXTENSIONS = new Set([
 
 /** Dossiers générés ou tiers : ils ne sont pas le code du projet. */
 const IGNORES = new Set(["node_modules", ".git", ".github", ".next", ".nuxt", ".svelte-kit", ".expo", "dist", "build", "out", "coverage", "vendor"]);
+
+/** Dossiers de travail hors du produit, depuis la racine : ceux de /direction. */
+const CHEMINS_IGNORES = ["docs/design/"];
 
 // Un champ privé JavaScript (#face = 1, this.#fade(), obj.#cafe) ressemble à
 // une couleur ; aucune couleur n'est suivie de « = » ni de « ( ».
@@ -178,6 +185,7 @@ function fichiersDuDossier(racine, dossier = racine, liste = []) {
 const estSource = (chemin) =>
   EXTENSIONS.has(extname(chemin).toLowerCase()) &&
   !/\.min\.[a-z]+$/i.test(chemin) &&
+  !CHEMINS_IGNORES.some((dossier) => chemin.startsWith(dossier)) &&
   !chemin.split("/").some((segment) => IGNORES.has(segment));
 
 /** Contrôle un projet. Rend null sans DESIGN.md, sinon la liste des écarts. */

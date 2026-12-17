@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/polices.mjs && next dev",
+    "build": "node scripts/polices.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "email": "email dev --dir ./emails --port 3001"
