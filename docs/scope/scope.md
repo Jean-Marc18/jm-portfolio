@@ -46,13 +46,13 @@ Envoi du message par courriel (`web/app/api/contact/`, `web/emails/`). Son gabar
 Les valeurs de `DESIGN.md` deviennent les seules du code : couleurs, tailles, espacements, rayons et courbes, servis au CSS et à Tailwind ; les polices Archivo et General Sans remplacent les anciennes. On recopie d'abord le `design.mjs` du kit, qui ne lit plus `docs/design/`.
 **Done when:** chaque token de `DESIGN.md` a un nom dans le code et un seul ; les deux polices se chargent sans décalage visible et avec une licence vérifiée ; le gabarit du courriel de contact n'utilise que la palette ; `design.mjs` ne signale plus que ce que les pages restantes doivent migrer.
 - [x] Design it (spec): `/architect tokens, polices et contrôle des couleurs`
-- [ ] Build it: `/develop tokens, polices et contrôle des couleurs`
+- [x] Build it: `/develop tokens, polices et contrôle des couleurs`
   - [x] Contrôle du kit et General Sans téléchargée au build, vérifiée par empreinte (AC-4, AC-6)
   - [x] Archivo et General Sans chargées depuis le site, `themeColor` à la palette (AC-3, AC-7)
-  - [ ] `tokens.css`, thème Tailwind et classes `type-*` (AC-1, AC-2, AC-3)
-  - [ ] `palette.ts` et gabarit du courriel, puis comparaison des six pages avant et après (AC-5, AC-6, AC-7)
+  - [x] `tokens.css`, thème Tailwind et classes `type-*` (AC-1, AC-2, AC-3)
+  - [x] `palette.ts` et gabarit du courriel, puis comparaison des six pages avant et après (AC-5, AC-6, AC-7)
 - [ ] Verify it: `/check verify tokens, polices et contrôle des couleurs`
-Spec : [0001](../specs/0001-tokens-polices-controle-couleurs.md)
+Spec : [0001](../specs/0001-tokens-polices-controle-couleurs.md) · code dans `web/app/styles/tokens.css`, `web/tailwind.config.ts`, `web/lib/design/palette.ts`, `web/scripts/polices.mjs`
 
 ### 2. Retrait du mode sombre
 `DESIGN.md` ne déclare qu'un thème : le bouton de thème, `next-themes` et les variantes sombres partent.

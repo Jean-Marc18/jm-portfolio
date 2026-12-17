@@ -67,3 +67,23 @@
     --motion-enter-easing: var(--motion-flip-easing);
   }
 }
+
+/* Repli condensé d'Archivo pendant son chargement (spec 0001, AC-3).
+   Le build (Turbopack) génère, malgré adjustFontFallback: false, un « Archivo Fallback »
+   pris sur Arial, bien plus large qu'Archivo à 62 % : les titres changeraient de nombre
+   de lignes à l'arrivée de la police. Cette face porte le même nom, déclarée à 62 % de
+   largeur : les classes type-* demandent font-stretch: 62 %, le navigateur la préfère. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Arial Narrow"), local("ArialNarrow"), local("Impact");
+  font-stretch: 62%;
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Narrow Bold Italic"), local("ArialNarrow-BoldItalic"), local("Arial Narrow Italic"), local("Impact");
+  font-stretch: 62%;
+  font-weight: 100 900;
+  font-style: italic;
+}
