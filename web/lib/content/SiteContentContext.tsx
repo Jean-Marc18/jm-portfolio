@@ -43,6 +43,13 @@ export const useSiteContent = () => {
     const s = content.settings;
     return {
       settings: {
+        heroName: s.heroName,
+        heroTagline: pick(s.heroTagline, locale),
+        projectsIntro: pick(s.projectsIntro, locale),
+        methodTitle: pick(s.methodTitle, locale),
+        methodHighlight: pick(s.methodHighlight, locale),
+        methodText: pick(s.methodText, locale),
+        methodLinks: s.methodLinks.map((l) => ({ label: pick(l.label, locale), url: l.url })),
         availabilityHeadline: pick(s.availabilityHeadline, locale),
         availabilityShort: pick(s.availabilityShort, locale),
         availabilityDetail: pick(s.availabilityDetail, locale),

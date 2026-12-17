@@ -1,0 +1,23 @@
+/*
+ * L'accueil (spec 0003) : les mesures de docs/design/directions/e-da-slush/accueil.html
+ * et style.css, en jetons de tokens.css. Le cadre des cartes vit dans frame.css.
+ */
+
+/* ── Le héros : la hauteur de l'écran sous la bande ── */
+.accueil-heros {
+  min-height: calc(100svh - 30px - var(--space-page-margin));
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.accueil-heros .page-dedans {
+  padding-block: 120px 72px;
+}
+.accueil-nom__ligne {
+  display: block;
+}
+.accueil-accroche {
+  margin: 22px auto 28px;
+  max-width: 26em;
+  text-wrap: balance;
+}

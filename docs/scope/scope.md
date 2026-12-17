@@ -91,13 +91,13 @@ Le héros (le nom en capitales condensées, l'accroche « Je construis vos appli
 **Done when:** l'accueil correspond à l'écran approuvé, côte à côte, à 1440 et à 390 px ; textes en FR et en EN ; contenu de Sanity, et valeurs par défaut quand Sanity ne répond pas ; aucune couleur hors palette dans ses fichiers.
 - [x] Design it (spec): `/architect accueil`
 - [ ] Build it: `/develop accueil`
-  - [ ] Le fil Sanity → page : champs (couleur des projets, groupe « Accueil »), repli, héros statique, anciennes sections retirées (AC-1, AC-2, AC-12)
+  - [x] Le fil Sanity → page : champs (couleur des projets, groupe « Accueil »), repli, héros statique, anciennes sections retirées (AC-1, AC-2, AC-12)
   - [ ] Les briques de mouvement : lettres qui roulent, montée, apparitions, capture (AC-3, AC-10, AC-11)
   - [ ] Les projets en lignes, la méthode et les faits (AC-4 à AC-9, AC-13)
   - [ ] Mobile, clavier, couleurs, Lighthouse, côte à côte avec la maquette (AC-1, AC-13, AC-14)
 - [ ] Verify it: `/check verify accueil`, puis `/check design` sur l'accueil
 
-Spec : [0003](../specs/0003-accueil/index.md)
+Spec : [0003](../specs/0003-accueil/index.md) · Code : `web/components/layout/accueil/`, `web/app/styles/accueil.css`
 
 ## Slice 2: Page projet
 

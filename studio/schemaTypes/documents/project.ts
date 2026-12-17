@@ -105,6 +105,25 @@ export const project = defineType({
       ],
     }),
     defineField({
+      name: 'color',
+      title: 'Couleur',
+      type: 'string',
+      group: 'media',
+      description: 'La couleur de la palette dont la ligne du projet se remplit au survol, sur l’accueil. Sans choix, le site en prend une dans l’ordre de la palette.',
+      options: {
+        list: [
+          {title: 'Bleu', value: 'blue'},
+          {title: 'Jaune', value: 'yellow'},
+          {title: 'Lavande', value: 'lavender'},
+          {title: 'Vert', value: 'green'},
+          {title: 'Orange', value: 'orange'},
+          {title: 'Violet', value: 'violet'},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+    }),
+    defineField({
       name: 'hasCaseStudy',
       title: 'Publier une étude de cas',
       type: 'boolean',

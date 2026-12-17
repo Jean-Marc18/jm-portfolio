@@ -27,6 +27,16 @@ export const dictionaries = {
       cv: "Télécharger mon CV",
       viewProjects: "Voir les projets",
     },
+    accueil: {
+      seeProjects: "Voir les projets",
+      contactMe: "Me contacter",
+      newTab: " (nouvel onglet)",
+      projectsLabel: "Projets",
+      factsTitle: "En bref",
+      yearsUnit: "ans",
+      yearsCaption: "à construire des produits web en production.",
+      lastRole: "Dernier poste",
+    },
     banner: {
       label: "Dernier poste",
       company: "Inexa",
@@ -711,6 +721,16 @@ export const dictionaries = {
       lede: "Front-end developer based in Abidjan. I build performant, accessible interfaces rooted in modern architectures, for products that need to scale, across every industry.",
       cv: "Download my CV",
       viewProjects: "View projects",
+    },
+    accueil: {
+      seeProjects: "See the projects",
+      contactMe: "Contact me",
+      newTab: " (opens in a new tab)",
+      projectsLabel: "Projects",
+      factsTitle: "At a glance",
+      yearsUnit: "years",
+      yearsCaption: "building web products in production.",
+      lastRole: "Latest role",
     },
     banner: {
       label: "Latest role",

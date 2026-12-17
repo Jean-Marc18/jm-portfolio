@@ -5,7 +5,16 @@ export type { Localized };
 export type SocialLink = { label: string; url: string };
 
 /** Site-wide content as stored in Sanity: both locales, resolved on the client. */
+export type MethodLink = { label: Localized; url: string };
+
 export type SiteSettings = {
+  heroName: string;
+  heroTagline: Localized;
+  projectsIntro: Localized;
+  methodTitle: Localized;
+  methodHighlight: Localized;
+  methodText: Localized;
+  methodLinks: MethodLink[];
   availabilityHeadline: Localized;
   availabilityShort: Localized;
   availabilityDetail: Localized;

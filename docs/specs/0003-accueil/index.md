@@ -1,7 +1,7 @@
 # 0003. L'accueil de la refonte, repris de la maquette validée
 
 **Date**: 2026-12-17
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 
