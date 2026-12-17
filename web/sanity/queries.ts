@@ -23,6 +23,7 @@ export const SITE_CONTENT_QUERY = defineQuery(`{
       "availabilityHeadline": { "fr": availabilityHeadline[language == "fr"][0].value, "en": availabilityHeadline[language == "en"][0].value },
       "availabilityShort": { "fr": availabilityShort[language == "fr"][0].value, "en": availabilityShort[language == "en"][0].value },
       "availabilityDetail": { "fr": availabilityDetail[language == "fr"][0].value, "en": availabilityDetail[language == "en"][0].value },
+      "footerHeadline": { "fr": footerHeadline[language == "fr"][0].value, "en": footerHeadline[language == "en"][0].value },
       "status": { "fr": status[language == "fr"][0].value, "en": status[language == "en"][0].value },
       email,
       socialLinks[]{ label, url },

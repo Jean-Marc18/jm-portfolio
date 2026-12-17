@@ -19,7 +19,7 @@ La migration part de la branche de la direction (`feat/direction`) : une seule p
 | 1 | Tokens, polices et contrôle des couleurs | Foundation | done |
 | 2 | Retrait du mode sombre | Foundation | planned |
 | 3 | Mouvement de base | Foundation | planned |
-| 4 | Cadre des pages : navigation, bande, pied de page | Foundation | planned |
+| 4 | Cadre des pages : navigation, bande, pied de page | Foundation | in-progress |
 | 5 | Transition de page en carrousel | Foundation | planned |
 | 6 | Accueil | Slice 1 | planned |
 | 7 | Page projet | Slice 2 | planned |
@@ -64,10 +64,13 @@ Les trois courbes (« net », ressort, « vif »), le défilement doux, le charg
 **Done when:** une page peut jouer son chargement et ses apparitions sans code d'animation à elle ; avec moins d'animation demandé, tout est visible d'emblée ; aucune durée ni courbe hors de `DESIGN.md`.
 - [ ] Design it (spec): `/architect mouvement de base`
 
-### 4. Cadre des pages : navigation, bande, pied de page
+### 4. Cadre des pages : navigation, bande, pied de page · in-progress
 Ce qui entoure chaque page dans les écrans approuvés : la carte de page sur fond noir, la bande « Disponible pour de nouveaux projets », la navigation en pastilles à deux faces avec le logo (le portrait de Jean-Marc en noir et blanc), qui s'escamote au défilement, et le pied de page avec sa bande de tuiles.
 **Done when:** le cadre correspond aux écrans approuvés, côte à côte, à 1440 et à 390 px ; la navigation se mène au clavier avec un focus visible ; la page en cours garde sa face de couleur ; FR et EN.
-- [ ] `/develop cadre des pages`
+- [x] `/develop cadre des pages`
+- [x] Verify it: `/check design` sur le cadre (Approve, `docs/reviews/2026-12-17-feat-cadre-des-pages-design.md`)
+
+code: `web/components/layout/frame/`, `web/components/ui/FlipPill.tsx`, `web/app/styles/frame.css`
 
 ### 5. Transition de page en carrousel · needs a decision
 Au clic sur un lien interne, la page devient une carte et recule ; la vraie page suivante arrive par la droite dans le carrousel, puis reprend l'écran. Rien ne s'intercale entre les deux. Avec le routeur de Next.js, sans iframe.

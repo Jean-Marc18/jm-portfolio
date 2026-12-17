@@ -1,0 +1,426 @@
+/*
+ * Le cadre des pages (DESIGN.md, « Layout » et « Components ») : la bande qui
+ * défile, la carte de page sur fond noir, la navigation en pastilles à deux
+ * faces, le pied de page et ses tuiles. Toutes les valeurs viennent des tokens
+ * de tokens.css ; les mesures suivent docs/design/directions/e-da-slush/.
+ */
+
+/* ── La page : une pile de cartes à 12 px des bords, sur le fond noir ── */
+.site-page {
+  padding: 0 var(--space-page-margin) var(--space-page-margin);
+}
+
+/* Le contenu des pages, dans une carte. Tant qu'une page n'est pas migrée, la
+   carte garde le fond de l'ancien design et réserve la hauteur de la
+   navigation, que l'ancien en-tête occupait dans le flux. */
+.site-card {
+  --nav-space: calc(2 * var(--space-lg) + 46px);
+  border-radius: var(--radius-card);
+  overflow: clip;
+  margin-bottom: var(--space-page-margin);
+  background: var(--bg);
+  padding-top: var(--nav-space);
+}
+
+/* ── La bande du haut ── */
+.site-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  overflow: hidden;
+  margin: 0 calc(-1 * var(--space-page-margin)) var(--space-page-margin);
+  background: var(--color-accent-lavender);
+  color: var(--color-on-accent);
+}
+.site-band__track {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+}
+/* Le bouton qui arrête et relance le défilement de la bande et des tuiles,
+   au bord droit de la bande. Rien ne défile en mouvement réduit : il disparaît. */
+.site-band__toggle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: var(--color-accent-lavender);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+.site-band__toggle:focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: -3px;
+}
+.site-band__toggle svg {
+  width: 12px;
+  height: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-band__toggle {
+    display: none;
+  }
+}
+.site-band__track span {
+  padding: 0 var(--space-lg);
+}
+
+/* ── Pastille à deux faces : blanche devant, de couleur derrière ── */
+.flip-pill {
+  --face: var(--color-accent-yellow);
+  --face-text: var(--color-on-accent);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-text);
+  text-decoration: none;
+  perspective: 400px;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-pill__front,
+.flip-pill__back {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition:
+    transform var(--motion-flip-duration) var(--motion-flip-easing),
+    opacity var(--motion-fade-duration) var(--motion-fade-easing);
+}
+.flip-pill__front {
+  background: var(--color-surface);
+  transform-origin: 50% 0;
+}
+.flip-pill__back {
+  background: var(--face);
+  color: var(--face-text);
+  opacity: 0;
+  transform: translateY(0.9em) rotateX(-80deg);
+  transform-origin: 50% 100%;
+}
+.flip-pill:is(:hover, :focus-visible) .flip-pill__front,
+.flip-pill[aria-current="page"] .flip-pill__front {
+  opacity: 0;
+  transform: translateY(-0.9em) rotateX(85deg);
+}
+.flip-pill:is(:hover, :focus-visible) .flip-pill__back,
+.flip-pill[aria-current="page"] .flip-pill__back {
+  opacity: 1;
+  transform: none;
+}
+/* La page en cours : soulignée, pour qu'elle se reconnaisse sans la couleur */
+.flip-pill[aria-current="page"] .flip-pill__back {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.flip-pill:focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: 3px;
+  border-radius: var(--radius-full);
+}
+
+/* L'action principale : noire devant */
+.flip-pill--dark .flip-pill__front {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+/* Sur le fond noir du pied de page : noire, cernée de blanc */
+.flip-pill--on-dark .flip-pill__front {
+  background: var(--color-background);
+  color: var(--color-on-background);
+  border-color: var(--color-on-background);
+}
+/* Les boutons : la même bascule, plus grande (type-action-lg) */
+.flip-pill--button .flip-pill__front,
+.flip-pill--button .flip-pill__back {
+  min-height: 52px;
+  padding: 0 26px;
+}
+
+/* ── Le logo : le portrait de Jean-Marc, en noir et blanc ── */
+.site-logo {
+  display: block;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition: transform var(--motion-spin-duration) var(--motion-spin-easing);
+}
+.site-logo:hover {
+  transform: rotate(360deg);
+}
+.site-logo:focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: 3px;
+}
+.site-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── La navigation : fixe, dans la première carte, à 24 px de ses bords ── */
+.site-nav {
+  position: fixed;
+  z-index: 50;
+  top: calc(30px + var(--space-page-margin));
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-lg) calc(var(--space-page-margin) + var(--space-lg));
+  pointer-events: none;
+}
+.site-nav > * {
+  pointer-events: auto;
+}
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* En descendant, les pastilles s'escamotent vers le haut, l'une après
+   l'autre ; le logo et Contact restent. Elles reviennent en remontant, ou
+   dès qu'une pastille reçoit le focus du clavier : hors de l'écran, elles
+   restent dans l'ordre de tabulation (pas de visibility: hidden ici). */
+.site-nav__fold {
+  transition:
+    transform var(--motion-enter-duration) var(--motion-enter-easing) calc((2 - var(--rang, 0)) * 30ms),
+    visibility 0s linear 0s;
+}
+@media (min-width: 521px) {
+  .site-nav[data-escamotee="true"]:not(:focus-within) .site-nav__fold {
+    transform: translateY(-300%);
+    transition: transform var(--motion-enter-duration) var(--motion-enter-easing) calc(var(--rang, 0) * 30ms);
+  }
+}
+
+/* Les ronds de la navigation : la langue, et le « + » quand la place manque */
+.site-nav__round {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    transform var(--motion-flip-duration) var(--motion-flip-easing),
+    background-color var(--motion-fill-duration) var(--motion-fill-easing);
+  -webkit-tap-highlight-color: transparent;
+}
+.site-nav__round:focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: 3px;
+}
+/* La langue : le drapeau remplit le rond et tourne au survol, comme le logo */
+.site-nav__lang {
+  overflow: hidden;
+  transition: transform var(--motion-spin-duration) var(--motion-spin-easing);
+}
+.site-nav__lang svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.site-nav__lang:hover {
+  transform: rotate(360deg);
+}
+.site-nav__plus-item {
+  display: none;
+}
+.site-nav__plus-bar {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--motion-flip-duration) var(--motion-flip-easing);
+}
+.site-nav__plus-bar--v {
+  transform: rotate(90deg);
+}
+/* Ouvert : le rond tourne d'un quart de tour, la barre horizontale disparaît,
+   le « + » devient « − » */
+.site-nav[data-ouverte="true"] .site-nav__plus {
+  transform: rotate(90deg);
+}
+.site-nav[data-ouverte="true"] .site-nav__plus-bar--h {
+  transform: scaleX(0);
+}
+
+/* ── Le pied de page : sur le fond noir ── */
+.site-footer {
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 96px) 0 var(--space-lg);
+  color: var(--color-on-background);
+  text-align: center;
+}
+.site-footer__title {
+  margin: 0 0 28px;
+  padding: 0 var(--space-md);
+}
+.site-footer__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) 28px;
+  margin: 40px 0 0;
+  padding: 0 var(--space-md);
+  list-style: none;
+  color: var(--color-on-background-muted);
+}
+/* Soulignés comme dans l'écran approuvé : de la même couleur que le texte voisin,
+   c'est le trait qui les distingue. */
+.site-footer__links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-footer__links a:hover {
+  color: var(--color-on-background);
+}
+.site-footer :focus-visible {
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: 3px;
+}
+
+/* La bande de tuiles : le nom, en couleurs franches */
+.site-tiles {
+  display: flex;
+  gap: var(--space-page-margin);
+  width: max-content;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.site-tiles span {
+  padding: 0.08em 0.2em 0;
+  border-radius: 22px;
+  background: var(--tuile);
+  color: var(--color-on-accent);
+  white-space: nowrap;
+}
+.site-tiles span[data-face="violet"] {
+  color: var(--color-on-violet);
+}
+
+/* ── Le lien d'évitement ── */
+.site-skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--motion-default-duration) var(--motion-default-easing);
+}
+.site-skip-link:focus,
+.site-skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--color-accent-violet);
+  outline-offset: 2px;
+}
+
+/* ── Sous 760 px : navigation resserrée, cartes moins arrondies ── */
+@media (max-width: 760px) {
+  .site-card {
+    --nav-space: calc(2 * var(--space-md) + 40px);
+    border-radius: 1.6em;
+  }
+  .site-nav {
+    padding: var(--space-md) calc(var(--space-page-margin) + var(--space-md));
+  }
+  .site-nav .flip-pill__front,
+  .site-nav .flip-pill__back {
+    padding: 0 12px;
+  }
+  .site-logo {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ── Sous 520 px : Contact et le rond « + » ; les autres pastilles attendent
+   à droite, hors de l'écran, et entrent avec le ressort au toucher du « + » ── */
+@media (max-width: 520px) {
+  .site-nav {
+    align-items: flex-start;
+  }
+  .site-nav__plus-item {
+    display: block;
+    order: -3;
+  }
+  .site-nav__list {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .site-nav__keep {
+    order: -2;
+  }
+  .site-nav__list::before {
+    content: "";
+    order: -1;
+    flex-basis: 100%;
+    height: 0;
+  }
+  .site-nav__fold {
+    transform: translateX(300%);
+    visibility: hidden;
+    transition:
+      transform var(--motion-enter-duration) var(--motion-enter-easing) calc(var(--rang, 0) * 30ms),
+      visibility 0s linear var(--motion-enter-duration);
+  }
+  .site-nav[data-ouverte="true"] .site-nav__fold {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform var(--motion-enter-duration) var(--motion-enter-easing) calc((2 - var(--rang, 0)) * 30ms),
+      visibility 0s linear 0s;
+  }
+}
+
+/* ── Moins d'animation demandé : rien ne bascule, rien ne glisse ── */
+@media (prefers-reduced-motion: reduce) {
+  .flip-pill__front,
+  .flip-pill__back,
+  .site-logo,
+  .site-nav__fold,
+  .site-nav__round,
+  .site-nav__plus-bar,
+  .site-skip-link {
+    transition: none !important;
+  }
+}

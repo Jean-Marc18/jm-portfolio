@@ -24,6 +24,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     availabilityHeadline: both(fr.nav.available, en.nav.available),
     availabilityShort: both(fr.contact.status, en.contact.status),
     availabilityDetail: both(fr.aboutPage.avail, en.aboutPage.avail),
+    footerHeadline: both(fr.footer.headline, en.footer.headline),
     status: both(fr.contactPage.coordStV, en.contactPage.coordStV),
     email: "jeanmarc.dev.18@gmail.com",
     socialLinks: [
