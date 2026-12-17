@@ -48,11 +48,15 @@ export const useApparitions = (scope: RefObject<HTMLElement | null>) => {
 
       racine.querySelectorAll<HTMLElement>("[data-lignes]").forEach((liste) => {
         if (dejaVu(liste)) return;
+        // L'opacité seule, pas `autoAlpha` : une ligne cachée par `visibility`
+        // sortirait de l'ordre du clavier tant qu'on n'a pas défilé jusqu'à elle.
         const lignes = Array.from(liste.children);
-        gsap.set(lignes, { y: "1.5em", autoAlpha: 0 });
-        auDefilement(liste, () =>
-          gsap.to(lignes, { y: 0, autoAlpha: 1, duration: 0.85, ease: EASE_RESSORT, stagger: 0.08 }),
-        );
+        gsap.set(lignes, { y: "1.5em", opacity: 0 });
+        const jouer = () =>
+          gsap.to(lignes, { y: 0, opacity: 1, duration: 0.85, ease: EASE_RESSORT, stagger: 0.08 });
+        const declencheur = auDefilement(liste, jouer);
+        // Au clavier, le focus arrive parfois avant le défilement : la liste apparaît aussitôt.
+        liste.addEventListener("focusin", () => { declencheur.kill(); jouer(); }, { once: true });
       });
 
       racine.querySelectorAll<HTMLElement>("[data-cartes]").forEach((groupe) => {

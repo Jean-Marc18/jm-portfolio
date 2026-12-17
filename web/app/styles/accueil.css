@@ -21,3 +21,209 @@
   max-width: 26em;
   text-wrap: balance;
 }
+
+/* ── Les projets : une ligne par projet, qui se remplit de sa couleur ── */
+.accueil-intro {
+  text-align: center;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.2;
+  margin: 0 0 clamp(48px, 6vw, 88px);
+}
+.accueil-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--color-border);
+}
+.accueil-ligne {
+  border-bottom: 2px solid var(--color-border);
+}
+.accueil-ligne a {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30ch) 4ch;
+  align-items: center;
+  gap: 6px 32px;
+  padding: clamp(14px, 1.6vw, 22px) clamp(14px, 2vw, 28px);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--motion-fill-duration) var(--motion-fill-easing);
+}
+/* Le remplissage déborde de 2 px en haut et en bas : il recouvre les filets. */
+.accueil-ligne a::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  z-index: -1;
+  background: var(--ligne-face);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform var(--motion-fill-duration) var(--motion-fill-easing);
+}
+.accueil-ligne a:is(:hover, :focus-visible) {
+  z-index: 1;
+  color: var(--ligne-sur);
+}
+.accueil-ligne a:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+.accueil-ligne a:focus-visible {
+  outline: 3px solid var(--color-border);
+  outline-offset: 2px;
+}
+.accueil-ligne__quoi {
+  color: var(--color-text-muted);
+  transition: color var(--motion-fill-duration) var(--motion-fill-easing);
+}
+.accueil-ligne a:is(:hover, :focus-visible) .accueil-ligne__quoi {
+  color: var(--ligne-sur);
+}
+.accueil-ligne__an {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-align: right;
+}
+
+/* La capture : sort au-dessus de la ligne avec le ressort, inclinée */
+.accueil-apercu {
+  position: absolute;
+  z-index: 2;
+  left: 58%;
+  top: 0;
+  translate: 0 calc(-100% - 6px);
+  width: clamp(220px, 21vw, 330px);
+  pointer-events: none;
+}
+[data-capture-suit] .accueil-apercu {
+  left: 0;
+  top: 0;
+  translate: none;
+}
+.accueil-apercu__carte {
+  display: block;
+  overflow: hidden;
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-media);
+  background: var(--color-surface);
+  box-shadow: 8px 8px 0 var(--color-border);
+  opacity: 0;
+  transform: scale(0.2) rotate(-14deg);
+  transition:
+    transform var(--motion-enter-duration) var(--motion-enter-easing),
+    opacity var(--motion-fade-duration) var(--motion-fade-easing);
+}
+.accueil-apercu__carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top left;
+}
+.accueil-ligne a:is(:hover, :focus-visible) .accueil-apercu__carte {
+  opacity: 1;
+  transform: rotate(-4deg);
+}
+@media (hover: none), (max-width: 760px) {
+  .accueil-apercu {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .accueil-ligne a {
+    grid-template-columns: 1fr auto;
+  }
+  .accueil-ligne__quoi {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── La méthode : titre incliné, un mot en pastille ── */
+.accueil-methode {
+  text-align: center;
+}
+.accueil-methode__titre {
+  font-style: italic;
+  margin: 0;
+}
+.accueil-en-ligne {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.5em;
+  line-height: 1;
+  font-style: normal;
+  background: var(--color-accent-violet);
+  color: var(--color-on-violet);
+  border-radius: var(--radius-full);
+  padding: 0.28em 0.5em 0.22em;
+  transform: translateY(-0.12em) rotate(-4deg);
+}
+.accueil-methode__texte {
+  max-width: 46ch;
+  margin: 28px auto;
+  color: var(--color-text-muted);
+}
+
+/* ── Les faits : quatre cartes de couleur ── */
+.accueil-faits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-page-margin);
+  padding: var(--space-page-margin);
+}
+.accueil-fait {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 3 / 4;
+  padding: 28px;
+  border-radius: var(--radius-tile);
+  color: var(--color-on-accent);
+}
+.accueil-fait p {
+  margin: 0;
+}
+/* La maquette : la graisse 500 des légendes s'applique aussi au grand texte. */
+.accueil-fait__grand {
+  font-style: italic;
+  font-weight: 500;
+}
+.accueil-fait__legende {
+  font-weight: 500;
+}
+.accueil-fait--orange { background: var(--color-accent-orange); }
+.accueil-fait--yellow { background: var(--color-accent-yellow); }
+.accueil-fait--blue { background: var(--color-accent-blue); }
+.accueil-fait--violet {
+  background: var(--color-accent-violet);
+  color: var(--color-on-violet);
+}
+@media (max-width: 960px) {
+  .accueil-faits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .accueil-faits {
+    grid-template-columns: 1fr;
+  }
+  .accueil-fait {
+    aspect-ratio: auto;
+    min-height: 260px;
+  }
+}
+
+/* ── Moins d'animation : la capture ne sort pas, le remplissage est immédiat ── */
+@media (prefers-reduced-motion: reduce) {
+  .accueil-ligne a,
+  .accueil-ligne a::before,
+  .accueil-ligne__quoi {
+    transition: none;
+  }
+  .accueil-apercu {
+    display: none;
+  }
+}
