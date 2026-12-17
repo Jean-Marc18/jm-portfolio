@@ -21,7 +21,7 @@ La migration part de la branche de la direction (`feat/direction`) : une seule p
 | 3 | Mouvement de base | Foundation | planned |
 | 4 | Cadre des pages : navigation, bande, pied de page | Foundation | in-progress |
 | 5 | Transition de page en carrousel | Foundation | done |
-| 6 | Accueil | Slice 1 | planned |
+| 6 | Accueil | Slice 1 | in-progress |
 | 7 | Page projet | Slice 2 | planned |
 | 8 | Travaux | Slice 3 | planned |
 | 9 | Services | Slice 3 | planned |
@@ -86,10 +86,18 @@ Spec : [0002](../specs/0002-transition-de-page-en-carrousel/index.md) · code da
 
 ## Slice 1: Accueil
 
-### 6. Accueil
+### 6. Accueil · in-progress
 Le héros (le nom en capitales condensées, l'accroche « Je construis vos applications avec des agents IA, et je m'en porte garant. », deux boutons), les projets en lignes qui se remplissent de leur couleur au survol, la méthode, les cartes de faits. La capture au survol des lignes reste ; Jean-Marc hésite encore à la garder.
 **Done when:** l'accueil correspond à l'écran approuvé, côte à côte, à 1440 et à 390 px ; textes en FR et en EN ; contenu de Sanity, et valeurs par défaut quand Sanity ne répond pas ; aucune couleur hors palette dans ses fichiers.
-- [ ] `/develop accueil`
+- [x] Design it (spec): `/architect accueil`
+- [ ] Build it: `/develop accueil`
+  - [ ] Le fil Sanity → page : champs (couleur des projets, groupe « Accueil »), repli, héros statique, anciennes sections retirées (AC-1, AC-2, AC-12)
+  - [ ] Les briques de mouvement : lettres qui roulent, montée, apparitions, capture (AC-3, AC-10, AC-11)
+  - [ ] Les projets en lignes, la méthode et les faits (AC-4 à AC-9, AC-13)
+  - [ ] Mobile, clavier, couleurs, Lighthouse, côte à côte avec la maquette (AC-1, AC-13, AC-14)
+- [ ] Verify it: `/check verify accueil`, puis `/check design` sur l'accueil
+
+Spec : [0003](../specs/0003-accueil/index.md)
 
 ## Slice 2: Page projet
 
