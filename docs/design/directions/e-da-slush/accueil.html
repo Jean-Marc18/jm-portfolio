@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. La DA de Slush : accueil</title>
+<script>document.documentElement.classList.add("js");try{var a=JSON.parse(sessionStorage.getItem("arrivee")||"null");if(a&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("arrivee");h.style.setProperty("--rideau",a.couleur);h.style.background=a.couleur}}catch(e){}</script>
+<style>html.arrivee body::before{content:"";position:fixed;inset:0;z-index:100;background:var(--rideau)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="accueil.html" aria-label="Jean-Marc Koffi, accueil">JMK</a>
+  <ul class="nav-liste">
+    <li><a class="pastille" style="--face: var(--bleu)" href="#travaux"><span class="devant">Travaux</span><span class="derriere" aria-hidden="true">Travaux</span></a></li>
+    <li><a class="pastille" style="--face: var(--jaune)" href="#"><span class="devant">Services</span><span class="derriere" aria-hidden="true">Services</span></a></li>
+    <li><a class="pastille" style="--face: var(--vert)" href="#"><span class="devant">À propos</span><span class="derriere" aria-hidden="true">À propos</span></a></li>
+    <li class="reste"><a class="pastille sombre" style="--face: var(--lavande)" href="#contact"><span class="devant">Contact</span><span class="derriere" aria-hidden="true">Contact</span></a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="bande"><div class="bande-piste"><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span></div></div>
+
+  <main>
+    <section class="carte c-bleu heros">
+      <div class="contenu-entree">
+        <div class="dedans">
+          <h1 class="t nom"><span class="ligne">Jean-Marc</span> <span class="ligne">Koffi</span></h1>
+          <p class="accroche" data-monte>Je construis vos applications avec des agents IA, et je m’en porte garant.</p>
+          <div class="boutons" data-monte>
+            <a class="pastille" style="--face: var(--jaune)" href="#travaux"><span class="devant">Voir les projets</span><span class="derriere" aria-hidden="true">Voir les projets</span></a>
+            <a class="pastille sombre" style="--face: var(--vert)" href="#contact"><span class="devant">Me contacter</span><span class="derriere" aria-hidden="true">Me contacter</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="carte c-blanc" id="travaux">
+      <div class="dedans">
+        <p class="intro">Ce que j'ai construit.</p>
+
+        <ul class="liste" data-lignes>
+          <li class="ligne-projet"><a href="projet-maedow.html" data-transition style="--couleur: var(--vert)"><span class="nom-projet">Maedow</span><span class="quoi">Un appel avec une équipe de postes IA, qui repart avec un plan prêt à coder</span><span class="an">2026</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../_assets/maedow-salon.png" alt=""></span></span></a></li>
+          <li class="ligne-projet"><a href="#" style="--couleur: var(--lavande)"><span class="nom-projet">Ciblea</span><span class="quoi">IA de candidatures optimisées</span><span class="an">2025</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../../../../web/public/projects/ciblea/hero.png" alt=""></span></span></a></li>
+          <li class="ligne-projet"><a href="#" style="--couleur: var(--bleu)"><span class="nom-projet">Maedow Flow</span><span class="quoi">Workflow de dev avec agents IA</span><span class="an">2026</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../../../../web/public/projects/maedow-flow.png" alt=""></span></span></a></li>
+          <li class="ligne-projet"><a href="#" style="--couleur: var(--jaune)"><span class="nom-projet">Maedow Arch</span><span class="quoi">Standard d'architecture front-end</span><span class="an">2026</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../../../../web/public/projects/maedow-arch-docs.png" alt=""></span></span></a></li>
+          <li class="ligne-projet"><a href="#" style="--couleur: var(--orange)"><span class="nom-projet">PIPV-PPED</span><span class="quoi">Plateforme institutionnelle ivoirienne</span><span class="an">2025</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../../../../web/public/projects/pipv-pped.png" alt=""></span></span></a></li>
+          <li class="ligne-projet"><a href="#" style="--couleur: var(--violet); --sur: var(--blanc)"><span class="nom-projet">e-Panacee</span><span class="quoi">E-commerce ivoirien</span><span class="an">2024</span><span class="apercu" aria-hidden="true"><span class="apercu-carte"><img src="../../../../web/public/projects/e-panacee.png" alt=""></span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="carte c-bleu methode">
+      <div class="dedans">
+        <h2 class="t t-incline" data-incline>Ma méthode, en <span class="en-ligne">open source</span></h2>
+        <p>Maedow Flow&nbsp;: un workflow pour construire des applications solides avec des agents IA, du premier prompt à la production. Maedow Arch&nbsp;: un standard d'architecture modulaire pour TypeScript, React et Next.js.</p>
+        <div class="boutons">
+          <a class="pastille" style="--face: var(--bleu)" href="https://maedow-flow.vercel.app"><span class="devant">Lire Maedow Flow</span><span class="derriere" aria-hidden="true">Lire Maedow Flow</span></a>
+          <a class="pastille" style="--face: var(--jaune)" href="https://maedow-arch-docs.vercel.app"><span class="devant">Lire Maedow Arch</span><span class="derriere" aria-hidden="true">Lire Maedow Arch</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="carte c-blanc">
+      <div class="faits" data-cartes>
+        <div class="fait" style="background: var(--orange)" data-carte><p class="t t-incline">2+ ans</p><p>à construire des produits web en production.</p></div>
+        <div class="fait" style="background: var(--jaune)" data-carte><p class="t t-incline">Inexa</p><p>Dernier poste, 2024-2026.</p></div>
+        <div class="fait" style="background: var(--bleu)" data-carte><p class="t t-incline">FR · EN</p><p>Français, English.</p></div>
+        <div class="fait" style="background: var(--violet); color: var(--blanc)" data-carte><p class="t t-incline">Abidjan</p><p>Côte d'Ivoire.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied" id="contact">
+    <h2 class="t" data-titre-3d>Un produit à construire&nbsp;?</h2>
+    <div class="boutons">
+      <a class="pastille" style="--face: var(--jaune)" href="#"><span class="devant">Me contacter</span><span class="derriere" aria-hidden="true">Me contacter</span></a>
+      <a class="pastille" style="--face: var(--lavande)" href="#"><span class="devant">Télécharger mon CV</span><span class="derriere" aria-hidden="true">Télécharger mon CV</span></a>
+    </div>
+    <div class="liens"><span>Abidjan, Côte d'Ivoire</span><a href="https://github.com/Jean-Marc18">GitHub</a><a href="#">LinkedIn</a><span>Français, English</span></div>
+    <div class="tuiles" aria-hidden="true"><span>Jean-Marc</span><span>Koffi</span><span>Jean-Marc</span><span>Koffi</span><span>Jean-Marc</span><span>Koffi</span></div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+<script src="mouvement.js"></script>
+</body>
+</html>

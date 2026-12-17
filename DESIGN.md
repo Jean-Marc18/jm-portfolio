@@ -1,268 +1,326 @@
 ---
 # Le DESIGN.md du portfolio, au format de Google Labs (0.5.0).
-# Tiré de ce que le site livrait au 16/12/2026 (web/app/globals.css,
-# web/tailwind.config.ts, web/app/layout.tsx, web/components/ui/) :
-# il consigne la direction, il ne la change pas.
+# Tiré de la direction validée par Jean-Marc le 17/12/2026, « La DA de Slush » :
+# docs/design/direction.md, écrans approuvés dans docs/design/directions/e-da-slush/.
+# Les valeurs viennent de ces écrans, pas du premier plan.
 # Contrôles : npx @google/design.md@0.5.0 lint DESIGN.md, puis
 # node .github/scripts/design.mjs (aucune couleur du code hors de cette palette).
 version: alpha
 name: Portfolio de Jean-Marc Koffi
-description: Un portfolio éditorial chaud, papier clair ou nuit tiède, un seul orange qui agit, et des couvertures pastel pour distinguer les projets.
+description: Des cartes aux coins très arrondis posées sur du noir, six couleurs franches en aplats, des titres en capitales condensées ultra grasses, et un mouvement à ressort partout.
 colors:
-  # L'accent, nommé par son rôle, et ce qui se pose dessus.
-  primary: "#FF5A1F"
-  on-primary: "#1A1A18"
-  # Le point de disponibilité (StatusDot), son seul emploi.
-  success: "#1A9D4D"
-  # La teinte des ombres portées et des voiles sur les images, toujours translucide.
-  shadow: "#000000"
-  light:
-    background: "#F7F5F0"
-    surface: "#FFFFFF"
-    surface-muted: "#EDEAE2"
-    inverse: "#1A1A18"
-    text: "#1A1A18"
-    text-muted: "#6B6961"
-    border: "#DDD8CC"
-    primary: "#FF5A1F"
-  dark:
-    background: "#13110E"
-    surface: "#1B1814"
-    inverse: "#08070A"
-    text: "#F4F1EA"
-    text-muted: "#9C988C"
-    border: "#2D2920"
-    primary: "#FF7A47"
-  # Les couvertures des projets : un dégradé à 135° d'une teinte claire vers sa soutenue.
-  cover:
-    green-from: "#D4E8D6"
-    green-to: "#A8D6B8"
-    peach-from: "#F4E1D4"
-    peach-to: "#E8C3A8"
-    peach-deep: "#E0AB89"
-    blue-from: "#D6E0EA"
-    blue-to: "#C5D9E8"
-    olive-from: "#E2E8D6"
-    olive-to: "#C8D4B5"
-    lilac-from: "#E6DCEF"
-    lilac-to: "#CDBDE0"
-    sand-from: "#EFE6D2"
-    sand-to: "#DDCBA6"
-  # La bannière de l'accueil, son seul emploi.
-  banner:
-    dawn: "#FFD9C4"
-    mist: "#F4E4D6"
-    sage: "#D6E6E0"
+  # L'action principale (Contact, Me contacter) : une pastille noire.
+  primary: "#000000"
+  on-primary: "#FFFFFF"
+  # Le fond de page, visible entre les cartes et sous le pied de page.
+  background: "#000000"
+  on-background: "#FFFFFF"
+  on-background-muted: "#C8C8D0"
+  # Les cartes : blanche (projets, page projet), bleu pâle (haut de l'accueil, méthode).
+  surface: "#FFFFFF"
+  surface-tint: "#DCEEFF"
+  text: "#000000"
+  text-muted: "#4A4A55"
+  # Les filets et les contours des pastilles, toujours 2 px.
+  border: "#000000"
+  # Les six couleurs franches : une par projet, la face des pastilles, les
+  # cartes de faits, les tuiles du pied de page, les panneaux de la transition.
+  accent:
+    blue: "#4DA2FF"
+    yellow: "#FFD731"
+    lavender: "#E9CCFF"
+    green: "#55DB9C"
+    orange: "#FB4903"
+    violet: "#5C4ADE"
+  # Le texte sur une couleur franche : noir, sauf sur le violet.
+  on-accent: "#000000"
+  on-violet: "#FFFFFF"
 typography:
-  display-xl:
-    fontFamily: Geist
-    fontSize: 144px
-    fontWeight: 500
-    lineHeight: 0.92
-    letterSpacing: -0.045em
+  # Archivo pour les titres (largeur 62 %, graisse 900, capitales), General Sans pour le reste.
   display:
-    fontFamily: Geist
-    fontSize: 104px
-    fontWeight: 500
-    lineHeight: 0.95
-    letterSpacing: -0.04em
-  display-home:
-    fontFamily: Geist
-    fontSize: 88px
-    fontWeight: 500
-    lineHeight: 0.96
-    letterSpacing: -0.03em
-  stat:
-    fontFamily: Geist
-    fontSize: 64px
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: -0.03em
+    fontFamily: Archivo
+    fontSize: 290px
+    fontWeight: 900
+    lineHeight: 0.8
+  title-xl:
+    fontFamily: Archivo
+    fontSize: 150px
+    fontWeight: 900
+    lineHeight: 0.86
+  project-name:
+    fontFamily: Archivo
+    fontSize: 124px
+    fontWeight: 900
+    lineHeight: 0.86
   title:
-    fontFamily: Geist
-    fontSize: 40px
-    fontWeight: 500
-    lineHeight: 1.05
-    letterSpacing: -0.02em
+    fontFamily: Archivo
+    fontSize: 104px
+    fontWeight: 900
+    lineHeight: 0.86
+  stat:
+    fontFamily: Archivo
+    fontSize: 72px
+    fontWeight: 900
+    lineHeight: 0.86
   lede:
-    fontFamily: Geist
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.6
+    fontFamily: General Sans
+    fontSize: 34px
+    fontWeight: 500
+    lineHeight: 1.15
   body:
-    fontFamily: Geist
-    fontSize: 14.5px
-    fontWeight: 400
-    lineHeight: 1.6
-  action:
-    fontFamily: Geist
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.2
-  label:
-    fontFamily: Geist
-    fontSize: 11px
-    fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: 0.12em
-  signature:
-    fontFamily: Labil Grotesk
-    fontWeight: 500
-    lineHeight: 1
-  code:
-    fontFamily: ui-monospace
-    fontSize: 13px
+    fontFamily: General Sans
+    fontSize: 18px
     fontWeight: 400
     lineHeight: 1.5
+  action:
+    fontFamily: General Sans
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0.02em
+  label:
+    fontFamily: General Sans
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: 0.04em
 spacing:
-  # Les pas que le CSS emploie le plus.
+  # La marge de page sépare aussi deux cartes ; le reste suit des multiples de 4.
+  page-margin: 12px
   xs: 4px
-  sm: 10px
-  md: 24px
-  lg: 56px
-  xl: 80px
-  gutter: 56px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 48px
+  section: 96px
 rounded:
-  focus: 3px
-  sm: 10px
-  card: 14px
-  panel: 18px
-  cover: 20px
+  media: 16px
+  tile: 28px
+  card: 40px
   full: 9999px
 motion:
-  state-change:
-    duration: 150ms
+  # Trois courbes : « net » (départ lent, arrivée nette) pour ce qui se déplace,
+  # le ressort, qui dépasse d'environ 14 % puis se pose, pour ce qui apparaît,
+  # et « vif » (réponse immédiate) pour les survols. Le format n'accepte pas
+  # linear() avec des points : le ressort s'écrit ici en cubic-bezier, qui
+  # dépasse sans rebondir ; la courbe exacte du code est donnée dans « Motion ».
+  default:
+    duration: 525ms
     delay: 0ms
-    timingFunction: ease
-  button:
-    duration: 180ms
+    timingFunction: cubic-bezier(0.65, 0.05, 0, 1)
+  flip:
+    duration: 850ms
     delay: 0ms
-    timingFunction: ease
-  accordion:
-    duration: 200ms
-    delay: 0ms
-    timingFunction: ease-out
-  theme-change:
+    timingFunction: cubic-bezier(0.34, 1.56, 0.64, 1)
+  fill:
     duration: 250ms
     delay: 0ms
-    timingFunction: ease
-  reveal:
-    duration: 600ms
+    timingFunction: cubic-bezier(0.2, 0.9, 0.2, 1)
+  enter:
+    duration: 850ms
     delay: 0ms
-    timingFunction: ease
+    timingFunction: cubic-bezier(0.34, 1.56, 0.64, 1)
+  page-transition:
+    duration: 1350ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.65, 0.05, 0, 1)
 components:
-  button-primary:
-    backgroundColor: "{colors.light.inverse}"
-    textColor: "{colors.light.background}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: 64px
+  card-tint:
+    backgroundColor: "{colors.surface-tint}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: 64px
+  band:
+    backgroundColor: "{colors.accent.lavender}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    height: 30px
+  nav-pill:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
-    padding: 13px
-  button-accent:
+    padding: 18px
+    height: 40px
+  nav-pill-face:
+    backgroundColor: "{colors.accent.blue}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.action}"
+    rounded: "{rounded.full}"
+    padding: 18px
+    height: 40px
+  button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
-    padding: 13px
-  button-ghost:
-    backgroundColor: "{colors.light.surface}"
-    textColor: "{colors.light.text}"
+    padding: 26px
+    height: 52px
+  button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
-    padding: 13px
-  pill:
-    backgroundColor: "{colors.light.surface}"
-    textColor: "{colors.light.text-muted}"
-    typography: "{typography.label}"
-    rounded: "{rounded.full}"
-    padding: 7px
-  card:
-    backgroundColor: "{colors.light.surface-muted}"
-    textColor: "{colors.light.text}"
-    rounded: "{rounded.card}"
-    padding: 24px
-  card-dark:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.text}"
-    rounded: "{rounded.card}"
-    padding: 24px
-  status-dot:
-    backgroundColor: "{colors.success}"
-    rounded: "{rounded.full}"
-    size: 7px
-  project-cover:
-    backgroundColor: "{colors.cover.green-to}"
+    padding: 26px
+    height: 52px
+  logo:
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.cover}"
+    rounded: "{rounded.full}"
+    size: 46px
+  project-line:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.project-name}"
+    padding: 22px
+  project-line-hover:
+    backgroundColor: "{colors.accent.green}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.project-name}"
+    padding: 22px
+  project-preview:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.media}"
+    width: 330px
+  fact-card:
+    backgroundColor: "{colors.accent.yellow}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.stat}"
+    rounded: "{rounded.tile}"
+    padding: 28px
+  fact-card-orange:
+    backgroundColor: "{colors.accent.orange}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.stat}"
+    rounded: "{rounded.tile}"
+    padding: 28px
+  fact-card-violet:
+    backgroundColor: "{colors.accent.violet}"
+    textColor: "{colors.on-violet}"
+    typography: "{typography.stat}"
+    rounded: "{rounded.tile}"
+    padding: 28px
+  project-summary:
+    textColor: "{colors.text-muted}"
+    typography: "{typography.body}"
+  divider:
+    backgroundColor: "{colors.border}"
+    height: 2px
+  footer:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.on-background}"
+    typography: "{typography.title}"
+  footer-link:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.on-background-muted}"
+    typography: "{typography.body}"
+  chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.action}"
+    rounded: "{rounded.full}"
+    padding: 14px
 ---
 
 # Portfolio de Jean-Marc Koffi
 
 ## Overview
 
-Le portfolio présente un développeur à des recruteurs et à des clients. Il doit se lire comme un carnet de travail soigné : du papier clair, une encre presque noire, de grands titres serrés, et un seul orange qui signale ce qui agit. Chaque projet se reconnaît à la couleur de sa couverture.
+Le portfolio d'un développeur qui construit des produits complets en dirigeant des agents IA, pour des clients et des recruteurs à égalité. Il doit laisser l'impression d'un travail vivant et joueur, mais net : six couleurs franches, des titres énormes, et chaque geste répond avec un ressort. Jean-Marc y est celui qui orchestre ; les projets sont la preuve.
 
-- **Les mots que le site livre** : chaleureux, éditorial, net, personnel.
-- **Ce que ce fichier ne dit pas encore** : les références d'origine, et ce que le site ne doit pas ressembler à. Ils sont à écrire par le propriétaire.
-
-**À trancher par le propriétaire.** Le site retombe sur plusieurs des looks par défaut que nomme la page Design de Maedow Flow : un fond crème chaud (`#F7F5F0`) avec un accent orange (look « crème et terre cuite », sans les titres en sérif) ; en mode sombre, un presque noir tiède avec un seul accent vif ; des dégradés pastel en décor de couverture ; une étiquette en capitales espacées au-dessus des titres. Aucun n'est une faute. Chacun s'assume avec sa raison, inscrite ici, ou se reprend à l'étape Direction. En attendant, ce fichier les consigne sans les valider.
+- **Les mots du brief** : cool, dynamique, vivant ; joueur ; net, précis ; chaleureux, humain.
+- **Ne doit pas ressembler à** : le crème et l'orange de Claude, rejetés par Jean-Marc (« cette couleur-là propre à Claude que je n'aime pas ») ; aucun des looks par défaut d'un agent : le fond presque noir avec un seul accent acide, le journal, le kit SaaS, l'habillage de gabarit.
+- **Référence retenue** : Slush (<https://slush.app/>), seule référence depuis le 17/12/2026. On lui prend sa manière : les cartes arrondies sur fond noir, la bande qui défile, les capitales condensées, la palette franche, les pastilles à deux faces, les deux courbes, les apparitions et la transition de page en carrousel. On ne lui prend ni ses illustrations 3D, ni ses icônes animées, ni ses textes, ni son logo, ni son code : tout est recodé.
+- **Écartées en route** : Agentcard (le pied de page bleu) et l'étude « Stimulate » de Daniel Sun (le récit de la page projet), mises de côté quand Slush est devenue la seule référence.
 
 ## Colors
 
-- **`primary`**, l'orange, est l'accent : liens actifs et survolés, focus, bouton d'appel, mot mis en valeur d'un titre. Le texte posé dessus est l'encre (`on-primary`, 5,59:1), pas le blanc.
-- **Le thème clair** : fond papier (`light.background`), cartes en blanc ou en papier soutenu, encre `#1A1A18` (16,00:1 sur le fond), texte secondaire `#6B6961` (5,05:1 sur le fond, 4,57:1 sur `light.surface-muted`, sa surface la plus défavorable).
-- **Le thème sombre** (`html[data-theme="dark"]`) : nuit tiède `#13110E`, texte `#F4F1EA` (16,71:1), texte secondaire `#9C988C` (6,54:1 sur le fond, 6,13:1 sur `dark.surface`), et un orange plus clair (`dark.primary`, 7,29:1 sur le fond).
-- **Les sections inversées** (`light.inverse`) posent du blanc et du papier translucides sur l'encre : pastilles, bordures et textes secondaires y sont des transparences de `#FFFFFF`, que le contrôle des couleurs admet.
-- **Les couvertures** (`cover`) ne portent que l'encre : 9,92:1 au pire (`lilac-to`).
-- **`success`** ne sert qu'au point de disponibilité, un indicateur de 7 px cerclé de sa propre transparence (3,23:1 sur le fond, au-dessus des 3:1 d'un élément d'interface).
+- **`background`** (noir) : le fond de page, visible en fines bandes de 12 px entre les cartes et sous le pied de page. Aucun contenu ne s'y pose, sauf le pied de page, en `on-background` (blanc, 21:1) et `on-background-muted` (`#C8C8D0`, 12,63:1).
+- **`surface`** (blanc) : la carte des projets et la page projet. Texte `text` (noir, 21:1) ou `text-muted` (`#4A4A55`, 8,74:1).
+- **`surface-tint`** (bleu pâle) : la carte du haut de l'accueil et celle de la méthode. Noir dessus 17,72:1, `text-muted` 7,38:1.
+- **`primary`** (noir) : l'action principale, Contact et Me contacter. Blanc dessus, 21:1.
+- **`accent`**, six couleurs franches, toujours en aplats, jamais en texte : bleu `#4DA2FF`, jaune `#FFD731`, lavande `#E9CCFF`, vert `#55DB9C`, orange `#FB4903`, violet `#5C4ADE`. Chaque projet en reçoit une, qu'il garde partout : Maedow vert, Ciblea lavande, Maedow Flow bleu, Maedow Arch jaune, PIPV-PPED orange, e-Panacee violet. Un nouveau projet prend une couleur de cette liste ; s'il en faut une septième, elle entre ici d'abord, mesurée.
+- **`on-accent`** (noir) sur bleu 7,93:1, jaune 15,02:1, lavande 14,55:1, vert 12,00:1, orange 6,06:1. **`on-violet`** (blanc) sur violet 6,02:1. Écartés : le blanc sur l'orange (3,47:1) et le noir sur le violet (3,49:1).
+
+Pas de mode sombre : le noir est déjà le fond de page, et les cartes restent claires.
 
 ## Typography
 
-- **Geist** porte tout le site, chargée par `next/font` (variable `--font-geist`), avec Plus Jakarta Sans en repli. Les titres sont en graisse 500 et très resserrés, de -2 % (`title`) à -4,5 % (`display-xl`) ; ils suivent la largeur de l'écran par `clamp` (le titre de l'accueil de 44 à 88 px, ceux des pages de 44 à 104 px, celui du contact de 56 à 144 px).
-- **Labil Grotesk** est la signature : elle n'apparaît que sur la page À propos et dans le pied de page, auto-hébergée dans `web/public/fonts/`.
-- **Le texte courant** est à 14,5 px (16 px pour les chapeaux), interligne de 1,5 à 1,65.
-- **Les étiquettes** (`label`) sont en capitales, 11 px, espacées de 0,12 em.
+- **Archivo** (Google Fonts, OFL), en capitales, largeur 62 % (`font-stretch: 62%`), graisse 900, interlignage serré (0,8 à 0,86) : tous les titres. Elle remplace Lateral, la police de Slush, payante. L'italique sert aux titres qu'on veut en mouvement (la méthode, les cartes de faits, les tuiles du pied de page, le projet suivant).
+- **General Sans** (Fontshare, licence ITF FFL), de 400 à 700 : le texte, les pastilles, les étiquettes. Elle remplace Aeonik Pro, payante.
+- Les tailles de l'en-tête sont les maximums ; chaque titre suit la largeur de l'écran entre un minimum et ce maximum (`clamp()`) : `display` de 64 à 290 px pour le nom (jusqu'à 330 px pour le titre d'une page projet), `title-xl` de 54 à 150 px, `project-name` de 44 à 124 px, `title` de 48 à 104 px, `stat` de 38 à 72 px, `lede` de 22 à 34 px. Le corps reste à 18 px (19 px dans le récit d'une page projet).
+- `action` et `label` s'écrivent en capitales.
 
 ## Layout
 
-- Une gouttière de 56 px de chaque côté sur grand écran ; les sections respirent de 80 px en hauteur.
-- Les héros des pages sont des grilles à deux colonnes inégales (1,4 à 1,6 fr contre 1 fr), alignées sur le bas.
-- Points de rupture : 980 px (passage à une colonne) et 680 px (mobile), plus un réglage au-dessus de 1 025 px.
+- La page est une pile de cartes, chacune à 12 px des bords de l'écran et de sa voisine, sur le fond noir. Une bande lavande de 30 px défile tout en haut.
+- Le contenu d'une carte tient dans 1320 px, centré, avec des marges intérieures de 20 à 64 px sur les côtés et de 64 à 140 px en haut et en bas.
+- Le texte courant ne dépasse pas 34 caractères dans les résumés et reste sous 70 dans le récit.
+- La navigation est fixe : le rond du logo à gauche, les pastilles à droite, à 24 px du bord haut et des bords latéraux de la première carte (16 px sous 760 px).
+- Les projets se listent en lignes sur toute la largeur de la carte blanche : nom, phrase, année ; un filet noir de 2 px entre deux lignes.
+- Points de rupture : 960 px (les cartes de faits passent de quatre à deux colonnes), 760 px (les lignes de projets passent la phrase sous le nom, les rayons de carte tombent à 1,6em), 520 px (les cartes de faits sur une colonne, la navigation ne garde que Travaux et Contact). Lisible dès 320 px.
 
 ## Elevation & Depth
 
-Deux ombres seulement, de la teinte `shadow` en transparence : `0 12px 28px` à 6 % en clair et à 40 % en sombre, sous les cartes qui se soulèvent au survol. Un voile du haut vers le bas (de 35 % à 0) assombrit les images qui portent du texte. Le reste de la profondeur se lit par les surfaces et les bordures (`border`).
+Une seule ombre, dure et noire, décalée vers le bas à droite sans flou : `8px 8px 0` sur les captures (10 px sur le grand visuel d'une page projet). Elle ne sert qu'aux captures d'écran des projets. Le reste se lit par les aplats de couleur, les contours noirs de 2 px et la profondeur des animations.
 
 ## Shapes
 
-- `full` : boutons, pastilles, étiquettes, avatars et points.
-- `card` (14 px) : les cartes de service et de contenu.
-- `panel` (18 px) : les grands blocs des pages.
-- `cover` (20 px) : les couvertures de projet et la bannière de l'accueil.
-- `sm` (10 px) : les petites vignettes.
-- `focus` (3 px) : le contour de focus d'un lien.
+- `card` (40 px, 1,6em en mobile) : les cartes de page.
+- `tile` (28 px) : les cartes de faits et les tuiles du pied de page (22 px).
+- `media` (16 px) : les captures, avec un contour noir de 3 px.
+- `full` : les pastilles, les boutons, le logo, les puces.
 
 ## Motion & Micro-interaction
 
-- **Les changements d'état** : couleur d'un lien en `state-change`, bouton en `button` (il se soulève d'un pixel au survol), changement de thème en `theme-change`.
-- **Les révélations** (`.pf-reveal`) entrent en `reveal`. Sous `prefers-reduced-motion: reduce`, elles sont affichées d'emblée, sans mouvement.
-- **Les accordéons** de la FAQ s'ouvrent en `accordion`.
+GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défilement doux. Trois courbes : `default` (« net », `cubic-bezier(0.65, 0.05, 0, 1)`) pour ce qui se déplace, le ressort de `flip` et `enter` pour ce qui apparaît, et « vif » (`cubic-bezier(0.2, 0.9, 0.2, 1)`) pour les survols, qui doivent répondre tout de suite. Le ressort exact, celui du code, dépasse d'environ 14 % puis se pose ; en CSS : `linear(0, 0.5737 7.6%, 0.8382 11.87%, 0.9463 14.19%, 1.0292 16.54%, 1.0886 18.97%, 1.1258 21.53%, 1.137 22.97%, 1.1424 24.48%, 1.1423 26.1%, 1.1366 27.86%, 1.1165 31.01%, 1.0507 38.62%, 1.0219 42.57%, 0.9995 46.99%, 0.9872 51.63%, 0.9842 58.77%, 1.0011 81.26%, 1)`. Le `cubic-bezier` de l'en-tête n'en est qu'une approximation, faute de mieux dans le format.
+
+- **Chargement** : les lettres du nom roulent comme une machine à sous ; l'accroche et les boutons montent de 3em ; la navigation tombe du haut. Sur une page projet, les lettres du titre glissent une à une en partant de la dernière.
+- **Survol des pastilles** (`flip`) : la face blanche bascule en 3D vers le haut, la face de couleur monte avec le ressort. La page en cours garde sa face de couleur. Le rond du logo fait un tour entier.
+- **Survol d'une ligne de projet** (`fill`) : la ligne se remplit de la couleur du projet depuis le bas en 0,25 s, sur toute sa hauteur, filets du haut et du bas compris, sans arrondi ; la capture du projet sort au-dessus de la ligne avec le ressort, puis suit le curseur à l'horizontale. Pas de capture sur un écran tactile.
+- **Défilement** : la navigation escamote ses pastilles en descendant (le logo et Contact restent) et les rend en remontant ; les titres arrivent ligne par ligne en pivotant ; les lignes de projets arrivent l'une après l'autre ; la bande du haut et les tuiles du pied de page changent de sens avec le défilement.
+- **Transition de page** (`page-transition`) : au départ (1,35 s), la page devient une carte, recule et sort à gauche comme dans un carrousel ; une carte de couleur tirée de la palette prend le centre puis remplit l'écran. La page suivante s'ouvre sur cette même couleur, posée dans son `<head>` avant tout affichage : jamais d'écran noir ni de clignotement entre les deux pages. À l'arrivée (1,6 s), la carte de couleur recule et sort à gauche, la page arrive par la droite et reprend l'écran ; la navigation tombe à la fin.
+- **Moins d'animation** (`prefers-reduced-motion: reduce`) : plus de défilement doux, aucune bascule ni apparition, tout est visible d'emblée ; la transition de page devient un fondu de 0,3 s.
 
 ## Voice & Content Strategy
 
-- Le site est bilingue, français et anglais ; les textes vivent dans les dictionnaires de traduction et dans le CMS (Sanity), pas dans les composants.
-- Des phrases courtes et concrètes : ce qui a été construit, pour qui, avec quel résultat.
-- Jamais de tiret cadratin pour accoler une incise : deux-points, virgule, parenthèses ou deux phrases.
+- Le site vouvoie (« Je construis vos applications avec des agents IA, et je m’en porte garant »). Français d'abord, anglais à égalité.
+- Jean-Marc est le sujet : c'est lui qui dirige les agents. Jamais une phrase où les agents font le travail à sa place.
+- Des phrases courtes, deux au plus dans une accroche, qui se comprennent à la première lecture : pas de raccourci qui demande au lecteur de reconstituer le sens. Les titres sont des noms ou des questions, pas des slogans de produit.
+- Aucun chiffre ni résultat inventé : une section sans matière le dit (« résultats à écrire »).
 
 ## Components
 
-Les composants de base vivent dans `web/components/ui/` : `Button`, `ArrowButton` (variantes par défaut, accent et sombre), `Pill` et `Tag` (variantes par défaut, sombre et sur pastel), `Card`, `Label`, `StatusDot`, `Logo`. Les sections des pages vivent dans `web/components/layout/`. Le style passe par les classes préfixées de `globals.css` (`pf-` pour le commun, un préfixe par page : `ho-`, `sv-`, `ap-`, `ct-`, `pj-`, `tv-`), qui lisent les variables du thème.
+- **Carte** (`card`, `card-tint`) : un bloc de page, blanc ou bleu pâle ; ou couleur franche pour une carte de projet (le grand visuel vert de Maedow, le projet suivant en lavande).
+- **Bande** (`band`) : le texte « Disponible pour de nouveaux projets » qui défile en haut, en lavande.
+- **Pastille de navigation** (`nav-pill`, `nav-pill-face`) : deux faces empilées, blanche devant, de couleur derrière ; Contact en noir avec une face lavande. Focus visible : la face de couleur, comme au survol.
+- **Boutons** (`button`, `button-primary`) : la même bascule que les pastilles, en 52 px de haut.
+- **Logo** (`logo`) : un rond noir de 46 px, les initiales en Archivo.
+- **Ligne de projet** (`project-line`, `project-line-hover`, `project-summary`, `project-preview`) : nom, phrase en `text-muted`, année ; au survol ou au focus, la couleur du projet et sa capture.
+- **Carte de fait** (`fact-card`, `fact-card-orange`, `fact-card-violet`) : un chiffre ou un mot en `stat`, une phrase en bas, sur une couleur franche.
+- **Puce** (`chip`) : rôle, année, technologies d'un projet, contour noir ; la puce d'état (« Beta gratuite ») prend la couleur du projet.
+- **Filet** (`divider`) : 2 px noirs entre deux lignes de projets.
+- **Pied de page** (`footer`, `footer-link`) : sur le fond noir, « Un produit à construire ? », deux boutons, les liens, puis le nom en tuiles de couleur qui défilent.
 
 ## Do's and Don'ts
 
-- **À faire** : les variables du thème (`--bg`, `--ink`, `--muted`, `--line`, `--accent`…) dans les composants, jamais une couleur en clair ; une mesure de contraste pour chaque couleur de texte ajoutée, dans les deux thèmes ; un projet, une teinte de couverture.
-- **À éviter** : un second accent ; une ombre ailleurs que sous une carte qui se soulève ; du blanc sur l'orange.
-- **Écarts connus, à corriger chacun sur sa propre branche** :
-  - **Le survol des boutons passe le texte en blanc sur l'orange** (`.pf-btn-primary:hover`, `.pf-btn-light:hover`) : 3,12:1 en clair et 2,58:1 en sombre, sous les 4,5:1 qu'exige un texte de 14 px. L'encre sur l'orange passe (5,59:1 et 6,74:1).
-  - **Le lien actif ou survolé prend l'orange en texte** (`.pf-link-active`, `.pf-link:hover`) : 2,86:1 sur le fond clair. En sombre, `dark.primary` passe (7,29:1).
-  - **Des rayons hors échelle** : 6, 12 et 24 px, chacun employé une fois.
-  - **Les couleurs de shadcn/ui** déclarées dans `web/tailwind.config.ts` (`primary`, `muted`, `card`…) renvoient à des variables que le CSS ne définit pas ; aucun composant ne les emploie. Elles sont à retirer, ou à brancher sur ce thème.
+- **À faire** : écrire les noms de projets en capitales condensées. <!-- Jean-Marc, 17/12/2026 : « Capitales condensées ». --> Choix de Jean-Marc, raison non donnée.
+- **À faire** : lister les projets en lignes, une par projet, sur toute la largeur. <!-- Jean-Marc, 17/12/2026, tour 4 : « je veux que ce soit en ligne comme sur l'inspiration du bleu ». --> Choix de Jean-Marc, raison non donnée.
+- **À faire** : au survol, remplir la ligne d'un projet de la couleur de ce projet. <!-- Jean-Marc, 17/12/2026, tour 1 : « De la couleur du projet ». --> Choix de Jean-Marc, raison non donnée.
+- **À faire** : un remplissage au survol rapide, qui couvre toute la ligne, filets compris. <!-- Jean-Marc, 17/12/2026, tour 5 : « Le remplissage de background est un peu trop lent à mon goût. Et ce serait bien que la couleur remplisse bien sans les bordures en haut en bas ». --> Choix de Jean-Marc, raison non donnée.
+- **À faire** : passer d'une page à l'autre sans écran vide entre les deux : la couleur qui finit le départ est celle qui ouvre l'arrivée. <!-- Jean-Marc, 17/12/2026, tour 5 : « Normalement, ça doit aller directement sur la prochaine page. On ne doit pas voir la séparation de la page noire ». --> Raison de Jean-Marc : la transition doit mener directement à la page suivante.
+- **À faire** : une accroche qui se comprend à la première lecture. <!-- Jean-Marc, 17/12/2026, tour 5 : « Je dirige les agents, vos apps tiennent. Pour moi, ça n'a pas de sens ». --> Raison de Jean-Marc : sinon, elle n'a pas de sens pour qui la lit.
+- **À faire** : donner du jeu à la navigation dans la carte qui la porte, jamais collée à son bord. <!-- Jean-Marc, 17/12/2026, tour 4 : « Sépare la navbar du haut du site parce que j'ai l'impression que c'est un peu trop collé ». --> Raison de Jean-Marc : collée, elle paraît à l'étroit.
+- **À faire** : écrire chaque texte avec Jean-Marc pour sujet, celui qui dirige les agents. <!-- Jean-Marc, 17/12/2026 : « le texte fait comme si ce sont les agents qui font mon travail et non le fait que je les orchestre afin d'avoir des apps de qualité et solides ». --> Raison de Jean-Marc : c'est lui qui conduit, la qualité et la solidité viennent de son orchestration.
+- **À éviter** : une photo de Jean-Marc sur l'accueil. <!-- Jean-Marc, 17/12/2026 : « Mais sans ma photo ». --> Choix de Jean-Marc, raison non donnée ; ailleurs sur le site, à lui demander.
+- **À éviter** : des captures de projets en décor dans le haut de l'accueil. Seuls des objets 3D ou du même genre y auraient leur place. <!-- Jean-Marc, 17/12/2026, tour 3 : « si tu n'as pas objets 3D ou du genre retire les carrés d'images de projets ». --> Choix de Jean-Marc, raison non donnée.
+- **À éviter** : le crème et l'orange. <!-- Jean-Marc, 16/12/2026 : « cette couleur-là propre à Claude que je n'aime pas. L'orange et la couleur crème là. » --> L'orange franc `#FB4903` reste, en aplat, pour un projet et une carte de fait : ce n'est ni un accent unique ni posé sur du crème.
+- **À éviter** : du texte en couleur franche, ou une couleur hors de cette palette sans passer d'abord par ce fichier.
+- **À éviter** : reprendre les illustrations, les icônes animées, les textes, le logo ou le code de Slush.
+- **Écarts assumés** : le fond de page noir. C'est l'un des looks par défaut (fond presque noir avec un accent acide), gardé parce que Slush, choisie par Jean-Marc, le porte : ici le noir n'est que l'espace entre des cartes claires, et la couleur vient en masses, six teintes, jamais un accent seul.
+- **Écarts assumés** : des titres de 290 px et plus, en capitales serrées. Lisibilité moindre sur les mots longs, gardée parce que c'est la typo que Jean-Marc a retenue de Slush (« La typo condensée »). Un titre long passe en `title`, jamais coupé au milieu d'un mot.

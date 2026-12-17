@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A. Bleu franc : accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #FFFFFF; --surface: #EEF0FF; --texte: #000000; --attenue: #4B5160;
+    --bleu: #2B2BFF; --sur-bleu: #FFFFFF; --sur-bleu-2: #C9CCFF;
+    --titre: "Archivo", "Arial Narrow", sans-serif; --corps: "General Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.55 var(--corps); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+
+  /* Navigation en pastilles */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+  .logo { font: 900 28px/1 var(--titre); font-stretch: 62%; text-transform: uppercase; text-decoration: none; letter-spacing: -.01em; }
+  .pastilles { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--texte); border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .2s cubic-bezier(.3,1.6,.5,1), background .2s; }
+  .pastille:hover { transform: translateY(-3px) rotate(-2deg); }
+  .pastille.active { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); }
+  .pastille:focus-visible, .btn:focus-visible, .ligne a:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { padding-block: clamp(32px, 6vw, 72px) clamp(56px, 8vw, 112px); position: relative; }
+  .dispo { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: var(--attenue); margin: 0 0 20px; }
+  .dispo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--bleu); }
+  h1 { font: 900 clamp(64px, 12.5vw, 196px)/.86 var(--titre); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+  h1 .l { display: block; overflow: hidden; }
+  h1 .l > span { display: inline-block; animation: monte .8s cubic-bezier(.2,.9,.2,1) both; }
+  h1 .l:nth-child(2) > span { animation-delay: .08s; } h1 .l:nth-child(3) > span { animation-delay: .16s; } h1 .l:nth-child(4) > span { animation-delay: .24s; }
+  h1 .bleu { color: var(--bleu); }
+  @keyframes monte { from { transform: translateY(105%); } to { transform: none; } }
+  .sous { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-top: clamp(24px, 3vw, 40px); }
+  .lede { max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); margin: 0; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--texte); transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+  .btn:hover { transform: translateY(-3px); }
+  .btn.plein { background: var(--bleu); color: var(--sur-bleu); border-color: var(--bleu); }
+
+  /* Projets en lignes */
+  .projets, footer { scroll-margin-top: 88px; }
+  .projets h2 { font: 900 clamp(40px, 6vw, 88px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 24px; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--texte); }
+  .ligne { border-bottom: 2px solid var(--texte); }
+  .ligne a { display: grid; grid-template-columns: 1fr minmax(0, 34ch) auto; align-items: center; gap: 12px 32px; padding: 18px clamp(8px, 2vw, 24px); text-decoration: none; position: relative; isolation: isolate; }
+  .ligne a::before { content: ""; position: absolute; inset: 0; background: var(--bleu); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2,.9,.2,1); z-index: -1; }
+  .ligne a:hover::before, .ligne a:focus-visible::before { transform: none; }
+  .ligne a:hover, .ligne a:focus-visible { color: var(--sur-bleu); }
+  .nom { font: 900 clamp(44px, 7.5vw, 120px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; }
+  .quoi { font-size: 17px; }
+  .an { font-weight: 600; font-size: 17px; }
+  @media (max-width: 760px) { .ligne a { grid-template-columns: 1fr auto; } .quoi { grid-column: 1 / -1; } }
+
+  /* Méthode et parcours */
+  .bloc { padding-block: clamp(64px, 9vw, 128px); }
+  .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 4vw, 56px); }
+  .carte { background: var(--surface); border-radius: 28px; padding: clamp(24px, 3vw, 40px); }
+  .carte h3 { font: 900 clamp(36px, 4vw, 56px)/.92 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 16px; }
+  .carte p { margin: 0 0 12px; color: var(--attenue); }
+  .carte a { font-weight: 600; }
+  .chiffre { font: 900 clamp(72px, 9vw, 140px)/.85 var(--titre); font-stretch: 62%; color: var(--bleu); display: block; }
+
+  /* Pied de page bleu */
+  footer { background: var(--bleu); color: var(--sur-bleu); padding-top: clamp(56px, 7vw, 96px); overflow: hidden; }
+  .appel { font: 900 clamp(48px, 7vw, 112px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 28px; }
+  footer .btn { border-color: var(--sur-bleu); }
+  footer .btn.plein { background: var(--sur-bleu); color: var(--bleu); }
+  .liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; color: var(--sur-bleu-2); font-size: 16px; }
+  .geant { font: 900 14.5vw/.78 var(--titre); font-stretch: 62%; text-transform: uppercase; white-space: nowrap; margin: clamp(40px, 6vw, 80px) 0 -0.06em; letter-spacing: -.01em; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="logo" href="#">JMK</a>
+    <div class="pastilles">
+      <a class="pastille" href="#travaux">Travaux</a>
+      <a class="pastille" href="#">Services</a>
+      <a class="pastille" href="#">À propos</a>
+      <a class="pastille active" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="dispo">Disponible pour de nouveaux projets</p>
+    <h1>
+      <span class="l"><span>Des agents IA</span></span>
+      <span class="l"><span>au travail,</span></span>
+      <span class="l"><span class="bleu">des produits</span></span>
+      <span class="l"><span class="bleu">qui tiennent.</span></span>
+    </h1>
+    <div class="sous">
+      <p class="lede">Je conçois et livre des produits complets avec l'IA, du premier écran à la production.</p>
+      <div class="actions">
+        <a class="btn plein" href="#travaux">Voir les projets</a>
+        <a class="btn" href="#">Télécharger mon CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap projets" id="travaux">
+    <h2>Projets récents</h2>
+    <ul class="liste">
+      <li class="ligne"><a href="projet-maedow.html"><span class="nom">Maedow</span><span class="quoi">Un appel avec une équipe de postes IA, qui repart avec un plan prêt à coder</span><span class="an">2026</span></a></li>
+      <li class="ligne"><a href="#"><span class="nom">Ciblea</span><span class="quoi">IA de candidatures optimisées</span><span class="an">2025</span></a></li>
+      <li class="ligne"><a href="#"><span class="nom">Maedow Flow</span><span class="quoi">Workflow de dev avec agents IA</span><span class="an">2026</span></a></li>
+      <li class="ligne"><a href="#"><span class="nom">Maedow Arch</span><span class="quoi">Standard d'architecture front-end</span><span class="an">2026</span></a></li>
+      <li class="ligne"><a href="#"><span class="nom">PIPV-PPED</span><span class="quoi">Plateforme institutionnelle ivoirienne</span><span class="an">2025</span></a></li>
+      <li class="ligne"><a href="#"><span class="nom">e-Panacee</span><span class="quoi">E-commerce ivoirien</span><span class="an">2024</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap bloc">
+    <div class="deux">
+      <div class="carte">
+        <h3>La méthode</h3>
+        <p>Maedow Flow&nbsp;: un workflow open source pour construire des applications solides avec des agents IA, du premier prompt à la production.</p>
+        <p>Maedow Arch&nbsp;: un standard d'architecture modulaire pour TypeScript, React et Next.js.</p>
+        <a href="https://maedow-flow.vercel.app">Lire Maedow Flow</a>
+      </div>
+      <div class="carte">
+        <span class="chiffre">2+ ans</span>
+        <p>à construire des produits web en production. Dernier poste&nbsp;: Inexa, 2024-2026.</p>
+        <a href="#">Mon parcours</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="appel">Un produit à construire&nbsp;?</p>
+    <div class="actions">
+      <a class="btn plein" href="#">Me contacter</a>
+      <a class="btn" href="#">Télécharger mon CV</a>
+    </div>
+    <div class="liens"><span>Abidjan, Côte d'Ivoire</span><a href="https://github.com/Jean-Marc18">GitHub</a><a href="#">LinkedIn</a><span>Français, English</span></div>
+  </div>
+  <p class="geant" aria-hidden="true">Jean-Marc Koffi</p>
+</footer>
+</body>
+</html>

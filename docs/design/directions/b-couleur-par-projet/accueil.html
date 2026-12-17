@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Une couleur par projet : accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #F3F4F8; --blanc: #FFFFFF; --texte: #000000; --attenue: #4A4F5E;
+    --maedow: #1E7A46; --ciblea: #6A3DF0; --flow: #2452FF; --arch: #FFD23F;
+    --titre: "Bricolage Grotesque", system-ui, sans-serif; --corps: "Satoshi", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.55 var(--corps); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  a:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; border-radius: 12px; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(243, 244, 248, .9); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .logo { font: 800 22px/1 var(--titre); text-decoration: none; letter-spacing: -.02em; white-space: nowrap; }
+  @media (max-width: 480px) { .nav { flex-wrap: wrap; row-gap: 10px; } .nav .pastilles { justify-content: flex-start; flex-wrap: nowrap; } .nav .pastille { padding: 0 12px; font-size: 14px; } }
+  .pastilles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--blanc); border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .pastille:hover { transform: translateY(-3px) scale(1.04); }
+  .pastille.active { background: var(--texte); color: var(--blanc); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 5vw, 80px); padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px); }
+  h1 { font: 800 clamp(48px, 7.6vw, 120px)/.95 var(--titre); letter-spacing: -.035em; margin: 0; }
+  h1 .mot { display: inline-block; animation: saute .7s cubic-bezier(.3,1.5,.5,1) both; }
+  h1 .mot:nth-child(2) { animation-delay: .05s; } h1 .mot:nth-child(3) { animation-delay: .1s; } h1 .mot:nth-child(4) { animation-delay: .15s; }
+  h1 .mot:nth-child(5) { animation-delay: .2s; } h1 .mot:nth-child(6) { animation-delay: .25s; } h1 .mot:nth-child(7) { animation-delay: .3s; } h1 .mot:nth-child(8) { animation-delay: .35s; }
+  @keyframes saute { from { transform: translateY(40px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .lede { max-width: 36ch; font-size: clamp(18px, 1.6vw, 22px); margin: 24px 0 28px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--blanc); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .btn:hover { transform: translateY(-3px); }
+  .btn.plein { background: var(--texte); color: var(--blanc); }
+  .photo { width: clamp(200px, 26vw, 360px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin: 0; box-shadow: 0 0 0 10px var(--maedow), 0 0 0 20px var(--ciblea), 0 0 0 30px var(--flow), 0 0 0 40px var(--arch); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .photo { order: -1; margin: 40px auto 24px; } }
+
+  .titre-section { font: 800 clamp(32px, 4vw, 56px)/1 var(--titre); letter-spacing: -.03em; margin: 0 0 24px; }
+  .pile { display: grid; gap: 0; padding-bottom: 48px; }
+  .panneau { position: sticky; top: 84px; min-height: clamp(420px, 62vh, 620px); border-radius: clamp(28px, 4vw, 48px); padding: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center; text-decoration: none; color: var(--blanc); overflow: hidden; margin-bottom: 24px; }
+  .panneau.maedow { background: var(--maedow); } .panneau.ciblea { background: var(--ciblea); } .panneau.flow { background: var(--flow); } .panneau.arch { background: var(--arch); color: var(--texte); }
+  .panneau h3 { font: 800 clamp(48px, 7vw, 112px)/.92 var(--titre); letter-spacing: -.04em; margin: 0 0 16px; }
+  .panneau p { margin: 0 0 20px; font-size: clamp(17px, 1.4vw, 20px); max-width: 38ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta span { border: 2px solid currentColor; border-radius: 999px; padding: 4px 14px; font-weight: 500; font-size: 15px; }
+  .capture { margin: 0; transform: rotate(-4deg); transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+  .panneau:hover .capture { transform: rotate(-1deg) scale(1.03); }
+  .capture img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 16px; box-shadow: 0 24px 48px rgba(0, 0, 0, .28); }
+  @media (max-width: 860px) { .panneau { grid-template-columns: 1fr; position: relative; top: 0; min-height: 0; } }
+  .autres { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .autres a { display: flex; justify-content: space-between; gap: 16px; background: var(--blanc); border-radius: 20px; padding: 18px 24px; text-decoration: none; font-weight: 500; }
+  .autres a strong { font: 800 22px/1.2 var(--titre); }
+  .autres span { color: var(--attenue); }
+
+  .methode { padding-block: clamp(64px, 9vw, 128px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 5vw, 72px); }
+  .methode h2 { font: 800 clamp(36px, 4.4vw, 64px)/1 var(--titre); letter-spacing: -.03em; margin: 0 0 16px; }
+  .methode p { color: var(--attenue); margin: 0 0 12px; max-width: 46ch; }
+  .methode a { font-weight: 700; }
+  .chiffre { font: 800 clamp(80px, 10vw, 160px)/.85 var(--titre); letter-spacing: -.05em; display: block; margin-bottom: 12px; }
+
+  footer { padding-block: clamp(56px, 8vw, 112px) 40px; }
+  .appel { font: 800 clamp(48px, 8vw, 128px)/.92 var(--titre); letter-spacing: -.04em; margin: 0 0 32px; }
+  .points { display: flex; gap: 10px; margin-bottom: 28px; }
+  .points i { width: 28px; height: 28px; border-radius: 50%; display: block; }
+  .liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px; color: var(--attenue); font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="logo" href="#">Jean-Marc Koffi</a>
+    <div class="pastilles">
+      <a class="pastille active" href="#travaux">Travaux</a>
+      <a class="pastille" href="#">Services</a>
+      <a class="pastille" href="#">À propos</a>
+      <a class="pastille" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1><span class="mot">Des</span> <span class="mot">agents</span> <span class="mot">IA</span> <span class="mot">au travail,</span> <span class="mot">des</span> <span class="mot">produits</span> <span class="mot">qui</span> <span class="mot">tiennent.</span></h1>
+      <p class="lede">Je conçois et livre des produits complets avec l'IA, du premier écran à la production.</p>
+      <div class="actions">
+        <a class="btn plein" href="#travaux">Voir les projets</a>
+        <a class="btn" href="#">Télécharger mon CV</a>
+      </div>
+    </div>
+    <figure class="photo"><img src="../../../../web/public/photo1.jpg" alt="Jean-Marc Koffi, en chemise blanche, éclate de rire sur une chaise de jardin"></figure>
+  </section>
+
+  <section class="wrap" id="travaux">
+    <h2 class="titre-section">Projets récents</h2>
+    <div class="pile">
+      <a class="panneau maedow" href="projet-maedow.html">
+        <div>
+          <h3>Maedow</h3>
+          <p>Un appel avec une équipe de postes IA, qui repart avec un plan prêt à coder.</p>
+          <div class="meta"><span>2026</span><span>Créateur</span><span>Beta gratuite</span></div>
+        </div>
+        <figure class="capture"><img src="../_assets/maedow-salon.png" alt="L'écran de discussion de Maedow"></figure>
+      </a>
+      <a class="panneau ciblea" href="#">
+        <div>
+          <h3>Ciblea</h3>
+          <p>IA de candidatures optimisées : un CV et une lettre ciblés en moins de 60 secondes, par six agents.</p>
+          <div class="meta"><span>2025</span><span>AI · SaaS</span></div>
+        </div>
+        <figure class="capture"><img src="../../../../web/public/projects/ciblea/hero.png" alt="La page d'accueil de Ciblea"></figure>
+      </a>
+      <a class="panneau flow" href="#">
+        <div>
+          <h3>Maedow Flow</h3>
+          <p>Workflow open source pour construire des applications solides avec des agents IA.</p>
+          <div class="meta"><span>2026</span><span>Open source</span></div>
+        </div>
+        <figure class="capture"><img src="../../../../web/public/projects/maedow-flow.png" alt="Le site de Maedow Flow"></figure>
+      </a>
+      <a class="panneau arch" href="#">
+        <div>
+          <h3>Maedow Arch</h3>
+          <p>Standard d'architecture front-end, avec la config ESLint qui fait respecter les frontières entre couches.</p>
+          <div class="meta"><span>2026</span><span>Open source</span></div>
+        </div>
+        <figure class="capture"><img src="../../../../web/public/projects/maedow-arch-docs.png" alt="La documentation de Maedow Arch"></figure>
+      </a>
+    </div>
+    <ul class="autres">
+      <li><a href="#"><strong>PIPV-PPED</strong><span>Plateforme institutionnelle ivoirienne, 2025</span></a></li>
+      <li><a href="#"><strong>e-Panacee</strong><span>E-commerce ivoirien, 2024</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap methode">
+    <div>
+      <h2>La méthode</h2>
+      <p>Maedow Flow : un workflow open source pour construire des applications solides avec des agents IA, du premier prompt à la production.</p>
+      <p>Maedow Arch : un standard d'architecture modulaire pour TypeScript, React et Next.js.</p>
+      <a href="https://maedow-flow.vercel.app">Lire Maedow Flow</a>
+    </div>
+    <div>
+      <span class="chiffre">2+ ans</span>
+      <p>à construire des produits web en production. Dernier poste : Inexa, 2024-2026.</p>
+      <a href="#">Mon parcours</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="contact">
+  <div class="points" aria-hidden="true"><i style="background:var(--maedow)"></i><i style="background:var(--ciblea)"></i><i style="background:var(--flow)"></i><i style="background:var(--arch)"></i></div>
+  <p class="appel">Un produit à construire&nbsp;?</p>
+  <div class="actions">
+    <a class="btn plein" href="#">Me contacter</a>
+    <a class="btn" href="#">Télécharger mon CV</a>
+  </div>
+  <div class="liens"><span>Abidjan, Côte d'Ivoire</span><a href="https://github.com/Jean-Marc18">GitHub</a><a href="#">LinkedIn</a><span>Français, English</span></div>
+</footer>
+</body>
+</html>

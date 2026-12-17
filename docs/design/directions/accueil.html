@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  Maedow Flow, /direction : the comparison page of one key screen.
+  Copy it to docs/design/directions/<screen>.html, then fill the list below:
+  one entry per direction (or per variant during the rounds), named by what sets it apart,
+  its file relative to this page. Each file stays a self contained page that also opens alone.
+  Keys 1 to N and the arrows switch; ?v=2 in the address opens the second one.
+  The idea follows the variant picker of Emil Kowalski's prototype skill (MIT); the code is Maedow Flow's.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions : accueil</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+  iframe.visible { visibility: visible; }
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 16px; z-index: 1; margin: 0 auto;
+    width: fit-content; max-width: calc(100% - 32px); box-sizing: border-box;
+    display: flex; gap: 4px; padding: 4px; overflow-x: auto;
+    background: #fff; color: #000; border-radius: 999px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 4px 16px rgba(0, 0, 0, 0.2);
+    font: 500 14px/1 system-ui, sans-serif;
+  }
+  nav button {
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+    min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap;
+  }
+  nav button[aria-pressed="true"] { background: #000; color: #fff; }
+  nav button:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<script type="application/json" id="directions">
+[
+  {
+    "name": "Bleu franc",
+    "file": "a-bleu-franc/accueil.html"
+  },
+  {
+    "name": "Une couleur par projet",
+    "file": "b-couleur-par-projet/accueil.html"
+  },
+  {
+    "name": "L'atelier annoté",
+    "file": "c-atelier-annote/accueil.html"
+  },
+  {
+    "name": "Couleurs de projet, annotées",
+    "file": "d-couleurs-annotees/accueil.html"
+  },
+  {
+    "name": "La DA de Slush",
+    "file": "e-da-slush/accueil.html"
+  }
+]
+</script>
+<nav aria-label="Directions"></nav>
+<script>
+  const list = JSON.parse(document.getElementById("directions").textContent);
+  const nav = document.querySelector("nav");
+  const pairs = list.map((direction, i) => {
+    const frame = document.createElement("iframe");
+    frame.src = direction.file;
+    frame.title = direction.name;
+    document.body.append(frame);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `${i + 1} ${direction.name}`;
+    button.addEventListener("click", () => show(i));
+    nav.append(button);
+    return [frame, button];
+  });
+  let current = 0;
+  function show(i) {
+    current = (i + list.length) % list.length;
+    pairs.forEach(([frame, button], j) => {
+      frame.classList.toggle("visible", j === current);
+      button.setAttribute("aria-pressed", String(j === current));
+    });
+    document.title = list[current].name;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("v", current + 1);
+      history.replaceState(null, "", url);
+    } catch {
+      // A page opened from the disk may refuse to rewrite its address; switching still works.
+    }
+  }
+  addEventListener("keydown", (event) => {
+    const n = Number(event.key);
+    if (Number.isInteger(n) && n >= 1 && n <= list.length) show(n - 1);
+    else if (event.key === "ArrowRight") show(current + 1);
+    else if (event.key === "ArrowLeft") show(current - 1);
+  });
+  show((Number(new URLSearchParams(location.search).get("v")) || 1) - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. La DA de Slush : projet Maedow</title>
+<script>document.documentElement.classList.add("js");try{var a=JSON.parse(sessionStorage.getItem("arrivee")||"null");if(a&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("arrivee");h.style.setProperty("--rideau",a.couleur);h.style.background=a.couleur}}catch(e){}</script>
+<style>html.arrivee body::before{content:"";position:fixed;inset:0;z-index:100;background:var(--rideau)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="logo" href="accueil.html" data-transition aria-label="Jean-Marc Koffi, accueil">JMK</a>
+  <ul class="nav-liste">
+    <li><a class="pastille" style="--face: var(--bleu)" href="accueil.html" data-transition aria-current="page"><span class="devant">Travaux</span><span class="derriere" aria-hidden="true">Travaux</span></a></li>
+    <li><a class="pastille" style="--face: var(--jaune)" href="#"><span class="devant">Services</span><span class="derriere" aria-hidden="true">Services</span></a></li>
+    <li><a class="pastille" style="--face: var(--vert)" href="#"><span class="devant">À propos</span><span class="derriere" aria-hidden="true">À propos</span></a></li>
+    <li class="reste"><a class="pastille sombre" style="--face: var(--lavande)" href="#contact"><span class="devant">Contact</span><span class="derriere" aria-hidden="true">Contact</span></a></li>
+  </ul>
+</nav>
+
+<div class="page">
+  <div class="bande"><div class="bande-piste"><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span></div></div>
+
+  <main>
+    <section class="carte c-blanc tete">
+      <div class="contenu-entree">
+        <div class="dedans">
+          <a class="retour" href="accueil.html" data-transition data-monte>Tous les projets</a>
+          <h1 class="t titre-projet" data-titre-entree>Maedow</h1>
+          <p class="resume" data-monte>Un appel avec une équipe de postes IA&nbsp;: l'équipe parle à voix haute, l'utilisateur répond, et il repart avec un plan prêt à coder.</p>
+          <ul class="puces" data-monte><li>Créateur</li><li>2026</li><li class="plein">Beta gratuite</li></ul>
+          <ul class="puces" data-monte style="margin-top: 10px"><li>Next 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind 4</li><li>Dexie 4</li><li>Postgres</li><li>GSAP</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <figure class="carte grand-visuel" data-cartes>
+      <img src="../_assets/maedow-salon.png" alt="L'écran de discussion de Maedow : le Designer répond, l'ordre de passage de l'équipe s'affiche à droite" data-carte>
+      <figcaption>Le salon&nbsp;: l'équipe de construction au premier tour.</figcaption>
+    </figure>
+
+    <article class="carte c-blanc recit">
+      <div class="dedans">
+        <h2 class="t" data-titre-3d>Le problème</h2>
+        <blockquote>Seul, on tient tous les postes à la fois, et aucun correctement.</blockquote>
+        <p>Ce que les grandes boîtes ont de plus, ce ne sont pas de meilleures idées&nbsp;: c'est une équipe complète autour de chacune. Quelqu'un qui cadre, quelqu'un qui tranche la technique, quelqu'un qui dessine, quelqu'un qui cherche le trou.</p>
+
+        <h2 class="t" data-titre-3d>Ce que j'ai construit</h2>
+        <p>On compose l'équipe, on lui donne l'idée, on fixe qui préside et dans quel ordre chacun intervient.</p>
+        <ul class="postes"><li style="background: var(--bleu)">Product manager</li><li style="background: var(--jaune)">Lead tech</li><li style="background: var(--lavande)">Designer</li><li style="background: var(--vert)">Développeur</li><li style="background: var(--orange)">QA</li><li style="background: var(--bleu-pale)">Chef de projet</li></ul>
+        <p>Ailleurs, les IA débattent devant l'utilisateur&nbsp;; chez Maedow, elles le font trancher. Chaque utilisateur apporte ses clés, et ses discussions restent chez lui&nbsp;: une clé n'est jamais journalisée ni exposée.</p>
+
+        <h2 class="t" data-titre-3d>Ce que ça donne</h2>
+        <p class="vide">[résultats à écrire&nbsp;: premiers utilisateurs, retours, ce que le projet a appris]</p>
+      </div>
+    </article>
+
+    <a class="carte suivant" href="#"><div class="dedans"><span>Projet suivant</span><strong class="t t-incline">Ciblea</strong></div></a>
+  </main>
+
+  <footer class="pied" id="contact">
+    <h2 class="t" data-titre-3d>Un produit à construire&nbsp;?</h2>
+    <div class="boutons">
+      <a class="pastille" style="--face: var(--jaune)" href="#"><span class="devant">Me contacter</span><span class="derriere" aria-hidden="true">Me contacter</span></a>
+      <a class="pastille" style="--face: var(--lavande)" href="#"><span class="devant">Télécharger mon CV</span><span class="derriere" aria-hidden="true">Télécharger mon CV</span></a>
+    </div>
+    <div class="liens"><span>Abidjan, Côte d'Ivoire</span><a href="https://github.com/Jean-Marc18">GitHub</a><a href="#">LinkedIn</a><span>Français, English</span></div>
+    <div class="tuiles" aria-hidden="true"><span>Jean-Marc</span><span>Koffi</span><span>Jean-Marc</span><span>Koffi</span><span>Jean-Marc</span><span>Koffi</span></div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+<script src="mouvement.js"></script>
+</body>
+</html>

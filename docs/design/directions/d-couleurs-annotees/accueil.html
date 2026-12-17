@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couleurs de projet, annotées : accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #F3F4F8; --blanc: #FFFFFF; --texte: #000000; --attenue: #4A4F5E;
+    --maedow: #1E7A46; --ciblea: #6A3DF0; --flow: #2452FF; --arch: #FFD23F;
+    --titre: "Archivo", "Arial Narrow", sans-serif; --corps: "General Sans", system-ui, sans-serif; --main: "Caveat", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.55 var(--corps); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  a:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; }
+  .note { font: 700 clamp(24px, 2.2vw, 30px)/1.1 var(--main); }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(243, 244, 248, .92); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding-block: 14px; }
+  .logo { font: 900 28px/1 var(--titre); font-stretch: 62%; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 480px) { .nav { flex-wrap: wrap; } .nav .pastilles { justify-content: flex-start; flex-wrap: nowrap; } .nav .pastille { padding: 0 12px; font-size: 14px; } }
+  .pastilles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--blanc); border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .pastille:hover { transform: translateY(-3px) rotate(-2deg); }
+  .pastille.active { background: var(--texte); color: var(--blanc); }
+
+  .hero { position: relative; padding-block: clamp(32px, 6vw, 72px) clamp(56px, 8vw, 112px); }
+  h1 { font: 900 clamp(52px, 10vw, 150px)/.86 var(--titre); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+  h1 .l { display: block; overflow: hidden; white-space: nowrap; }
+  h1 .l > span { display: inline-block; animation: monte .8s cubic-bezier(.2,.9,.2,1) both; }
+  h1 .l:nth-child(2) > span { animation-delay: .08s; } h1 .l:nth-child(3) > span { animation-delay: .16s; } h1 .l:nth-child(4) > span { animation-delay: .24s; }
+  @keyframes monte { from { transform: translateY(105%); } to { transform: none; } }
+  .portrait { position: absolute; right: clamp(20px, 5vw, 64px); top: clamp(32px, 6vw, 80px); width: clamp(150px, 22vw, 300px); margin: 0; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 60% 30%; border-radius: 20px; transform: rotate(5deg); }
+  .portrait .note { display: flex; align-items: flex-end; gap: 6px; margin: 10px 0 0 -40px; transform: rotate(-5deg); }
+  .portrait svg { width: 48px; height: 48px; flex: none; }
+  .sous { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-top: clamp(24px, 3vw, 40px); }
+  .lede { max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); margin: 0; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--blanc); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .btn:hover { transform: translateY(-3px); }
+  .btn.plein { background: var(--texte); color: var(--blanc); }
+  @media (max-width: 760px) { .portrait { position: static; width: 58%; margin: 8px 16px 32px auto; } .portrait .note { margin-left: -24px; } }
+
+  .projets, footer { scroll-margin-top: 88px; }
+  .projets h2 { font: 900 clamp(40px, 6vw, 88px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 24px; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--texte); }
+  .ligne { border-bottom: 2px solid var(--texte); --c: var(--texte); --sur-c: var(--blanc); }
+  .ligne.maedow { --c: var(--maedow); } .ligne.ciblea { --c: var(--ciblea); } .ligne.flow { --c: var(--flow); } .ligne.arch { --c: var(--arch); --sur-c: var(--texte); }
+  .ligne a { display: grid; grid-template-columns: 1fr minmax(0, 32ch) auto; align-items: center; gap: 4px 32px; padding: 18px clamp(8px, 2vw, 24px); text-decoration: none; position: relative; isolation: isolate; }
+  .ligne a::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2,.9,.2,1); z-index: -1; }
+  .ligne a:hover::before, .ligne a:focus-visible::before { transform: none; }
+  .ligne a:hover, .ligne a:focus-visible { color: var(--sur-c); }
+  .nom { font: 900 clamp(44px, 7.5vw, 120px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; }
+  .ligne .pastille-c { display: inline-block; width: .32em; height: .32em; border-radius: 50%; background: var(--c); margin-left: .12em; vertical-align: .55em; }
+  .ligne.autre .pastille-c { display: none; }
+  .quoi { font-size: 17px; }
+  .quoi .note { display: block; font-size: 26px; color: var(--c); transform: rotate(-2deg); transform-origin: left; margin-top: 2px; }
+  .ligne.arch .quoi .note { color: var(--texte); }
+  .ligne a:hover .note, .ligne a:focus-visible .note { color: inherit; }
+  .an { font-weight: 600; font-size: 17px; }
+  @media (max-width: 760px) { .ligne a { grid-template-columns: 1fr auto; } .quoi { grid-column: 1 / -1; } }
+
+  .bloc { padding-block: clamp(64px, 9vw, 128px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 5vw, 72px); }
+  .bloc h2 { font: 900 clamp(40px, 5vw, 72px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 16px; }
+  .bloc p { color: var(--attenue); margin: 0 0 12px; max-width: 46ch; }
+  .bloc a { font-weight: 600; }
+  .chiffre { font: 900 clamp(80px, 10vw, 150px)/.85 var(--titre); font-stretch: 62%; text-transform: uppercase; display: block; }
+  .bloc .note { display: block; margin: 4px 0 12px; transform: rotate(-2deg); transform-origin: left; }
+
+  footer { padding-block: clamp(56px, 7vw, 96px) 0; overflow: hidden; }
+  .appel { font: 900 clamp(48px, 7vw, 112px)/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; margin: 0 0 28px; }
+  .liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; color: var(--attenue); font-size: 16px; }
+  .geant { display: flex; margin: clamp(40px, 6vw, 80px) 0 0; font: 900 13.5vw/.78 var(--titre); font-stretch: 62%; text-transform: uppercase; white-space: nowrap; letter-spacing: -.01em; justify-content: center; }
+  .geant span:nth-child(1) { color: var(--maedow); } .geant span:nth-child(2) { color: var(--ciblea); } .geant span:nth-child(3) { color: var(--flow); }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="logo" href="#">Jean-Marc Koffi</a>
+    <div class="pastilles">
+      <a class="pastille" href="#travaux">Travaux</a>
+      <a class="pastille" href="#">Services</a>
+      <a class="pastille" href="#">À propos</a>
+      <a class="pastille active" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <figure class="portrait">
+      <img src="../../../../web/public/photo1.jpg" alt="Jean-Marc Koffi, en chemise blanche, éclate de rire sur une chaise de jardin">
+      <figcaption class="note">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M44 44 C 34 28, 22 16, 6 8 M6 8 l11 -1 M6 8 l4 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>c'est moi</span>
+      </figcaption>
+    </figure>
+    <h1>
+      <span class="l"><span>Des agents IA</span></span>
+      <span class="l"><span>au travail,</span></span>
+      <span class="l"><span>des produits</span></span>
+      <span class="l"><span>qui tiennent.</span></span>
+    </h1>
+    <div class="sous">
+      <p class="lede">Je conçois et livre des produits complets avec l'IA, du premier écran à la production.</p>
+      <div class="actions">
+        <a class="btn plein" href="#travaux">Voir les projets</a>
+        <a class="btn" href="#">Télécharger mon CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap projets" id="travaux">
+    <h2>Projets récents</h2>
+    <ul class="liste">
+      <li class="ligne maedow"><a href="projet-maedow.html"><span class="nom">Maedow<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">Un appel avec une équipe de postes IA, qui repart avec un plan prêt à coder<span class="note" aria-hidden="true">six postes autour d'une idée</span></span><span class="an">2026</span></a></li>
+      <li class="ligne ciblea"><a href="#"><span class="nom">Ciblea<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">IA de candidatures optimisées<span class="note" aria-hidden="true">6 agents, moins de 60 s</span></span><span class="an">2025</span></a></li>
+      <li class="ligne flow"><a href="#"><span class="nom">Maedow Flow<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">Workflow de dev avec agents IA<span class="note" aria-hidden="true">open source</span></span><span class="an">2026</span></a></li>
+      <li class="ligne arch"><a href="#"><span class="nom">Maedow Arch<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">Standard d'architecture front-end<span class="note" aria-hidden="true">ESLint garde les frontières</span></span><span class="an">2026</span></a></li>
+      <li class="ligne autre"><a href="#"><span class="nom">PIPV-PPED<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">Plateforme institutionnelle ivoirienne</span><span class="an">2025</span></a></li>
+      <li class="ligne autre"><a href="#"><span class="nom">e-Panacee<i class="pastille-c" aria-hidden="true"></i></span><span class="quoi">E-commerce ivoirien</span><span class="an">2024</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap bloc">
+    <div>
+      <h2>La méthode</h2>
+      <p>Maedow Flow&nbsp;: un workflow open source pour construire des applications solides avec des agents IA, du premier prompt à la production.</p>
+      <p>Maedow Arch&nbsp;: un standard d'architecture modulaire pour TypeScript, React et Next.js.</p>
+      <a href="https://maedow-flow.vercel.app">Lire Maedow Flow</a>
+    </div>
+    <div>
+      <span class="chiffre">2+ ans</span>
+      <span class="note" aria-hidden="true">et chaque projet livré en production</span>
+      <p>à construire des produits web en production. Dernier poste&nbsp;: Inexa, 2024-2026.</p>
+      <a href="#">Mon parcours</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="appel">Un produit à construire&nbsp;?</p>
+    <div class="actions">
+      <a class="btn plein" href="#">Me contacter</a>
+      <a class="btn" href="#">Télécharger mon CV</a>
+    </div>
+    <div class="liens"><span>Abidjan, Côte d'Ivoire</span><a href="https://github.com/Jean-Marc18">GitHub</a><a href="#">LinkedIn</a><span>Français, English</span></div>
+  </div>
+  <p class="geant" aria-hidden="true"><span>Jean-</span><span>Marc&nbsp;</span><span>Koffi</span></p>
+</footer>
+</body>
+</html>
