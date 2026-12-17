@@ -118,7 +118,12 @@ const TransitionPilot = () => {
       return;
     }
 
-    const ms = prefersReducedMotion() ? FONDU_MS : dureeCarrousel();
+    const calme = prefersReducedMotion();
+    const ms = calme ? FONDU_MS : dureeCarrousel();
+    // La navigation reste en haut pendant le carrousel et ne tombe qu'une fois la
+    // page posée, comme dans la maquette (transition.css, data-nav-attente).
+    const html = document.documentElement;
+    if (!calme) html.setAttribute("data-nav-attente", "");
     // La page arrive complète : ses intros se posent sans jouer.
     marquerArrivee(ms / 1000 + MARGE_S);
     lenisInstance?.scrollTo(0, { immediate: true, force: true });
@@ -128,12 +133,14 @@ const TransitionPilot = () => {
 
     const fin = window.setTimeout(() => {
       enTransition.current = false;
+      html.removeAttribute("data-nav-attente");
       lenisInstance?.start();
       focaliserTitre();
     }, ms);
     return () => {
       window.clearTimeout(fin);
       enTransition.current = false;
+      html.removeAttribute("data-nav-attente");
       lenisInstance?.start();
     };
   }, [pathname]);

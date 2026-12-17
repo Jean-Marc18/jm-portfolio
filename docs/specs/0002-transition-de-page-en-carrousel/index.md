@@ -1,11 +1,11 @@
 # 0002. Transition de page en carrousel par les View Transitions
 
 **Date**: 2026-12-17
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
-Quand on change de page, la page qui part rétrécit en carte et glisse à gauche, pendant que la vraie page suivante entre par la droite puis reprend l'écran, en 1,45 s. On s'appuie sur les View Transitions du navigateur (il photographie l'ancienne page et anime la nouvelle), branchées sur le routeur de Next.js : pas d'iframe, pas de copie de page, et l'ancienne page reste affichée tant que la nouvelle n'est pas prête. Le retour arrière joue le carrousel à l'envers, « moins d'animation » donne un fondu de 0,3 s, et un navigateur trop ancien change simplement de page.
+Quand on change de page, la page qui part devient une carte et recule dans un carrousel en 3D, la vraie page suivante arrive de biais par la droite, le carrousel tourne, puis elle avance et reprend l'écran, en 1,45 s, comme dans la maquette validée. On s'appuie sur les View Transitions du navigateur (il photographie l'ancienne page et anime la nouvelle), branchées sur le routeur de Next.js : pas d'iframe, pas de copie de page, et l'ancienne page reste affichée tant que la nouvelle n'est pas prête. Le retour arrière joue le carrousel à l'envers, « moins d'animation » donne un fondu de 0,3 s, et un navigateur trop ancien change simplement de page.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ Quand on change de page, la page qui part rétrécit en carte et glisse à gauch
 - En tant que visiteur sensible au mouvement, je veux une transition courte et sans déplacement.
 
 **Acceptance criteria**:
-- **AC-1**: Un clic sur un lien interne vers une autre page joue le carrousel en 1,45 s et en trois temps. D'abord 0,35 s : l'écran visible rétrécit à 80 % et prend les coins arrondis de la carte. Puis 0,7 s : il part vers la gauche pendant que la nouvelle page, en carte de 80 %, entre par la droite. Enfin 0,4 s : la nouvelle carte reprend tout l'écran. Autour des cartes, on voit le fond noir du site ; jamais d'écran vide, de carte de couleur ni de clignotement.
+- **AC-1**: Un clic sur un lien interne vers une autre page joue en 1,45 s le carrousel en 3D de la maquette validée (géométrie plus bas) : l'écran visible s'arrondit et recule au fond, la nouvelle page arrive de biais par la droite, le carrousel tourne, puis la nouvelle carte avance et reprend tout l'écran. Autour des cartes, on voit le fond noir du site ; jamais d'écran vide, de carte de couleur ni de clignotement.
 - **AC-2**: Ce qui recule est tout l'écran visible au moment du clic (bande, carte ou pied selon le défilement). La navigation n'en fait pas partie : elle monte au départ et redescend à l'arrivée.
 - **AC-3**: Le bouton retour du navigateur ramène la page précédente à sa position de défilement, sans animation : l'essai de l'étape 1 a montré que Next 16.2 ne lance aucune transition sur `popstate`. (Texte d'origine : si le routeur permet d'animer le retour (essai de l'étape 1 du plan), il joue le carrousel inversé : la page précédente entre par la gauche, et le bouton suivant joue le carrousel de l'aller. Sinon, retour et suivant changent de page directement, sans contourner le routeur.)
 - **AC-4**: Une page qui arrive par un lien commence en haut.
@@ -25,7 +25,7 @@ Quand on change de page, la page qui part rétrécit en carte et glisse à gauch
 - **AC-8**: Après la transition, l'URL et le titre de l'onglet sont ceux de la nouvelle page. Le focus clavier est sur son titre principal (`h1`), et le lecteur d'écran annonce la nouvelle page.
 - **AC-9**: Après un carrousel (ou le fondu), la nouvelle page arrive complète : ses animations d'entrée se posent dans leur état final sans jouer, pour que la carte qui glisse ne soit jamais vide. Elles jouent toujours au premier chargement et sans support ; les apparitions au défilement restent. (Révisé pendant le build, décision de l'engineer : la version « après le carrousel » faisait glisser une carte vide.)
 - **AC-10**: Pas de carrousel pour le changement de langue, une ancre dans la même page, un lien vers la page courante, un lien externe ou un téléchargement.
-- **AC-11**: Sur téléphone, le carrousel est le même, avec le rayon de carte mobile du cadre (1,6em).
+- **AC-11**: Sur téléphone, le carrousel est le même, avec le rayon de carte mobile du cadre (`--radius-card-mobile`, 25,6 px).
 
 ## Decision
 
@@ -46,21 +46,21 @@ Le raisonnement et les options écartées : voir [rationale.md](rationale.md).
 **State transitions**:
 `repos → en attente (clic, page pas prête ; la pastille pulse) → carrousel (1,45 s, ou fondu de 0,3 s) → arrivée (focus sur h1, intros) → repos`. Sans support : `repos → arrivée` directement.
 
-**Géométrie du carrousel** (aller ; le retour, s'il est animé, en est le miroir) :
+**Géométrie du carrousel** : celle de la maquette validée, reprise telle quelle (`docs/design/directions/e-da-slush/mouvement.js`, fonction `partir()`). Un carrousel en 3D : chaque carte porte `perspective(1000px) translate3d(x, 0, z) rotateY(a)`, la courbe « net » (`--motion-page-transition-easing`) à chaque étape, et les étapes se chevauchent.
 
-| Temps | Ancienne page (capture de la fenêtre) | Nouvelle page |
+| Étape | Ancienne page (capture de la fenêtre) | Nouvelle page |
 |---|---|---|
-| 1 : 0 à 24 % (0,35 s) | `scale(1)` vers `scale(0.8)`, rayon 0 vers rayon de carte | hors champ à droite, invisible |
-| 2 : 24 à 72 % (0,7 s) | `translateX(0)` vers `translateX(calc(-100% - 12px))` à l'échelle 0,8 | `translateX(calc(100% + 12px))` vers `translateX(0)` à l'échelle 0,8, rayon de carte |
-| 3 : 72 à 100 % (0,4 s) | sortie, invisible | `scale(0.8)` vers `scale(1)`, rayon de carte vers 0 |
+| 0 → 0,5 s | recule au fond (`z` de 0 à −85vw), rayon 0 vers rayon de carte | |
+| 0,1 → 0,6 s | | de hors champ à droite (`x` 200 %, `z` −50vw, `rotateY(-45deg)`) vers la droite du carrousel (`x` 100 %, `z` −85vw, `rotateY(-22.5deg)`), rayon de carte |
+| 0,45 → 1 s | vers la gauche du carrousel (`x` −100 %, `z` −85vw, `rotateY(22.5deg)`) | vers le centre (`x` 0, `z` −85vw, `rotateY(0)`) |
+| 0,9 → 1,45 s | sort à gauche (`x` −200 %, `z` −50vw, `rotateY(45deg)`) | avance (`z` 0) et reprend l'écran, rayon vers 0 |
 
-- `transform-origin` au centre de la fenêtre ; l'intervalle de 12 px est `--space-page-margin`.
-- La courbe `--motion-page-transition-easing` s'applique à chaque temps (par keyframe, `animation-timing-function`), pas à l'animation entière : sinon les bornes de 24 % et 72 % se déforment.
-- Le rayon se lit en pixels, divisé par l'échelle pour donner le rayon voulu à l'écran : `--radius-card` (40 px) au-dessus de 760 px, et un nouveau jeton `--radius-card-mobile: 25.6px` (1,6em à 16 px) en dessous, déclaré sur `:root` en `@media (max-width: 760px)`. Un `em` ne vaut rien dans un pseudo-élément de transition.
+- Les images clés de `transition.css` sont l'échantillon, tous les 2 %, de cette chronologie GSAP rejouée telle quelle : on ne les retouche pas à la main, on les régénère depuis la maquette. Leurs pourcentages sont des fractions du jeton de durée.
+- Ce qui est pris au site plutôt qu'à la maquette : la vraie page suivante, capturée par le navigateur (pas d'iframe) ; le rayon des cartes du site, `--radius-card` (40 px) au-dessus de 760 px et `--radius-card-mobile` (25,6 px) en dessous, à la place des 2em de la maquette (un `em` ne vaut rien dans un pseudo-élément de transition) ; la durée et la courbe, lues dans les jetons.
 - Le fond du site est noir : les angles ne se voient bien que sur la bande lavande. Ce n'est pas un défaut.
 - Seule la racine est animée : `::view-transition-old(root)` et `::view-transition-new(root)`. Le déclencheur est un témoin d'un pixel rendu par `TransitionPilot` (`<ViewTransition key={pathname}>`, animé seulement pour `carrousel-avant`), et `html` porte `view-transition-name: root` en style direct : sans ce style, React neutralise la capture de la fenêtre (constat de l'essai, à revérifier à chaque montée de React).
-- Chaque règle d'animation est conditionnée au type, avec `:root:active-view-transition-type(carrousel-avant)`. Hors type, on pose `::view-transition-group(root) { animation: none }` pour couper le fondu par défaut du navigateur.
-- La nav : `view-transition-name: site-nav`, montée `translateY(-150%)` au temps 1, descente au temps 3, `animation-fill-mode: both` (sinon une image de clignotement). Au clic, `SiteNav` force `folded = false` avant le rendu de la nouvelle page, pour que la nav capturée soit dépliée aux deux bouts.
+- Chaque règle d'animation est conditionnée au type, avec `:root:active-view-transition-type(carrousel-avant)`. Hors type, toutes les animations de transition sont coupées (`:root:not(:active-view-transition-type(carrousel-avant))`, groupes, anciennes et nouvelles vues) : sans cela, une navigation sans type jouait le fondu de 0,25 s du navigateur (constat de `/check verify`).
+- La nav, comme dans la maquette : `view-transition-name: site-nav` ; l'ancienne monte de 160 % en 0,4 s au départ ; la nouvelle reste en haut pendant tout le carrousel (`html[data-nav-attente]`, posé par `TransitionPilot`), puis la vraie tombe en 0,8 s avec la courbe « net » une fois la page posée. Au clic, `SiteNav` force `folded = false` avant le rendu de la nouvelle page, pour que la nav capturée soit dépliée aux deux bouts.
 - Pulsation de la pastille en attente : opacité de 1 à 0,6, 900 ms, en boucle, tant que `pending` est vrai (jusqu'au départ du carrousel). Elle est coupée sous mouvement réduit.
 
 **API surface** (interface de code, pas de route HTTP) :
@@ -83,9 +83,9 @@ Le raisonnement et les options écartées : voir [rationale.md](rationale.md).
 | Retour arrière | animé ou non | résultat de l'essai de l'étape 1 ; si animé, type `carrousel-retour` par la Navigation API (`navigationType === "traverse"`, index plus petit) |
 | Clic pendant la transition | ignoré | drapeau `enTransition` de `TransitionPilot`, vrai du départ jusqu'à `transition.finished` ; en phase de capture, `preventDefault()` sur les clics de liens internes |
 | Lien vers la page courante | pas de navigation | `pathname + search` normalisés de la cible comparés à ceux de la page, à l'écoute du clic ; un `#hash` seul reste une ancre |
-| Durées et courbe | 1,45 s ; temps 0,35 / 0,7 / 0,4 s | jeton `--motion-page-transition-duration` (`tokens.css`) ; les trois temps sont des fractions de ce jeton (24 %, 72 %, 100 %) |
-| Taille des cartes | 80 % | constante de `transition.css` (décidée ici) |
-| Coins des cartes | rayon de carte | jeton `--radius-card` ; sous 760 px, 1,6em comme `.site-card` |
+| Durées et courbe | 1,45 s ; étapes de la maquette | jeton `--motion-page-transition-duration` (`tokens.css`) ; les étapes sont des fractions de ce jeton, échantillonnées depuis `mouvement.js` |
+| Profondeur, rotations, perspective | `z` −85vw et −50vw, 22,5° et 45°, 1000 px | la maquette validée (`mouvement.js`, `PLACES`) |
+| Coins des cartes | rayon de carte | jeton `--radius-card` ; sous 760 px, `--radius-card-mobile` |
 | Fond autour des cartes | noir | jeton `--color-background` sur `::view-transition` |
 | Fondu réduit | 0,3 s | `@media (prefers-reduced-motion: reduce)` dans `transition.css` |
 | Support | animer ou non | `typeof document.startViewTransition === "function"` |
@@ -111,7 +111,7 @@ Le raisonnement et les options écartées : voir [rationale.md](rationale.md).
 **Security model**: sans objet. La feature ne lit ni n'écrit aucune donnée.
 
 **Critical test scenarios**:
-- Happy path : de l'accueil vers Services, capture image par image ; à aucun moment l'écran n'est vide ou d'une seule couleur, et les trois temps durent 0,35, 0,7 et 0,4 s (± 50 ms). Vérifie **AC-1**, **AC-2**, **AC-4**.
+- Happy path : de l'accueil vers Services, capture image par image ; à aucun moment l'écran n'est vide ou d'une seule couleur, et les images, aux mêmes instants, correspondent à celles de la maquette. Vérifie **AC-1**, **AC-2**, **AC-4**.
 - Retour : Services, puis retour du navigateur ; la page précédente revient à la position de défilement quittée, par la gauche si l'essai a permis l'animation, directement sinon. Vérifie **AC-3**.
 - Clic pendant le carrousel : un second clic sur une pastille ne fait rien, l'animation va au bout. Vérifie **AC-1**.
 - Réseau lent et intros : les titres de la nouvelle page ne commencent à se découper qu'après la reprise de l'écran. Vérifie **AC-9**.
@@ -120,14 +120,14 @@ Le raisonnement et les options écartées : voir [rationale.md](rationale.md).
 - Sans support (`document.startViewTransition` supprimé avant le chargement) : changement direct, intros immédiates. Vérifie **AC-7**, **AC-9**.
 - Clavier : Tab sur une pastille, Entrée ; après la transition, `document.activeElement` est le `h1` et le titre a changé. Vérifie **AC-8**.
 - Non-déclencheurs : la langue, une ancre, la page courante, le CV en téléchargement ; aucun carrousel. Vérifie **AC-10**.
-- 390 px : même carrousel, rayon 1,6em. Vérifie **AC-11**.
+- 390 px : même carrousel, rayon `--radius-card-mobile`. Vérifie **AC-11**.
 
 ## Build plan
 
 Tracer Bullet : d'abord un essai sur le point incertain, puis un trajet complet (un lien de la nav, l'aller) prouvé dans le navigateur, puis le reste par couches.
 
 1. Essai : activer `experimental.viewTransition`, poser `<ViewTransition>` sans nom autour de `{children}`, puis vérifier deux choses dans Chromium. D'abord, que React déclenche bien une transition de la racine sur une navigation typée ; sinon, l'enveloppe passe à `.site-page`. Ensuite, si un `popstate` (bouton retour) peut être animé. Consigner le résultat dans la spec (une ligne dans `## Follow-up`). Satisfait **AC-1**, **AC-3**.
-2. Écrire `transition.css` avec les trois temps de l'aller, selon la géométrie, conditionnés au type. Ajouter le jeton `--radius-card-mobile` dans `tokens.css`. Essayer sur une pastille de la nav. Satisfait **AC-1**, **AC-11**.
+2. Écrire `transition.css` avec les étapes de l'aller, selon la géométrie, conditionnés au type. Ajouter le jeton `--radius-card-mobile` dans `tokens.css`. Essayer sur une pastille de la nav. Satisfait **AC-1**, **AC-11**.
 3. Sortir la nav de la capture (`view-transition-name: site-nav`), forcer son dépliage au clic, l'animer. Satisfait **AC-2**.
 4. Créer `PageLink`, remplacer les 7 fichiers qui importent `next/link` (dont `FlipPill` et le logo de `SiteNav`), et ajouter un contrôle qui échoue si `from "next/link"` apparaît hors de `PageLink.tsx` (script lancé par `npm run verify`). Les liens externes, de téléchargement et d'ancre restent des `<a>`. Satisfait **AC-1**, **AC-10**.
 5. Écrire `TransitionPilot` : la réserve de garde au clic, `setCover` dans le `useLayoutEffect` (rien pendant le préchargeur), le haut de page et l'arrêt de Lenis, le verrou des clics pendant la transition, la comparaison avec la page courante. Ajouter `setCover` à `cover.ts`. Satisfait **AC-4**, **AC-7**, **AC-9**, **AC-10**.
@@ -154,7 +154,7 @@ Tracer Bullet : d'abord un essai sur le point incertain, puis un trajet complet 
 
 ## Follow-up
 
-- [ ] Ajouter au `DESIGN.md` (prose du mouvement `page-transition`) les trois temps, les 80 % et le signal d'attente, une fois validés à l'écran.
+- [ ] Ajouter au `DESIGN.md` (prose du mouvement `page-transition`) le carrousel en 3D repris de la maquette, la nav qui tombe après l'arrivée et le signal d'attente, une fois validés à l'écran.
 - [ ] Au `/sync` : consigner dans `AGENTS.md` la règle « un lien interne passe par `PageLink` ».
 - [x] Résultat de l'essai de l'étape 1 : une enveloppe sans animation ne déclenche rien, React neutralise la racine sans nom en style direct, et le retour arrière (`popstate`) ne lance aucune transition. Le build suit ces trois constats.
 - [ ] Vérifier dans Safari et Firefox récents (les View Transitions entre documents du même site y sont arrivées plus tard que dans Chromium).

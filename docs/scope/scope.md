@@ -20,7 +20,7 @@ La migration part de la branche de la direction (`feat/direction`) : une seule p
 | 2 | Retrait du mode sombre | Foundation | planned |
 | 3 | Mouvement de base | Foundation | planned |
 | 4 | Cadre des pages : navigation, bande, pied de page | Foundation | in-progress |
-| 5 | Transition de page en carrousel | Foundation | in-progress |
+| 5 | Transition de page en carrousel | Foundation | done |
 | 6 | Accueil | Slice 1 | planned |
 | 7 | Page projet | Slice 2 | planned |
 | 8 | Travaux | Slice 3 | planned |
@@ -72,7 +72,7 @@ Ce qui entoure chaque page dans les écrans approuvés : la carte de page sur fo
 
 code: `web/components/layout/frame/`, `web/components/ui/FlipPill.tsx`, `web/app/styles/frame.css`
 
-### 5. Transition de page en carrousel · in-progress
+### 5. Transition de page en carrousel · done
 Au clic sur un lien interne, la page devient une carte et recule ; la vraie page suivante arrive par la droite dans le carrousel, puis reprend l'écran. Rien ne s'intercale entre les deux. Avec le routeur de Next.js, sans iframe.
 **Done when:** le passage entre deux pages ne montre que la page qui part et celle qui arrive, sans écran vide ni clignotement ; le retour arrière du navigateur fonctionne ; avec moins d'animation demandé, un fondu de 0,3 s ; l'URL, le titre et le focus suivent la nouvelle page.
 - [x] Design it (spec): `/architect transition de page en carrousel`
@@ -81,7 +81,7 @@ Au clic sur un lien interne, la page devient une carte et recule ; la vraie page
   - [x] Le carrousel de l'aller, la nav qui monte et descend, `PageLink` partout (AC-1, AC-2, AC-10, AC-11)
   - [x] `TransitionPilot` : la page arrive complète, Lenis, verrou, haut de page, focus sur le `h1` (AC-4, AC-7, AC-8, AC-9)
   - [x] Le retour direct (essai), le fondu réduit, le signal d'attente, retrait de l'ancienne transition (AC-3, AC-5, AC-6)
-- [ ] Verify it: `/check verify transition de page en carrousel`
+- [x] Verify it: `/check verify transition de page en carrousel`
 Spec : [0002](../specs/0002-transition-de-page-en-carrousel/index.md) · code dans `web/components/layout/frame/TransitionPilot.tsx`, `web/components/ui/PageLink.tsx`, `web/app/styles/transition.css`, `web/lib/animations/cover.ts`
 
 ## Slice 1: Accueil
