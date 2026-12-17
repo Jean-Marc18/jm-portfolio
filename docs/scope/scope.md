@@ -68,7 +68,7 @@ Les trois courbes (« net », ressort, « vif »), le défilement doux, le charg
 Ce qui entoure chaque page dans les écrans approuvés : la carte de page sur fond noir, la bande « Disponible pour de nouveaux projets », la navigation en pastilles à deux faces avec le logo (le portrait de Jean-Marc en noir et blanc), qui s'escamote au défilement, et le pied de page avec sa bande de tuiles.
 **Done when:** le cadre correspond aux écrans approuvés, côte à côte, à 1440 et à 390 px ; la navigation se mène au clavier avec un focus visible ; la page en cours garde sa face de couleur ; FR et EN.
 - [x] `/develop cadre des pages`
-- [ ] Verify it: `/check design` sur le cadre
+- [x] Verify it: `/check design` sur le cadre (Approve, `docs/reviews/2026-12-17-feat-cadre-des-pages-design.md`)
 
 code: `web/components/layout/frame/`, `web/components/ui/FlipPill.tsx`, `web/app/styles/frame.css`
 

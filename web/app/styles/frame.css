@@ -197,7 +197,7 @@
 .site-nav__list {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -291,7 +291,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 .site-footer__links {
   display: flex;
@@ -343,7 +343,7 @@
   z-index: 10000;
   top: var(--space-sm);
   left: var(--space-sm);
-  padding: 10px var(--space-md);
+  padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-full);
   background: var(--color-primary);
   color: var(--color-on-primary);
