@@ -182,11 +182,8 @@
   }
 }
 
-/* Le rond « + » : seulement quand la place manque (voir plus bas) */
-.site-nav__plus-item {
-  display: none;
-}
-.site-nav__plus {
+/* Les ronds de la navigation : la langue, et le « + » quand la place manque */
+.site-nav__round {
   display: grid;
   place-items: center;
   flex: none;
@@ -198,12 +195,30 @@
   background: var(--color-surface);
   color: var(--color-text);
   cursor: pointer;
-  transition: transform var(--motion-flip-duration) var(--motion-flip-easing);
+  transition:
+    transform var(--motion-flip-duration) var(--motion-flip-easing),
+    background-color var(--motion-fill-duration) var(--motion-fill-easing);
   -webkit-tap-highlight-color: transparent;
 }
-.site-nav__plus:focus-visible {
+.site-nav__round:focus-visible {
   outline: 3px solid var(--color-accent-violet);
   outline-offset: 3px;
+}
+/* La langue : le drapeau remplit le rond et tourne au survol, comme le logo */
+.site-nav__lang {
+  overflow: hidden;
+  transition: transform 1s var(--motion-flip-easing);
+}
+.site-nav__lang svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.site-nav__lang:hover {
+  transform: rotate(360deg);
+}
+.site-nav__plus-item {
+  display: none;
 }
 .site-nav__plus-bar {
   grid-area: 1 / 1;
@@ -265,30 +280,6 @@
 .site-footer :focus-visible {
   outline: 3px solid var(--color-accent-violet);
   outline-offset: 3px;
-}
-.site-lang {
-  display: inline-flex;
-  gap: var(--space-sm);
-}
-/* La langue affichée est en blanc ; l'autre, qu'on peut choisir, est soulignée
-   comme un lien. */
-.site-lang button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.site-lang button:hover {
-  color: var(--color-on-background);
-}
-.site-lang button[aria-pressed="true"] {
-  color: var(--color-on-background);
-  text-decoration: none;
-  cursor: default;
 }
 
 /* La bande de tuiles : le nom, en couleurs franches */
@@ -370,6 +361,9 @@
   .site-nav__keep {
     order: -2;
   }
+  .site-nav .site-nav__round {
+    font-size: 12px;
+  }
   .site-nav__list::before {
     content: "";
     order: -1;
@@ -398,7 +392,7 @@
   .flip-pill__back,
   .site-logo,
   .site-nav__fold,
-  .site-nav__plus,
+  .site-nav__round,
   .site-nav__plus-bar,
   .site-skip-link {
     transition: none !important;

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import LanguageSwitch from "@/components/common/LanguageSwitch";
 import FlipPill, { type Face } from "@/components/ui/FlipPill";
 import { routePaths, type RouteKey } from "@/constants";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -25,8 +26,9 @@ const isCurrent = (key: RouteKey, pathname: string) => {
 /**
  * La navigation (DESIGN.md, « Layout » et « Motion ») : fixe, le rond du logo à
  * gauche, les pastilles à droite. En descendant, Travaux, Services et À propos
- * s'escamotent vers le haut ; ils reviennent en remontant. Sous 520 px, un rond
- * « + » les fait entrer par la droite.
+ * s'escamotent vers le haut ; ils reviennent en remontant. Le rond de la langue
+ * et Contact restent. Sous 520 px, un rond « + » fait entrer les trois autres
+ * par la droite.
  */
 const SiteNav = () => {
   const { t } = useLanguage();
@@ -101,7 +103,7 @@ const SiteNav = () => {
           <button
             ref={plusRef}
             type="button"
-            className="site-nav__plus"
+            className="site-nav__round site-nav__plus"
             aria-expanded={open}
             aria-label={t.nav.menu}
             onClick={() => setOpen((o) => !o)}
@@ -121,6 +123,9 @@ const SiteNav = () => {
             </FlipPill>
           </li>
         ))}
+        <li className="site-nav__keep site-nav__keep--lang">
+          <LanguageSwitch />
+        </li>
         <li className="site-nav__keep">
           <FlipPill
             href={routePaths.contact}

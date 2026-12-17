@@ -2,7 +2,6 @@
 
 import { useRef, type CSSProperties } from "react";
 import FlipPill, { type Face } from "@/components/ui/FlipPill";
-import LanguageSwitch from "@/components/common/LanguageSwitch";
 import { routePaths } from "@/constants";
 import { useSiteContent } from "@/lib/content/SiteContentContext";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -16,7 +15,7 @@ const TILES = Array.from({ length: 12 }, (_, i) => NAME[i % 2]);
 
 /**
  * Le pied de page (DESIGN.md, « footer » et « footer-link ») : sur le fond noir,
- * le titre d'appel, deux boutons, les liens et le choix de la langue, puis le nom
+ * le titre d'appel, deux boutons, les liens, puis le nom
  * en tuiles de couleur qui défilent et changent de sens avec le défilement.
  */
 const SiteFooter = () => {
@@ -69,9 +68,6 @@ const SiteFooter = () => {
             </a>
           </li>
         ))}
-        <li>
-          <LanguageSwitch />
-        </li>
       </ul>
 
       <div ref={tilesRef} className="site-tiles" aria-hidden="true">

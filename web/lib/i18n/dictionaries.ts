@@ -10,6 +10,7 @@ export const dictionaries = {
       contact: "Contact",
       menu: "Menu",
       main: "Navigation principale",
+      switchLanguage: "Afficher le site en anglais",
       available: "Disponible pour de nouveaux projets",
     },
     hero: {
@@ -227,7 +228,6 @@ export const dictionaries = {
       contact: "Me contacter",
       cv: "Télécharger mon CV",
       links: "Liens",
-      language: "Langue",
     },
     travauxPage: {
       heroLabel: "Sélection / 06 projets",
@@ -694,6 +694,7 @@ export const dictionaries = {
       contact: "Contact",
       menu: "Menu",
       main: "Main navigation",
+      switchLanguage: "View the site in French",
       available: "Available for new projects",
     },
     hero: {
@@ -910,7 +911,6 @@ export const dictionaries = {
       contact: "Contact me",
       cv: "Download my CV",
       links: "Links",
-      language: "Language",
     },
     travauxPage: {
       heroLabel: "Selection / 06 projects",
