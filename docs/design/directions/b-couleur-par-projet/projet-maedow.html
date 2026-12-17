@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B. Une couleur par projet : projet Maedow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #F3F4F8; --blanc: #FFFFFF; --texte: #000000; --attenue: #4A4F5E;
+    --maedow: #1E7A46; --maedow-clair: #E3F1E8; --maedow-encre: #0F3D23; --ciblea: #6A3DF0;
+    --titre: "Bricolage Grotesque", system-ui, sans-serif; --corps: "Satoshi", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.6 var(--corps); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  .etroit { max-width: 760px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 12px; }
+
+  header { position: sticky; top: 0; z-index: 20; background: var(--maedow); color: var(--blanc); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .logo { font: 800 22px/1 var(--titre); text-decoration: none; letter-spacing: -.02em; white-space: nowrap; }
+  @media (max-width: 480px) { .nav { flex-wrap: wrap; row-gap: 10px; } .nav .pastilles { justify-content: flex-start; flex-wrap: nowrap; } .nav .pastille { padding: 0 12px; font-size: 14px; } }
+  .pastilles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--blanc); border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .pastille:hover { transform: translateY(-3px) scale(1.04); }
+  .pastille.active { background: var(--blanc); color: var(--maedow-encre); }
+
+  .tete { background: var(--maedow); color: var(--blanc); padding-bottom: clamp(140px, 18vw, 260px); }
+  .retour { display: inline-block; padding-top: clamp(24px, 4vw, 48px); font-weight: 500; font-size: 16px; }
+  h1 { font: 800 clamp(80px, 15vw, 240px)/.85 var(--titre); letter-spacing: -.05em; margin: 16px 0 0; animation: saute .8s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes saute { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .contexte { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(24px, 3vw, 40px); align-items: start; }
+  .contexte p { font-size: clamp(20px, 2vw, 26px); line-height: 1.4; margin: 0; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 16px; }
+  dt { font-weight: 700; } dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { border: 1.5px solid var(--blanc); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+  @media (max-width: 760px) { .contexte { grid-template-columns: 1fr; } }
+
+  .visuel { margin: calc(-1 * clamp(110px, 15vw, 220px)) auto 0; max-width: 1200px; padding-inline: clamp(16px, 4vw, 48px); }
+  .visuel img { display: block; width: 100%; border-radius: clamp(16px, 2vw, 28px); transform: rotate(-1.5deg); box-shadow: 0 32px 64px rgba(15, 61, 35, .3); }
+  .legende { color: var(--attenue); font-size: 15px; text-align: center; margin: 24px 0 0; }
+
+  .recit { padding-block: clamp(56px, 8vw, 112px); }
+  .recit h2 { font: 800 clamp(36px, 4.4vw, 60px)/1 var(--titre); letter-spacing: -.03em; margin: clamp(48px, 6vw, 80px) 0 20px; }
+  .recit h2:first-child { margin-top: 0; }
+  .recit p { margin: 0 0 18px; }
+  blockquote { margin: 0 0 24px; font: 800 clamp(28px, 3.2vw, 40px)/1.1 var(--titre); letter-spacing: -.02em; color: var(--maedow); }
+  .postes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; padding: 0; list-style: none; }
+  .postes li { background: var(--maedow-clair); color: var(--maedow-encre); border-radius: 999px; padding: 8px 16px; font-weight: 500; }
+  .vide { border: 2px dashed var(--attenue); border-radius: 20px; padding: 20px; color: var(--attenue); }
+
+  .suivant { display: block; margin: 0 clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px); border-radius: clamp(28px, 4vw, 48px); background: var(--ciblea); color: var(--blanc); text-decoration: none; padding: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 56px); }
+  .suivant span { display: block; font-size: 16px; font-weight: 500; }
+  .suivant strong { font: 800 clamp(64px, 11vw, 180px)/.9 var(--titre); letter-spacing: -.05em; display: inline-block; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .suivant:hover strong { transform: translateX(16px); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="logo" href="accueil.html">Jean-Marc Koffi</a>
+    <div class="pastilles">
+      <a class="pastille active" href="accueil.html#travaux">Travaux</a>
+      <a class="pastille" href="#">Services</a>
+      <a class="pastille" href="#">À propos</a>
+      <a class="pastille" href="#">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="tete">
+    <div class="wrap">
+      <a class="retour" href="accueil.html#travaux">Tous les projets</a>
+      <h1>Maedow</h1>
+      <div class="contexte">
+        <p>Un appel avec une équipe de postes IA : l'équipe parle à voix haute, l'utilisateur répond, et il repart avec un plan prêt à coder.</p>
+        <dl>
+          <dt>Rôle</dt><dd>Créateur</dd>
+          <dt>Année</dt><dd>2026</dd>
+          <dt>Statut</dt><dd>Beta gratuite</dd>
+          <dt>Stack</dt><dd class="tags"><span class="tag">Next 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind 4</span><span class="tag">Dexie 4</span><span class="tag">Postgres</span><span class="tag">GSAP</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <figure class="visuel">
+    <img src="../_assets/maedow-salon.png" alt="L'écran de discussion de Maedow : le Designer répond, l'ordre de passage de l'équipe s'affiche à droite">
+    <figcaption class="legende">Le salon : l'équipe de construction au premier tour.</figcaption>
+  </figure>
+
+  <article class="etroit recit">
+    <h2>Le problème</h2>
+    <blockquote>Seul, on tient tous les postes à la fois, et aucun correctement.</blockquote>
+    <p>Ce que les grandes boîtes ont de plus, ce ne sont pas de meilleures idées : c'est une équipe complète autour de chacune. Quelqu'un qui cadre, quelqu'un qui tranche la technique, quelqu'un qui dessine, quelqu'un qui cherche le trou.</p>
+
+    <h2>Ce que j'ai construit</h2>
+    <p>On compose l'équipe, on lui donne l'idée, on fixe qui préside et dans quel ordre chacun intervient.</p>
+    <ul class="postes"><li>Product manager</li><li>Lead tech</li><li>Designer</li><li>Développeur</li><li>QA</li><li>Chef de projet</li></ul>
+    <p>Ailleurs, les IA débattent devant l'utilisateur ; chez Maedow, elles le font trancher. Chaque utilisateur apporte ses clés, et ses discussions restent chez lui : une clé n'est jamais journalisée ni exposée.</p>
+
+    <h2>Ce que ça donne</h2>
+    <p class="vide">[résultats à écrire : premiers utilisateurs, retours, ce que le projet a appris]</p>
+  </article>
+
+  <a class="suivant" href="#"><span>Projet suivant</span><strong>Ciblea</strong></a>
+</main>
+</body>
+</html>

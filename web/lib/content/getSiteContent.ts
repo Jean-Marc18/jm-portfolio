@@ -31,6 +31,7 @@ export async function getSiteContent(): Promise<
             availabilityHeadline: loc(s.availabilityHeadline),
             availabilityShort: loc(s.availabilityShort),
             availabilityDetail: loc(s.availabilityDetail),
+            footerHeadline: loc(s.footerHeadline),
             status: loc(s.status),
             email: s.email ?? undefined,
             socialLinks: list(s.socialLinks).flatMap((l) =>

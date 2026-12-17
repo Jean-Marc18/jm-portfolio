@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C. L'atelier annoté : projet Maedow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #FFFFFF; --texte: #000000; --attenue: #4B4B57; --surligneur: #FFE45C; --encre: #5B2EFF; --sur-encre: #FFFFFF;
+    --titre: "Hanken Grotesk", system-ui, sans-serif; --main: "Caveat", "Comic Sans MS", cursive;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 18px/1.65 var(--titre); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
+  a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .logo { font: 800 20px/1 var(--titre); text-decoration: none; letter-spacing: -.02em; }
+  .pastilles { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pastille { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--texte); border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .pastille.active { background: var(--texte); color: var(--fond); }
+
+  .surligne { background: linear-gradient(transparent 12%, var(--surligneur) 12%, var(--surligneur) 88%, transparent 88%); padding: 0 .12em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background-size: 0 100%; background-repeat: no-repeat; animation: trace .9s .4s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes trace { to { background-size: 100% 100%; } }
+  .note { font: 700 clamp(22px, 2vw, 28px)/1.15 var(--main); color: var(--encre); }
+
+  .tete { padding-block: clamp(28px, 4vw, 56px) clamp(32px, 4vw, 56px); }
+  .retour { font-weight: 600; font-size: 16px; }
+  h1 { font: 800 clamp(72px, 12vw, 200px)/.9 var(--titre); letter-spacing: -.055em; margin: 20px 0 0; }
+  .accroche { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; max-width: 30ch; margin: 24px 0 0; }
+  .fiche { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 16px; }
+  .fiche b { display: block; color: var(--attenue); font-weight: 500; }
+
+  .visuel { position: relative; margin: 0 auto; max-width: 1320px; padding: 72px clamp(20px, 4vw, 48px) 0; }
+  .visuel img { display: block; width: 100%; border-radius: 6px; border: 1px solid #D9D9E0; }
+  .visuel .note { position: absolute; right: clamp(28px, 6vw, 96px); top: -8px; transform: rotate(4deg); display: flex; align-items: flex-start; gap: 4px; }
+  .visuel svg { width: 48px; height: 48px; margin-top: 18px; }
+  .legende { color: var(--attenue); font-size: 15px; margin: 14px 0 0; }
+
+  .recit { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 280px); justify-content: center; column-gap: clamp(32px, 6vw, 96px); padding-block: clamp(64px, 9vw, 128px); }
+  .recit > * { grid-column: 1; }
+  .recit .marge { grid-column: 2; align-self: start; margin: 8px 0 0; transform: rotate(-2deg); }
+  .recit h2 { font: 800 clamp(32px, 3.6vw, 48px)/1.05 var(--titre); letter-spacing: -.03em; margin: clamp(48px, 6vw, 80px) 0 18px; }
+  .recit h2:first-child { margin-top: 0; }
+  .recit p { margin: 0 0 18px; }
+  blockquote { margin: 0 0 24px; font: 800 clamp(26px, 2.8vw, 36px)/1.2 var(--titre); letter-spacing: -.02em; }
+  .postes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; padding: 0; list-style: none; }
+  .postes li { border: 2px solid var(--texte); border-radius: 999px; padding: 6px 16px; font-weight: 600; }
+  .vide { border: 2px dashed var(--attenue); border-radius: 6px; padding: 20px; color: var(--attenue); }
+  @media (max-width: 900px) { .recit { grid-template-columns: 1fr; } .recit .marge { grid-column: 1; margin: -4px 0 20px; } .visuel { padding-top: 64px; } .visuel .note { right: 20px; } }
+
+  .suivant { display: block; border-top: 2px solid var(--texte); text-decoration: none; padding-block: clamp(48px, 7vw, 96px); }
+  .suivant span { display: block; font-size: 16px; color: var(--attenue); font-weight: 600; }
+  .suivant strong { font: 800 clamp(64px, 10vw, 160px)/.95 var(--titre); letter-spacing: -.05em; }
+  .suivant:hover strong { color: var(--encre); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .surligne { background-size: 100% 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a class="logo" href="accueil.html">Jean-Marc Koffi</a>
+    <div class="pastilles">
+      <a class="pastille active" href="accueil.html#travaux">Travaux</a>
+      <a class="pastille" href="accueil.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap tete">
+    <a class="retour" href="accueil.html#travaux">Tous les projets</a>
+    <h1>Maedow</h1>
+    <p class="accroche">Un appel avec une équipe de postes IA : l'équipe parle à voix haute, l'utilisateur répond, et il repart avec un <span class="surligne">plan prêt à coder</span>.</p>
+    <ul class="fiche">
+      <li><b>Rôle</b>Créateur</li>
+      <li><b>Année</b>2026</li>
+      <li><b>Statut</b>Beta gratuite</li>
+      <li><b>Stack</b>Next 16, React 19, TypeScript, Tailwind 4, Dexie 4, Postgres, GSAP</li>
+    </ul>
+  </section>
+
+  <figure class="visuel">
+    <figcaption class="note" aria-hidden="true">
+      <span>l'ordre de passage<br>de l'équipe</span>
+      <svg viewBox="0 0 48 48"><path d="M6 6 C 22 10, 34 22, 40 42 M40 42 l-10 -4 M40 42 l3 -11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </figcaption>
+    <img src="../_assets/maedow-salon.png" alt="L'écran de discussion de Maedow : le Designer répond, l'ordre de passage de l'équipe s'affiche à droite">
+    <p class="legende">Le salon : l'équipe de construction au premier tour.</p>
+  </figure>
+
+  <article class="wrap recit">
+    <h2>Le problème</h2>
+    <blockquote>Seul, on tient tous les postes à la fois, et <span class="surligne">aucun correctement</span>.</blockquote>
+    <p>Ce que les grandes boîtes ont de plus, ce ne sont pas de meilleures idées : c'est une équipe complète autour de chacune. Quelqu'un qui cadre, quelqu'un qui tranche la technique, quelqu'un qui dessine, quelqu'un qui cherche le trou.</p>
+
+    <h2>Ce que j'ai construit</h2>
+    <p>On compose l'équipe, on lui donne l'idée, on fixe qui préside et dans quel ordre chacun intervient.</p>
+    <p class="note marge">six postes, un président, un ordre de passage</p>
+    <ul class="postes"><li>Product manager</li><li>Lead tech</li><li>Designer</li><li>Développeur</li><li>QA</li><li>Chef de projet</li></ul>
+    <p>Ailleurs, les IA débattent devant l'utilisateur ; chez Maedow, elles le font trancher. Chaque utilisateur apporte ses clés, et ses discussions restent chez lui : une clé n'est jamais journalisée ni exposée.</p>
+
+    <h2>Ce que ça donne</h2>
+    <p class="vide">[résultats à écrire : premiers utilisateurs, retours, ce que le projet a appris]</p>
+  </article>
+
+  <a class="wrap suivant" href="#"><span>Projet suivant</span><strong>Ciblea</strong></a>
+</main>
+</body>
+</html>

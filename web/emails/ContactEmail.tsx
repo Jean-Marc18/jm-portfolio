@@ -11,6 +11,7 @@ import {
   Tailwind,
   Text,
 } from "@react-email/components";
+import { palette } from "../lib/design/palette";
 
 export type ContactEmailProps = {
   name: string;
@@ -20,7 +21,8 @@ export type ContactEmailProps = {
 };
 
 // Inlined on every block: Outlook strips most CSS but keeps inline font-family.
-const FONT_STACK = 'Geist, "Helvetica Neue", Helvetica, Arial, sans-serif';
+// Mail clients do not load web fonts reliably, so the stack stays system only.
+const FONT_STACK = "Arial, sans-serif";
 
 export const ContactEmail = ({
   name,
@@ -38,7 +40,6 @@ export const ContactEmail = ({
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap');
               body, table, td, a, span, p, h1, h2, h3 {
                 font-family: ${FONT_STACK};
               }
@@ -51,29 +52,26 @@ export const ContactEmail = ({
         config={{
           theme: {
             extend: {
+              // DESIGN.md colors, from lib/design/palette.ts (spec 0001, AC-5).
               colors: {
-                bg: "#f7f5f0",
-                bgAlt: "#ffffff",
-                ink: "#1a1a18",
-                muted: "#6b6961",
-                line: "#ddd8cc",
-                accent: "#ff5a1f",
+                background: palette.background,
+                "on-background": palette["on-background"],
+                "on-background-muted": palette["on-background-muted"],
+                surface: palette.surface,
+                "surface-tint": palette["surface-tint"],
+                text: palette.text,
+                "text-muted": palette["text-muted"],
+                border: palette.border,
               },
               fontFamily: {
-                sans: [
-                  "Geist",
-                  "Helvetica Neue",
-                  "Helvetica",
-                  "Arial",
-                  "sans-serif",
-                ],
+                sans: ["Arial", "sans-serif"],
               },
             },
           },
         }}
       >
         <Body
-          className="bg-bg font-sans text-ink"
+          className="bg-background font-sans text-text"
           style={{
             margin: 0,
             padding: "32px 16px",
@@ -81,10 +79,10 @@ export const ContactEmail = ({
           }}
         >
           <Container
-            className="mx-auto max-w-xl overflow-hidden rounded-sm border border-line bg-bgAlt"
+            className="mx-auto max-w-xl overflow-hidden rounded-sm bg-surface"
             style={{ fontFamily: FONT_STACK }}
           >
-            <Section className="bg-ink px-10 py-8">
+            <Section className="bg-background px-10 py-8">
               <table
                 width="100%"
                 cellPadding={0}
@@ -94,7 +92,7 @@ export const ContactEmail = ({
                 <tr>
                   <td style={{ verticalAlign: "middle" }}>
                     <Text
-                      className="m-0 text-[11px] uppercase text-[#9c988c]"
+                      className="m-0 text-[11px] uppercase text-on-background-muted"
                       style={{
                         letterSpacing: "0.18em",
                         fontFamily: FONT_STACK,
@@ -104,7 +102,7 @@ export const ContactEmail = ({
                     </Text>
                     <Heading
                       as="h1"
-                      className="m-0 mt-2 text-[28px] font-medium leading-tight text-[#f4f1ea]"
+                      className="m-0 mt-2 text-[28px] font-medium leading-tight text-on-background"
                       style={{
                         letterSpacing: "-0.02em",
                         fontFamily: FONT_STACK,
@@ -128,7 +126,7 @@ export const ContactEmail = ({
 
             <Section className="px-10 pb-2 pt-9">
               <Text
-                className="m-0 mb-4 text-[11px] uppercase text-muted"
+                className="m-0 mb-4 text-[11px] uppercase text-text-muted"
                 style={{
                   letterSpacing: "0.18em",
                   fontFamily: FONT_STACK,
@@ -142,7 +140,7 @@ export const ContactEmail = ({
                 value={
                   <Link
                     href={`mailto:${email}`}
-                    className="text-ink underline"
+                    className="text-text underline"
                     style={{ fontFamily: FONT_STACK }}
                   >
                     {email}
@@ -157,10 +155,10 @@ export const ContactEmail = ({
                       display: "inline-block",
                       padding: "3px 10px",
                       borderRadius: 999,
-                      backgroundColor: "#f7f5f0",
-                      border: "1px solid #ddd8cc",
+                      backgroundColor: palette["surface-tint"],
+                      border: `2px solid ${palette.border}`,
                       fontSize: 12,
-                      color: "#1a1a18",
+                      color: palette.text,
                       fontFamily: FONT_STACK,
                     }}
                   >
@@ -170,11 +168,13 @@ export const ContactEmail = ({
               />
             </Section>
 
-            <Hr className="mx-10 my-6 border-line" />
+            <Section className="px-10">
+              <Hr className="my-6 border-border" />
+            </Section>
 
             <Section className="px-10">
               <Text
-                className="m-0 mb-3 text-[11px] uppercase text-muted"
+                className="m-0 mb-3 text-[11px] uppercase text-text-muted"
                 style={{
                   letterSpacing: "0.18em",
                   fontFamily: FONT_STACK,
@@ -185,13 +185,13 @@ export const ContactEmail = ({
               <Section
                 style={{
                   borderRadius: 4,
-                  backgroundColor: "#f7f5f0",
-                  borderLeft: "3px solid #ff5a1f",
+                  backgroundColor: palette["surface-tint"],
+                  border: `2px solid ${palette.border}`,
                   padding: "18px 22px",
                 }}
               >
                 <Text
-                  className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed text-ink"
+                  className="m-0 whitespace-pre-wrap text-[15px] leading-relaxed text-text"
                   style={{ fontFamily: FONT_STACK }}
                 >
                   {message}
@@ -204,10 +204,10 @@ export const ContactEmail = ({
                 href={`mailto:${email}`}
                 style={{
                   display: "inline-block",
-                  backgroundColor: "#1a1a18",
-                  color: "#f7f5f0",
+                  backgroundColor: palette.primary,
+                  color: palette["on-primary"],
                   padding: "13px 26px",
-                  borderRadius: 999,
+                  borderRadius: 9999,
                   textDecoration: "none",
                   fontSize: 14,
                   fontWeight: 500,
@@ -218,15 +218,15 @@ export const ContactEmail = ({
               </Link>
             </Section>
 
-            <Section className="border-t border-line bg-bg px-10 py-6">
+            <Section className="border-t-2 border-border bg-surface-tint px-10 py-6">
               <Text
-                className="m-0 text-center text-[11px] text-muted"
+                className="m-0 text-center text-[11px] text-text-muted"
                 style={{ fontFamily: FONT_STACK }}
               >
                 Envoyé depuis{" "}
                 <Link
                   href="https://jmk-portfolio.vercel.app"
-                  className="text-muted underline"
+                  className="text-text-muted underline"
                   style={{ fontFamily: FONT_STACK }}
                 >
                   jmk-portfolio.vercel.app
@@ -248,7 +248,7 @@ const BrandMark = () => (
       display: "inline-block",
       width: 48,
       height: 48,
-      color: "#ff5a1f",
+      color: palette["on-background"],
       lineHeight: 0,
     }}
   >
@@ -293,7 +293,7 @@ const InfoRow = ({
         style={{
           width: 80,
           paddingRight: 12,
-          color: "#6b6961",
+          color: palette["text-muted"],
           fontSize: 13,
           verticalAlign: "top",
           fontFamily: FONT_STACK,
@@ -304,7 +304,7 @@ const InfoRow = ({
       <td
         style={{
           fontSize: 15,
-          color: "#1a1a18",
+          color: palette.text,
           fontFamily: FONT_STACK,
         }}
       >

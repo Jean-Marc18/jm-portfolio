@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/polices.mjs && next dev",
+    "build": "node scripts/polices.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "email": "email dev --dir ./emails --port 3001"
@@ -20,8 +20,8 @@
     "next": "^16.2.6",
     "next-sanity": "^13.3.4",
     "next-themes": "^0.4.6",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-email": "^6.1.4",
     "resend": "^6.12.3",
     "tailwind-merge": "^2.4.0",

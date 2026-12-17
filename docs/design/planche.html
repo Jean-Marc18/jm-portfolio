@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche · DESIGN.md du portfolio</title>
+<!-- Maedow Flow, /direction : la planche de DESIGN.md, construite à partir de ses seules valeurs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+  /* Les valeurs de DESIGN.md, et rien d'autre */
+  :root {
+    --primary: #000000; --on-primary: #FFFFFF;
+    --background: #000000; --on-background: #FFFFFF; --on-background-muted: #C8C8D0;
+    --surface: #FFFFFF; --surface-tint: #DCEEFF;
+    --text: #000000; --text-muted: #4A4A55; --border: #000000;
+    --blue: #4DA2FF; --yellow: #FFD731; --lavender: #E9CCFF; --green: #55DB9C; --orange: #FB4903; --violet: #5C4ADE;
+    --on-accent: #000000; --on-violet: #FFFFFF;
+    --titre: "Archivo", "Arial Narrow", sans-serif; --corps: "General Sans", Arial, sans-serif;
+    --page-margin: 12px; --media: 16px; --tile: 28px; --card: 40px; --full: 9999px;
+    --net: cubic-bezier(0.65, 0.05, 0, 1);
+    --vif: cubic-bezier(0.2, 0.9, 0.2, 1);
+    --ressort: linear(0, .5737 7.6%, .8382 11.87%, .9463 14.19%, 1.0292 16.54%, 1.0886 18.97%, 1.1258 21.53%, 1.137 22.97%, 1.1424 24.48%, 1.1423 26.1%, 1.1366 27.86%, 1.1165 31.01%, 1.0507 38.62%, 1.0219 42.57%, .9995 46.99%, .9872 51.63%, .9842 58.77%, 1.0011 81.26%, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--text); font: 400 18px/1.5 var(--corps); padding: 0 var(--page-margin) var(--page-margin); -webkit-font-smoothing: antialiased; }
+  .t { font-family: var(--titre); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .86; margin: 0; }
+  .carte { background: var(--surface); border-radius: var(--card); padding: clamp(28px, 4vw, 64px); margin-top: var(--page-margin); overflow: hidden; }
+  .teinte { background: var(--surface-tint); }
+  h1.t { font-size: clamp(56px, 9vw, 150px); }
+  h2.t { font-size: clamp(44px, 6vw, 104px); margin-bottom: 12px; }
+  h3 { font: 600 14px/1 var(--corps); text-transform: uppercase; letter-spacing: .02em; margin: 32px 0 12px; }
+  .note { color: var(--text-muted); max-width: 70ch; margin: 0 0 24px; }
+  .grille { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  code { font-size: 14px; }
+
+  /* Couleurs */
+  .nuance { border-radius: var(--tile); padding: 20px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--border); }
+  .nuance b { font: 900 34px/.9 var(--titre); font-stretch: 62%; text-transform: uppercase; }
+  .nuance span { font-size: 14px; font-weight: 600; }
+  .ecarte { position: relative; }
+  .ecarte::after { content: "écarté"; position: absolute; top: 14px; right: 14px; background: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: var(--full); padding: 4px 10px; font: 600 12px/1 var(--corps); text-transform: uppercase; }
+
+  /* Typographie */
+  .echelle > div { border-top: 2px solid var(--border); padding: 14px 0; display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; overflow: hidden; }
+  .echelle small { font-size: 13px; color: var(--text-muted); }
+  .nowrap { white-space: nowrap; }
+
+  /* Formes, espaces, ombre, mouvement */
+  .formes { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+  .forme { width: 120px; height: 90px; background: var(--lavender); border: 2px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .espace { display: flex; align-items: center; gap: 12px; font-size: 13px; margin: 6px 0; }
+  .espace i { display: block; height: 16px; background: var(--blue); border: 2px solid var(--border); }
+  .ombre { width: 260px; border: 3px solid var(--border); border-radius: var(--media); box-shadow: 8px 8px 0 var(--border); overflow: hidden; }
+  .ombre img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+  .courbes { display: flex; flex-wrap: wrap; gap: 24px; }
+  .courbe { border: 2px solid var(--border); border-radius: var(--tile); padding: 18px; width: 300px; }
+  .courbe svg { width: 100%; height: auto; display: block; }
+  .piste { height: 44px; position: relative; margin-top: 12px; border-top: 2px dashed var(--text-muted); }
+  .piste i { position: absolute; top: 8px; left: 0; width: 28px; height: 28px; border-radius: var(--full); background: var(--violet); }
+  .courbe:hover .piste i, .courbe:focus-within .piste i { left: calc(100% - 28px); }
+
+  /* Composants */
+  .rangee { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .etat { display: grid; gap: 8px; justify-items: start; }
+  .etat > small { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+  .pastille { display: inline-grid; place-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--full); border: 2px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px/1 var(--corps); text-transform: uppercase; letter-spacing: .02em; text-decoration: none; }
+  .pastille.grand { min-height: 52px; padding: 0 26px; font-size: 15px; }
+  .pastille.noir { background: var(--primary); color: var(--on-primary); }
+  .pastille.focus { outline: 3px solid var(--border); outline-offset: 3px; }
+  .logo { display: inline-block; width: 46px; height: 46px; border-radius: var(--full); border: 2px solid var(--border); background: var(--primary) url(../../web/public/photo2.jpg) 38% 20% / 315% auto no-repeat; filter: grayscale(1); }
+  .bande { background: var(--lavender); height: 30px; display: flex; align-items: center; gap: 48px; padding: 0 24px; font: 700 11px/1 var(--corps); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; border-radius: 8px; }
+  .lignes { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--border); }
+  .lignes li { border-bottom: 2px solid var(--border); position: relative; }
+  .lignes .l { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30ch) 4ch; gap: 6px 32px; align-items: center; padding: 18px 24px; position: relative; isolation: isolate; }
+  .lignes .l b { font: 900 clamp(40px, 6vw, 96px)/.86 var(--titre); font-stretch: 62%; text-transform: uppercase; }
+  .lignes .l span { color: var(--text-muted); }
+  .lignes .l em { font: 600 16px/1 var(--corps); font-style: normal; text-align: right; }
+  .lignes .l.survol::before { content: ""; position: absolute; inset: -2px 0; z-index: -1; background: var(--c); }
+  .lignes .l.survol span { color: var(--on-accent); }
+  .lignes .apercu { position: absolute; left: 44%; bottom: calc(100% - 6px); width: 240px; border: 3px solid var(--border); border-radius: var(--media); overflow: hidden; background: var(--surface); box-shadow: 8px 8px 0 var(--border); transform: rotate(-4deg); z-index: 2; }
+  .lignes .apercu img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+  .faits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .fait { border-radius: var(--tile); padding: 28px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; color: var(--on-accent); }
+  .fait .t { font-size: clamp(38px, 4.4vw, 72px); font-style: italic; }
+  .fait p { margin: 0; font-weight: 500; }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .puces li { border: 2px solid var(--border); border-radius: var(--full); padding: 6px 14px; font: 600 13px/1.2 var(--corps); text-transform: uppercase; background: var(--surface); }
+  .pied { background: var(--background); color: var(--on-background); border-radius: var(--tile); padding: 40px 24px; text-align: center; }
+  .pied .t { font-size: clamp(40px, 5vw, 80px); margin-bottom: 16px; }
+  .pied .liens { color: var(--on-background-muted); font-size: 15px; display: flex; gap: 24px; justify-content: center; margin-top: 20px; }
+  .pied .pastille { background: var(--background); color: var(--on-background); border-color: var(--on-background); }
+
+  /* À faire, à éviter */
+  .paires { display: grid; gap: 28px; }
+  .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .paire > div { border: 2px solid var(--border); border-radius: var(--tile); padding: 20px; min-height: 150px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .paire > div > small { font: 600 12px/1 var(--corps); text-transform: uppercase; }
+  .oui > small::before { content: "✓ À faire"; }
+  .non > small::before { content: "✗ À éviter"; }
+  .non { background: var(--surface); position: relative; }
+  .regle { font-weight: 600; margin: 0 0 8px; }
+  .mini-nav { display: flex; justify-content: space-between; align-items: center; background: var(--surface-tint); border-radius: 22px; height: 120px; padding: 0 18px; }
+  .mini-nav.colle { align-items: flex-start; padding: 0 6px; }
+  .mini-nav .logo { width: 34px; height: 34px; }
+  .mini-nav .pastille { min-height: 30px; font-size: 11px; padding: 0 12px; }
+  .creme { background: #F7F5F0; } /* design-exception: contre-exemple de la planche, la couleur rejetée par Jean-Marc */
+  .orange-seul { color: #FF5A1F; } /* design-exception: contre-exemple de la planche, l'ancien orange rejeté */
+
+  /* L'écran reconstruit, à côté de l'écran approuvé */
+  .cote { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .cote > figure { margin: 0; }
+  .cote figcaption { font: 600 12px/1 var(--corps); text-transform: uppercase; margin-bottom: 8px; color: var(--on-background); }
+  .cadre { width: 100%; aspect-ratio: 1440 / 900; border: 0; border-radius: var(--tile); overflow: hidden; position: relative; }
+  .cadre iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  .reco { background: var(--background); border-radius: var(--tile); padding: 6px; }
+  .reco .heros { background: var(--surface-tint); border-radius: 28px; text-align: center; padding: 28px 16px 36px; position: relative; }
+  .reco .heros .mini-nav { height: auto; padding: 0 0 24px; background: none; }
+  .reco .heros .t { font-size: clamp(44px, 8.4vw, 128px); line-height: .8; }
+  .reco .heros p:not(.t) { font: 500 clamp(14px, 1.3vw, 18px)/1.15 var(--corps); margin: 14px 0 16px; }
+  .paire .lignes .l { grid-template-columns: 1fr auto; padding: 12px 14px; }
+  .reco .projets { background: var(--surface); border-radius: 28px; margin-top: 6px; padding: 22px 20px; }
+  .reco .lignes .l { padding: 10px 12px; grid-template-columns: 1fr auto; }
+  .reco .lignes .l b { font-size: clamp(26px, 3.6vw, 52px); }
+  .reco .lignes .l span { display: none; }
+  @media (max-width: 900px) { .paire, .cote, .faits { grid-template-columns: 1fr; } .echelle > div { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<section class="carte teinte">
+  <h1 class="t">DESIGN.md, en planche</h1>
+  <p class="note">Le portfolio de Jean-Marc Koffi : des cartes aux coins très arrondis posées sur du noir, six couleurs franches en aplats, des titres en capitales condensées ultra grasses, et un mouvement à ressort partout. Chaque valeur de cette page vient de <code>DESIGN.md</code> ; une différence avec l'écran approuvé, en bas, est une valeur que le fichier a mal prise.</p>
+</section>
+
+<section class="carte">
+  <h2 class="t">Couleurs</h2>
+  <p class="note">Chaque nuance porte la couleur de texte qu'elle reçoit, et le contraste mesuré.</p>
+  <div class="grille">
+    <div class="nuance" style="background: var(--primary); color: var(--on-primary)"><b>primary</b><span>#000000 · on-primary #FFFFFF · 21:1</span></div>
+    <div class="nuance" style="background: var(--background); color: var(--on-background)"><b>background</b><span>on-background 21:1<br><span style="color: var(--on-background-muted)">on-background-muted #C8C8D0 · 12,63:1</span></span></div>
+    <div class="nuance" style="background: var(--surface)"><b>surface</b><span>text 21:1<br><span style="color: var(--text-muted)">text-muted #4A4A55 · 8,74:1</span></span></div>
+    <div class="nuance" style="background: var(--surface-tint)"><b>surface-tint</b><span>#DCEEFF · text 17,72:1<br><span style="color: var(--text-muted)">text-muted · 7,38:1</span></span></div>
+    <div class="nuance" style="background: var(--blue); color: var(--on-accent)"><b>accent.blue</b><span>#4DA2FF · on-accent 7,93:1 · Maedow Flow</span></div>
+    <div class="nuance" style="background: var(--yellow); color: var(--on-accent)"><b>accent.yellow</b><span>#FFD731 · on-accent 15,02:1 · Maedow Arch</span></div>
+    <div class="nuance" style="background: var(--lavender); color: var(--on-accent)"><b>accent.lavender</b><span>#E9CCFF · on-accent 14,55:1 · Ciblea, la bande</span></div>
+    <div class="nuance" style="background: var(--green); color: var(--on-accent)"><b>accent.green</b><span>#55DB9C · on-accent 12,00:1 · Maedow</span></div>
+    <div class="nuance" style="background: var(--orange); color: var(--on-accent)"><b>accent.orange</b><span>#FB4903 · on-accent 6,06:1 · PIPV-PPED</span></div>
+    <div class="nuance" style="background: var(--violet); color: var(--on-violet)"><b>accent.violet</b><span>#5C4ADE · on-violet 6,02:1 · e-Panacee</span></div>
+    <div class="nuance ecarte" style="background: var(--orange); color: var(--on-violet)"><b>Blanc sur orange</b><span>3,47:1 · sous 4,5:1</span></div>
+    <div class="nuance ecarte" style="background: var(--violet); color: var(--on-accent)"><b>Noir sur violet</b><span>3,49:1 · sous 4,5:1</span></div>
+  </div>
+</section>
+
+<section class="carte">
+  <h2 class="t">Typographie</h2>
+  <p class="note">Archivo, largeur 62 %, graisse 900, en capitales, pour les titres ; General Sans pour le reste. Tailles maximales ; chaque titre suit la largeur de l'écran.</p>
+  <div class="echelle">
+    <div><small>display · 290 px · 0,8</small><span class="t nowrap" style="font-size: min(290px, 17vw); line-height: .8">Jean-Marc</span></div>
+    <div><small>title-xl · 150 px · italique</small><span class="t nowrap" style="font-size: min(150px, 9vw); font-style: italic">Ma méthode</span></div>
+    <div><small>project-name · 124 px</small><span class="t nowrap" style="font-size: min(124px, 7.5vw)">Maedow Flow</span></div>
+    <div><small>title · 104 px</small><span class="t nowrap" style="font-size: min(104px, 6.5vw)">Le problème</span></div>
+    <div><small>stat · 72 px · italique</small><span class="t" style="font-size: 72px; font-style: italic">2+ ans</span></div>
+    <div><small>lede · 34 px · 500</small><span style="font: 500 34px/1.15 var(--corps)">Je construis vos applications avec des agents IA, et je m’en porte garant.</span></div>
+    <div><small>body · 18 px · 400</small><span>Un appel avec une équipe de postes IA, qui repart avec un plan prêt à coder.</span></div>
+    <div><small>action · 14 px · 600</small><span style="font: 600 14px/1 var(--corps); letter-spacing: .02em; text-transform: uppercase">Voir les projets</span></div>
+    <div><small>label · 11 px · 700</small><span style="font: 700 11px/1 var(--corps); letter-spacing: .04em; text-transform: uppercase">Disponible pour de nouveaux projets</span></div>
+  </div>
+</section>
+
+<section class="carte">
+  <h2 class="t">Formes, espaces, ombre</h2>
+  <div class="formes">
+    <div class="forme" style="border-radius: var(--media)">media 16</div>
+    <div class="forme" style="border-radius: var(--tile)">tile 28</div>
+    <div class="forme" style="border-radius: var(--card); width: 180px">card 40</div>
+    <div class="forme" style="border-radius: var(--full); width: 160px; height: 52px">full</div>
+  </div>
+  <h3>Espaces</h3>
+  <div class="espace"><i style="width: 12px"></i>page-margin 12</div>
+  <div class="espace"><i style="width: 4px"></i>xs 4</div>
+  <div class="espace"><i style="width: 8px"></i>sm 8</div>
+  <div class="espace"><i style="width: 16px"></i>md 16</div>
+  <div class="espace"><i style="width: 24px"></i>lg 24</div>
+  <div class="espace"><i style="width: 48px"></i>xl 48</div>
+  <div class="espace"><i style="width: 96px"></i>section 96</div>
+  <h3>La seule ombre : dure, noire, 8 px, sur les captures</h3>
+  <div class="ombre"><img src="../../web/public/projects/maedow-flow.png" alt="Capture de Maedow Flow"></div>
+</section>
+
+<section class="carte">
+  <h2 class="t">Mouvement</h2>
+  <p class="note">Trois courbes : « net » pour ce qui se déplace, le ressort pour ce qui apparaît, « vif » pour les survols. Survolez une carte pour voir la bille partir.</p>
+  <div class="courbes">
+    <div class="courbe" tabindex="0">
+      <strong>default · « net » · 525 ms</strong>
+      <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M5 65 C 70 61.5, 5 5, 95 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="piste"><i style="transition: left .525s var(--net)"></i></div>
+    </div>
+    <div class="courbe" tabindex="0">
+      <strong>flip, enter · ressort · 850 ms</strong>
+      <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M5 65 L11.8 30.6 L15.7 14.7 L17.8 8.2 L19.9 3.2 L22.1 -0.3 L24.4 -2.6 L25.7 -3.2 L27 -3.5 L28.5 -3.5 L30.1 -3.2 L32.9 -2 L39.8 2 L43.3 3.7 L47.3 5 L51.5 5.8 L57.9 6 L78.1 4.9 L95 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="piste"><i style="transition: left .85s var(--ressort)"></i></div>
+    </div>
+    <div class="courbe" tabindex="0">
+      <strong>fill · « vif » · 250 ms</strong>
+      <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M5 65 C 23 11, 23 5, 95 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="piste"><i style="transition: left .25s var(--vif)"></i></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top: 20px">Avec <code>prefers-reduced-motion: reduce</code> : aucune bascule ni apparition, la transition de page devient un fondu de 0,3 s.</p>
+</section>
+
+<section class="carte">
+  <h2 class="t">Composants</h2>
+
+  <h3>Pastille de navigation</h3>
+  <div class="rangee">
+    <div class="etat"><small>Repos</small><span class="pastille">Travaux</span></div>
+    <div class="etat"><small>Survol</small><span class="pastille" style="background: var(--blue)">Travaux</span></div>
+    <div class="etat"><small>Focus</small><span class="pastille focus" style="background: var(--blue)">Travaux</span></div>
+    <div class="etat"><small>Page en cours</small><span class="pastille" style="background: var(--blue)">Travaux</span></div>
+    <div class="etat"><small>Contact, repos</small><span class="pastille noir">Contact</span></div>
+    <div class="etat"><small>Contact, survol</small><span class="pastille" style="background: var(--lavender)">Contact</span></div>
+    <div class="etat"><small>Logo</small><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span></div>
+  </div>
+
+  <h3>Boutons</h3>
+  <div class="rangee">
+    <div class="etat"><small>button, repos</small><span class="pastille grand">Voir les projets</span></div>
+    <div class="etat"><small>button, survol</small><span class="pastille grand" style="background: var(--yellow)">Voir les projets</span></div>
+    <div class="etat"><small>button-primary, repos</small><span class="pastille grand noir">Me contacter</span></div>
+    <div class="etat"><small>button-primary, survol</small><span class="pastille grand" style="background: var(--green)">Me contacter</span></div>
+    <div class="etat"><small>Focus</small><span class="pastille grand noir focus">Me contacter</span></div>
+  </div>
+
+  <h3>Bande</h3>
+  <div class="bande"><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span><span>Disponible pour de nouveaux projets</span></div>
+
+  <h3>Lignes de projets : repos, survol, survol sur violet</h3>
+  <ul class="lignes" style="margin-top: 200px">
+    <li><div class="l"><b>Maedow</b><span>Un appel avec une équipe de postes IA</span><em>2026</em></div></li>
+    <li><div class="l survol" style="--c: var(--blue)"><b>Maedow Flow</b><span>Workflow de dev avec agents IA</span><em>2026</em></div><div class="apercu" aria-hidden="true"><img src="../../web/public/projects/maedow-flow.png" alt=""></div></li>
+    <li><div class="l survol" style="--c: var(--violet); color: var(--on-violet)"><b>e-Panacee</b><span style="color: var(--on-violet)">E-commerce ivoirien</span><em>2024</em></div></li>
+  </ul>
+
+  <h3>Cartes de faits</h3>
+  <div class="faits">
+    <div class="fait" style="background: var(--orange)"><span class="t">2+ ans</span><p>à construire des produits web en production.</p></div>
+    <div class="fait" style="background: var(--yellow)"><span class="t">Inexa</span><p>Dernier poste, 2024-2026.</p></div>
+    <div class="fait" style="background: var(--blue)"><span class="t">FR · EN</span><p>Français, English.</p></div>
+    <div class="fait" style="background: var(--violet); color: var(--on-violet)"><span class="t">Abidjan</span><p>Côte d'Ivoire.</p></div>
+  </div>
+
+  <h3>Puces</h3>
+  <ul class="puces"><li>Créateur</li><li>2026</li><li style="background: var(--green)">Beta gratuite</li><li>Next 16</li><li>TypeScript</li></ul>
+
+  <h3>Pied de page</h3>
+  <div class="pied">
+    <p class="t">Un produit à construire ?</p>
+    <span class="pastille grand">Me contacter</span>
+    <div class="liens"><span>Abidjan, Côte d'Ivoire</span><span>GitHub</span><span>LinkedIn</span></div>
+  </div>
+</section>
+
+<section class="carte">
+  <h2 class="t">À faire, à éviter</h2>
+  <div class="paires">
+    <div>
+      <p class="regle">Les noms de projets en capitales condensées.</p>
+      <div class="paire">
+        <div class="oui"><small></small><span class="t" style="font-size: 64px">Maedow Arch</span></div>
+        <div class="non"><small></small><span style="font: 500 44px/1 var(--corps)">Maedow Arch</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">Les projets en lignes, sur toute la largeur ; la ligne survolée prend la couleur de son projet.</p>
+      <div class="paire">
+        <div class="oui"><small></small><ul class="lignes"><li><div class="l"><b style="font-size: 40px">Ciblea</b><em>2025</em></div></li><li><div class="l survol" style="--c: var(--yellow)"><b style="font-size: 40px">Maedow Arch</b><em>2026</em></div></li></ul></div>
+        <div class="non"><small></small><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><div style="background: var(--lavender); border-radius: 16px; height: 80px"></div><div style="background: var(--yellow); border-radius: 16px; height: 80px"></div></div><span style="font-size: 14px">Des cartes alternées en grille.</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">La navigation a du jeu dans la carte qui la porte.</p>
+      <div class="paire">
+        <div class="oui"><small></small><div class="mini-nav" style="align-items: flex-start; padding-top: 18px"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span class="pastille noir">Contact</span></div></div>
+        <div class="non"><small></small><div class="mini-nav colle" style="padding-top: 0"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span class="pastille noir">Contact</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">Jean-Marc est le sujet : c'est lui qui dirige les agents.</p>
+      <div class="paire">
+        <div class="oui"><small></small><span style="font: 500 30px/1.15 var(--corps)">Je construis vos applications avec des agents IA, et je m’en porte garant.</span></div>
+        <div class="non"><small></small><span style="font: 500 30px/1.15 var(--corps)">Des agents IA au travail, des produits qui tiennent.</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">Une accroche qui se comprend à la première lecture.</p>
+      <div class="paire">
+        <div class="oui"><small></small><span style="font: 500 30px/1.15 var(--corps)">Je construis vos applications avec des agents IA, et je m’en porte garant.</span></div>
+        <div class="non"><small></small><span style="font: 500 30px/1.15 var(--corps)">Je dirige les agents IA. Vos apps tiennent.</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">Le haut de l'accueil : le nom seul, sans photo ni captures en décor.</p>
+      <div class="paire">
+        <div class="oui"><small></small><div class="mini-nav" style="justify-content: center; height: 150px"><span class="t" style="font-size: 54px; text-align: center; line-height: .8">Jean-Marc<br>Koffi</span></div></div>
+        <div class="non"><small></small><div class="mini-nav" style="justify-content: center; height: 150px; position: relative"><span style="position: absolute; left: 14px; top: 14px; width: 64px; height: 48px; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); transform: rotate(-9deg)"></span><span style="position: absolute; right: 14px; bottom: 14px; width: 64px; height: 48px; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); transform: rotate(7deg)"></span><span class="t" style="font-size: 54px; text-align: center; line-height: .8">Jean-Marc<br>Koffi</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="regle">Six couleurs en aplats, jamais le crème et l'orange seul ; jamais de texte en couleur.</p>
+      <div class="paire">
+        <div class="oui"><small></small><div style="display: flex; gap: 8px"><span style="flex: 1; height: 70px; border-radius: 14px; background: var(--blue)"></span><span style="flex: 1; height: 70px; border-radius: 14px; background: var(--yellow)"></span><span style="flex: 1; height: 70px; border-radius: 14px; background: var(--green)"></span><span style="flex: 1; height: 70px; border-radius: 14px; background: var(--violet)"></span></div></div>
+        <div class="non creme"><small></small><span class="orange-seul" style="font: 600 30px/1.1 var(--corps)">Un accent orange sur du crème.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" style="background: var(--background); padding-inline: 0">
+  <h2 class="t" style="color: var(--on-background)">L'accueil, reconstruit</h2>
+  <p class="note" style="color: var(--on-background-muted)">À gauche, le haut de l'accueil refait avec les seules valeurs de DESIGN.md ; à droite, l'écran approuvé (<code>directions/e-da-slush/accueil.html</code>).</p>
+  <div class="cote">
+    <figure>
+      <figcaption>Depuis DESIGN.md</figcaption>
+      <div class="reco">
+        <div class="heros">
+          <div class="mini-nav" style="background: none; align-items: center"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span style="display: flex; gap: 6px"><span class="pastille">Travaux</span><span class="pastille noir">Contact</span></span></div>
+          <p class="t">Jean-Marc<br>Koffi</p>
+          <p>Je construis vos applications avec des agents IA, et je m’en porte garant.</p>
+          <span class="pastille">Voir les projets</span> <span class="pastille noir">Me contacter</span>
+        </div>
+        <div class="projets">
+          <ul class="lignes">
+            <li><div class="l"><b>Maedow</b><span></span><em>2026</em></div></li>
+            <li><div class="l survol" style="--c: var(--lavender)"><b>Ciblea</b><span></span><em>2025</em></div></li>
+            <li><div class="l"><b>Maedow Flow</b><span></span><em>2026</em></div></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+    <figure>
+      <figcaption>Écran approuvé</figcaption>
+      <div class="cadre" id="cadre"><iframe src="directions/e-da-slush/accueil.html" title="Accueil approuvé" tabindex="-1"></iframe></div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // L'écran approuvé, réduit à la largeur de sa colonne
+  const cadre = document.getElementById("cadre");
+  const iframe = cadre.querySelector("iframe");
+  const ajuster = () => { iframe.style.transform = `scale(${cadre.clientWidth / 1440})`; };
+  addEventListener("resize", ajuster); ajuster();
+</script>
+</body>
+</html>

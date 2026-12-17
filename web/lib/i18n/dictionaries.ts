@@ -9,8 +9,11 @@ export const dictionaries = {
       about: "À propos",
       contact: "Contact",
       menu: "Menu",
+      main: "Navigation principale",
+      switchLanguage: "Afficher le site en anglais",
+      marqueePause: "Arrêter le défilement",
+      marqueePlay: "Relancer le défilement",
       available: "Disponible pour de nouveaux projets",
-      emailCta: "Me contacter",
     },
     hero: {
       // Array of lines; the LAST one is rendered in the muted accent color.
@@ -223,10 +226,10 @@ export const dictionaries = {
       status: "Disponible",
     },
     footer: {
-      tag: "Développeur front-end · Abidjan, Côte d'Ivoire. Disponible pour des missions freelance ou un poste.",
-      elsewhere: "Ailleurs",
-      rights: "© 2026 Jean-Marc Koffi · Tous droits réservés",
-      built: "Construit avec Next.js · Conçu à Abidjan",
+      headline: "Un produit à construire ?",
+      contact: "Me contacter",
+      cv: "Télécharger mon CV",
+      links: "Liens",
     },
     travauxPage: {
       heroLabel: "Sélection / 06 projets",
@@ -692,8 +695,11 @@ export const dictionaries = {
       about: "About",
       contact: "Contact",
       menu: "Menu",
+      main: "Main navigation",
+      switchLanguage: "View the site in French",
+      marqueePause: "Stop the scrolling text",
+      marqueePlay: "Restart the scrolling text",
       available: "Available for new projects",
-      emailCta: "Get in touch",
     },
     hero: {
       // Array of lines; the LAST one is rendered in the muted accent color.
@@ -905,10 +911,10 @@ export const dictionaries = {
       status: "Available",
     },
     footer: {
-      tag: "Front-end developer · Abidjan, Ivory Coast. Available for freelance missions or a permanent role.",
-      elsewhere: "Elsewhere",
-      rights: "© 2026 Jean-Marc Koffi · All rights reserved",
-      built: "Built with Next.js · Designed in Abidjan",
+      headline: "A product to build?",
+      contact: "Contact me",
+      cv: "Download my CV",
+      links: "Links",
     },
     travauxPage: {
       heroLabel: "Selection / 06 projects",

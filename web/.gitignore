@@ -1,5 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# General Sans, téléchargée au build par scripts/polices.mjs : sa licence interdit de la versionner
+/app/fonts/fontshare/
+
 # dependencies
 /node_modules
 /.pnp

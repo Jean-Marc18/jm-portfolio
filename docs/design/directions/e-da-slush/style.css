@@ -1,0 +1,163 @@
+/* Direction E : la DA de Slush, pour le portfolio. Valeurs reprises de l'étude (direction.md). */
+:root {
+  --noir: #000000; --blanc: #FFFFFF; --attenue: #4A4A55;
+  --bleu: #4da2ff; --bleu-pale: #dceeff; --jaune: #ffd731;
+  --lavande: #e9ccff; --vert: #55db9c; --orange: #fb4903; --violet: #5c4ade;
+  --titre: "Archivo", "Arial Narrow", Impact, sans-serif; --corps: "General Sans", Arial, sans-serif;
+  --marge: .75em; --rayon: 2.5em;
+  --ressort: linear(0, .5737 7.6%, .8382 11.87%, .9463 14.19%, 1.0292 16.54%, 1.0886 18.97%, 1.1258 21.53%, 1.137 22.97%, 1.1424 24.48%, 1.1423 26.1%, 1.1366 27.86%, 1.1165 31.01%, 1.0507 38.62%, 1.0219 42.57%, .9995 46.99%, .9872 51.63%, .9842 58.77%, 1.0011 81.26%, 1);
+  --vif: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --net: cubic-bezier(.65, .05, 0, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--noir); }
+body { margin: 0; background: var(--noir); color: var(--noir); font: 400 18px/1.5 var(--corps); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+/* Titres : capitales condensées ultra grasses */
+.t { font-family: var(--titre); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .86; letter-spacing: -.005em; margin: 0; }
+.t-incline { font-style: italic; }
+
+/* La page : des cartes arrondies sur fond noir */
+.page { padding: 0 var(--marge) var(--marge); }
+.bande { overflow: hidden; background: var(--lavande); margin: 0 calc(-1 * var(--marge)) var(--marge); height: 30px; display: flex; align-items: center; }
+.bande-piste { display: flex; flex: none; white-space: nowrap; font: 700 11px/1 var(--corps); letter-spacing: .04em; text-transform: uppercase; }
+.bande-piste span { padding: 0 24px; }
+.carte { border-radius: var(--rayon); overflow: hidden; position: relative; margin-bottom: var(--marge); }
+.c-blanc { background: var(--blanc); } .c-bleu { background: var(--bleu-pale); } .c-lavande { background: var(--lavande-pale); }
+.dedans { max-width: 1320px; margin: 0 auto; padding: clamp(64px, 9vw, 140px) clamp(20px, 4vw, 64px); }
+
+/* Navigation fixe : rond du logo, pastilles à deux faces */
+.nav { position: fixed; z-index: 50; top: calc(30px + var(--marge)); left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 24px calc(var(--marge) + 24px); pointer-events: none; }
+.nav > * { pointer-events: auto; }
+/* Le logo : la photo de Jean-Marc, recadrée sur le visage */
+.logo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--noir); background: var(--noir) url(../../../../web/public/photo2.jpg) 38% 20% / 315% auto no-repeat; filter: grayscale(1); display: block; text-decoration: none; transition: transform 1s var(--ressort); }
+.logo:hover { transform: rotate(360deg); }
+.nav-liste { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nav-liste li { overflow: visible; }
+.pastille { --face: var(--jaune); position: relative; display: inline-grid; place-items: center; text-decoration: none; font: 600 14px/1 var(--corps); text-transform: uppercase; letter-spacing: .02em; perspective: 400px; }
+.pastille .devant, .pastille .derriere { grid-area: 1 / 1; display: grid; place-items: center; padding: 0 18px; min-height: 40px; border-radius: 999px; border: 2px solid var(--noir); white-space: nowrap; }
+.pastille .devant { background: var(--blanc); transition: transform .85s var(--ressort), opacity .15s ease-out; transform-origin: 50% 0; }
+.pastille .derriere { background: var(--face); opacity: 0; transform: translateY(.9em) rotateX(-80deg); transform-origin: 50% 100%; transition: transform .85s var(--ressort), opacity .15s ease-out; }
+.pastille:is(:hover, :focus-visible) .devant, .pastille[aria-current="page"] .devant { transform: translateY(-.9em) rotateX(85deg); opacity: 0; }
+.pastille:is(:hover, :focus-visible) .derriere, .pastille[aria-current="page"] .derriere { transform: none; opacity: 1; }
+.pastille.sombre .devant { background: var(--noir); color: var(--blanc); }
+.pastille.sombre .derriere { color: var(--noir); }
+
+/* Boutons : même bascule que les pastilles, plus grands */
+.boutons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.boutons .pastille { font-size: 15px; }
+.boutons .pastille .devant, .boutons .pastille .derriere { min-height: 52px; padding: 0 26px; }
+
+/* Héros de l'accueil */
+.heros { min-height: calc(100svh - 30px - var(--marge)); display: grid; place-items: center; text-align: center; }
+.heros .dedans { padding-block: 120px 72px; }
+.nom { font-size: clamp(64px, 17vw, 290px); line-height: .8; }
+.nom .ligne { display: block; }
+.lettre { display: inline-block; overflow: hidden; vertical-align: top; height: .8em; }
+.lettre-pile { display: flex; flex-direction: column; }
+.lettre-pile span { display: block; height: .8em; }
+.accroche { font: 500 clamp(22px, 2.4vw, 34px)/1.15 var(--corps); margin: 22px auto 28px; max-width: 26em; text-wrap: balance; }
+
+/* Projets : une ligne par projet ; au survol, elle se remplit de la couleur du projet et sa capture sort */
+.intro { text-align: center; font: 500 clamp(22px, 2.4vw, 32px)/1.2 var(--corps); margin: 0 0 clamp(48px, 6vw, 88px); }
+.liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--noir); }
+.ligne-projet { border-bottom: 2px solid var(--noir); }
+.ligne-projet a { --sur: var(--noir); position: relative; z-index: 0; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30ch) 4ch; align-items: center; gap: 6px 32px; padding: clamp(14px, 1.6vw, 22px) clamp(14px, 2vw, 28px); color: var(--noir); text-decoration: none; transition: color .25s var(--vif); }
+.ligne-projet a::before { content: ""; position: absolute; inset: -2px 0; z-index: -1; background: var(--couleur); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .25s var(--vif); }
+.ligne-projet a:is(:hover, :focus-visible) { z-index: 1; color: var(--sur); }
+.ligne-projet a:is(:hover, :focus-visible)::before { transform: none; }
+.ligne-projet a:focus-visible { outline: 3px solid var(--noir); outline-offset: 2px; }
+.nom-projet { font: 900 clamp(44px, 7.5vw, 124px)/.86 var(--titre); font-stretch: 62%; text-transform: uppercase; }
+.ligne-projet .quoi { color: var(--attenue); transition: color .25s var(--vif); }
+.ligne-projet a:is(:hover, :focus-visible) .quoi { color: var(--sur); }
+.ligne-projet .an { font: 600 16px/1 var(--corps); text-align: right; }
+.apercu { position: absolute; z-index: 2; left: 58%; top: 0; translate: 0 calc(-100% - 6px); width: clamp(220px, 21vw, 330px); pointer-events: none; }
+.liste.suit .apercu { left: 0; top: 0; translate: none; }
+.apercu-carte { display: block; border: 3px solid var(--noir); border-radius: 16px; overflow: hidden; background: var(--blanc); box-shadow: 8px 8px 0 var(--noir); opacity: 0; transform: scale(.2) rotate(-14deg); transition: transform .85s var(--ressort), opacity .15s ease-out; }
+.apercu-carte img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+.ligne-projet a:is(:hover, :focus-visible) .apercu-carte { opacity: 1; transform: rotate(-4deg); }
+@media (hover: none), (max-width: 760px) { .apercu { display: none; } }
+@media (max-width: 760px) { .ligne-projet a { grid-template-columns: 1fr auto; } .ligne-projet .quoi { grid-column: 1 / -1; } }
+
+/* La méthode, titres inclinés */
+.methode { text-align: center; }
+.methode h2 { font-size: clamp(54px, 9vw, 150px); }
+.methode p { max-width: 46ch; margin: 28px auto 28px; color: var(--attenue); }
+.en-ligne { display: inline-block; vertical-align: middle; font: 900 .5em/1 var(--titre); font-stretch: 62%; font-style: normal; text-transform: uppercase; background: var(--violet); color: var(--blanc); border-radius: 999px; padding: .28em .5em .22em; transform: translateY(-.12em) rotate(-4deg); }
+
+/* Faits, en cartes de couleur */
+.faits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--marge); padding: var(--marge); }
+.fait { border-radius: 28px; padding: 28px; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-between; }
+.fait .t { font-size: clamp(38px, 4.4vw, 72px); }
+.fait p { margin: 0; font-weight: 500; }
+@media (max-width: 960px) { .faits { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .faits { grid-template-columns: 1fr; } .fait { aspect-ratio: auto; min-height: 260px; } }
+
+/* Pied de page noir, bande de tuiles qui défile */
+.pied { color: var(--blanc); padding: clamp(56px, 7vw, 96px) 0 24px; text-align: center; overflow: hidden; }
+.pied h2 { font-size: clamp(48px, 7vw, 112px); margin-bottom: 28px; }
+.pied .pastille .devant { background: var(--noir); color: var(--blanc); border-color: var(--blanc); }
+.pied .pastille .derriere { color: var(--noir); }
+.tuiles { display: flex; gap: var(--marge); margin-top: clamp(48px, 6vw, 80px); width: max-content; }
+.tuiles span { font: italic 900 clamp(64px, 9vw, 150px)/.86 var(--titre); font-stretch: 62%; text-transform: uppercase; color: var(--noir); border-radius: 22px; padding: .08em .2em 0; white-space: nowrap; }
+.liens { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin-top: 40px; font-size: 15px; color: #C8C8D0; }
+
+/* Page projet */
+.tete { text-align: center; }
+.tete .dedans { padding-block: 150px 80px; }
+.retour { position: relative; z-index: 1; display: inline-block; font: 600 14px/1 var(--corps); text-transform: uppercase; margin-bottom: 28px; }
+.titre-projet { font-size: clamp(96px, 20vw, 330px); line-height: .8; }
+.resume { font: 500 clamp(20px, 2vw, 28px)/1.3 var(--corps); max-width: 32ch; margin: 28px auto 32px; }
+.puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.puces li { border: 2px solid var(--noir); border-radius: 999px; padding: 6px 14px; font: 600 13px/1.2 var(--corps); text-transform: uppercase; background: var(--blanc); }
+.puces li.plein { background: var(--vert); }
+.grand-visuel { background: var(--vert); padding: clamp(28px, 6vw, 96px); }
+.grand-visuel img { width: 100%; max-width: 1200px; margin: 0 auto; border-radius: 16px; border: 3px solid var(--noir); box-shadow: 10px 10px 0 var(--noir); }
+.grand-visuel figcaption { text-align: center; font-weight: 500; margin-top: 28px; }
+.recit .dedans { max-width: 860px; }
+.recit h2 { font-size: clamp(48px, 6.5vw, 104px); margin: clamp(56px, 7vw, 96px) 0 24px; }
+.recit h2:first-child { margin-top: 0; }
+.recit p { margin: 0 0 18px; font-size: 19px; }
+.recit blockquote { margin: 0 0 24px; font: 600 clamp(24px, 2.6vw, 34px)/1.25 var(--corps); }
+.postes { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 26px; }
+.postes li { border-radius: 999px; padding: 8px 16px; font-weight: 600; border: 2px solid var(--noir); }
+.vide { border: 2px dashed var(--attenue); border-radius: 22px; padding: 22px; color: var(--attenue); }
+.suivant { display: block; text-decoration: none; background: var(--lavande); text-align: center; }
+.suivant .dedans { padding-block: clamp(56px, 8vw, 120px); }
+.suivant span { display: block; font: 600 14px/1 var(--corps); text-transform: uppercase; margin-bottom: 18px; }
+.suivant .t { font-size: clamp(88px, 16vw, 260px); display: inline-block; transition: transform .85s var(--ressort); }
+.suivant:hover .t { transform: translateX(18px) rotate(-2deg); }
+
+/* Transition de page : panneaux de couleur */
+.scene { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; display: none; }
+.carte-suivante { overflow: hidden; background: var(--noir); }
+.carte-suivante iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.panneau { position: absolute; border-radius: 2em; }
+
+/* Mobile : navigation resserrée ; sous 520 px, seuls Travaux et Contact restent */
+@media (max-width: 760px) {
+  .nav { padding: 16px calc(var(--marge) + 16px); gap: 8px; }
+  .nav-liste { padding: 2px 0; }
+  .pastille { font-size: 12px; }
+  .pastille .devant, .pastille .derriere { padding: 0 12px; min-height: 36px; }
+  .logo { width: 40px; height: 40px; flex: none; }
+  :root { --rayon: 1.6em; }
+}
+@media (max-width: 520px) { .nav-liste li:nth-child(2), .nav-liste li:nth-child(3) { display: none; } }
+
+/* Sans mouvement : rien ne bascule ni ne défile */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Avant l'entrée : rien ne clignote */
+html.js .contenu-entree { opacity: 0; }
+html.js .nav { transform: translateY(-160%); }
+@media (prefers-reduced-motion: reduce) { html.js .nav { transform: none; } }
+html.arrivee .contenu-entree { opacity: 1; }
+html.en-carte { scrollbar-width: none; }
+.panneau { inset: 0; }
+.ligne-3d { will-change: transform; }

@@ -36,3 +36,10 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Maedow Flow (MF-006)
+.env
+.env.local
+.env.*.local
+.env.production
+.claude/settings.local.json
