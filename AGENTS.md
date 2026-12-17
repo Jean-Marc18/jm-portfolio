@@ -43,7 +43,7 @@ Hors périmètre, sauf demande explicite : un espace connecté, un paiement en l
 
 ## Build approach
 
-<TBD, set by /scope>
+Tracer Bullet : le socle d'abord, puis une page entière à la fois, finie et vérifiée avant la suivante (`docs/scope/scope.md`).
 
 ## Commands
 
