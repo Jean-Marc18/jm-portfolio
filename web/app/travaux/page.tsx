@@ -8,7 +8,7 @@ import { useSplitIntro } from "@/lib/animations/useSplitIntro";
 import { useStatsCountUp } from "@/lib/animations/useCountUp";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import Image from "next/image";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
 import { useRef } from "react";
 
 export default function TravauxPage() {
@@ -121,7 +121,7 @@ export default function TravauxPage() {
                 rel: "noopener noreferrer" as const,
               };
           return (
-            <Link
+            <PageLink
               key={p.slug}
               {...linkProps}
               className="tv-row pf-reveal"
@@ -165,7 +165,7 @@ export default function TravauxPage() {
                   {caseStudy ? tp.ctaCase : tp.ctaVisit}
                 </span>
               </div>
-            </Link>
+            </PageLink>
           );
         })}
       </section>

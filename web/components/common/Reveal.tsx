@@ -7,7 +7,7 @@ import {
   motion,
   prefersReducedMotion,
 } from "@/lib/gsap";
-import { getCoverRemainingDelay } from "@/lib/animations/cover";
+import { getCoverRemainingDelay, introSautee } from "@/lib/animations/cover";
 
 const INIT_ATTR = "data-pf-reveal-init";
 const TRACKED_ATTR = "data-pf-reveal-tracked";
@@ -22,7 +22,8 @@ export const RevealObserver = () => {
     const reveal = (els: Element[]) => {
       els.forEach((el) => el.classList.add("pf-in"));
 
-      if (reduced) {
+      // Moins d'animation, ou une page arrivée par le carrousel : déjà en place.
+      if (reduced || introSautee()) {
         gsap.set(els, { autoAlpha: 1, y: 0 });
         return;
       }

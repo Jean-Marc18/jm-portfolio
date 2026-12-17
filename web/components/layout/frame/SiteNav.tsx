@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
+import { CARROUSEL_DEPART } from "./TransitionPilot";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import LanguageSwitch from "@/components/common/LanguageSwitch";
@@ -56,8 +57,20 @@ const SiteNav = () => {
         setFolded(down);
       }
     };
+    // Un carrousel part : la navigation se déplie, pour monter et redescendre
+    // entière (spec 0002).
+    const onDepart = () => {
+      hidden = false;
+      last = 0;
+      setFolded(false);
+      setOpen(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener(CARROUSEL_DEPART, onDepart);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(CARROUSEL_DEPART, onDepart);
+    };
   }, []);
 
   // Le menu se referme quand on change de page.
@@ -92,14 +105,14 @@ const SiteNav = () => {
       data-escamotee={folded}
       data-ouverte={open}
     >
-      <Link
+      <PageLink
         className="site-logo"
         href={routePaths.home}
         aria-label={`Jean-Marc Koffi, ${t.nav.home}`}
         aria-current={pathname === routePaths.home ? "page" : undefined}
       >
         <Image src="/logo-portrait.jpg" alt="" width={46} height={46} priority />
-      </Link>
+      </PageLink>
 
       <ul className="site-nav__list">
         <li className="site-nav__plus-item">

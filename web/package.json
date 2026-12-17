@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/polices.mjs && next dev",
-    "build": "node scripts/polices.mjs && next build",
+    "build": "node scripts/polices.mjs && node scripts/liens.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "email": "email dev --dir ./emails --port 3001"

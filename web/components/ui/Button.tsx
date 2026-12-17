@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
 import {
   forwardRef,
   type AnchorHTMLAttributes,
@@ -57,11 +57,11 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
 
     if (isInternal(href)) {
       return (
-        <Link ref={ref} href={href} className={classes} {...rest}>
+        <PageLink ref={ref} href={href} className={classes} {...rest}>
           {leading}
           {children}
           {trailing}
-        </Link>
+        </PageLink>
       );
     }
 
