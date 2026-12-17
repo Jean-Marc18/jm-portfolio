@@ -18,7 +18,14 @@ export const siteSettings = defineType({
       title: 'Disponibilité (en-tête)',
       type: 'internationalizedArrayString',
       group: 'availability',
-      description: 'Pastille du menu, par exemple « Disponible pour de nouveaux projets ».',
+      description: 'Bande qui défile en haut de chaque page, par exemple « Disponible pour de nouveaux projets ».',
+    }),
+    defineField({
+      name: 'footerHeadline',
+      title: 'Titre du pied de page',
+      type: 'internationalizedArrayString',
+      group: 'contact',
+      description: 'Le grand titre d’appel au-dessus des boutons du pied de page, par exemple « Un produit à construire ? ».',
     }),
     defineField({
       name: 'availabilityShort',

@@ -162,6 +162,7 @@ async function importSettings() {
     availabilityHeadline: localized('String', s.availabilityHeadline),
     availabilityShort: localized('String', s.availabilityShort),
     availabilityDetail: localized('String', s.availabilityDetail),
+    footerHeadline: localized('String', s.footerHeadline),
     status: localized('String', s.status),
     email: s.email,
     socialLinks: s.socialLinks.map((l) => ({_key: key(), _type: 'socialLink', ...l})),

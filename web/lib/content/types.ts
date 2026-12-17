@@ -9,6 +9,7 @@ export type SiteSettings = {
   availabilityHeadline: Localized;
   availabilityShort: Localized;
   availabilityDetail: Localized;
+  footerHeadline: Localized;
   status: Localized;
   email: string;
   socialLinks: SocialLink[];

@@ -46,6 +46,7 @@ export const useSiteContent = () => {
         availabilityHeadline: pick(s.availabilityHeadline, locale),
         availabilityShort: pick(s.availabilityShort, locale),
         availabilityDetail: pick(s.availabilityDetail, locale),
+        footerHeadline: pick(s.footerHeadline, locale),
         status: pick(s.status, locale),
         email: s.email,
         socialLinks: s.socialLinks,

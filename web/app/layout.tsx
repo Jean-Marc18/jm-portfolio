@@ -5,9 +5,11 @@ import { cookies, headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import "./styles/tokens.css";
 import "./globals.css";
+import "./styles/frame.css";
 import { Providers } from "./providers";
-import Header from "@/components/layout/header/Header";
-import Footer from "@/components/layout/footer/Footer";
+import SiteBand from "@/components/layout/frame/SiteBand";
+import SiteFooter from "@/components/layout/frame/SiteFooter";
+import SiteNav from "@/components/layout/frame/SiteNav";
 import {
   LOCALE_COOKIE,
   detectLocaleFromAcceptLanguage,
@@ -270,7 +272,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="font-sans">
-        <a href="#main-content" className="pf-skip-link">
+        <a href="#main-content" className="site-skip-link type-action">
           {initialLocale === "en"
             ? "Skip to main content"
             : "Aller au contenu principal"}
@@ -280,12 +282,18 @@ export default async function RootLayout({
           {/* <PageTransition /> */}
           <SmoothScroll />
           <RevealObserver />
-          <Header />
-          <main id="main-content">
-            {children}
-            <Analytics />
-          </main>
-          <Footer />
+          {/* La navigation, fixe, passe en premier au clavier. La page est une pile
+              de cartes sur le fond noir (DESIGN.md, « Layout ») : la bande, le
+              contenu dans sa carte, le pied de page. */}
+          <SiteNav />
+          <div className="site-page">
+            <SiteBand />
+            <main id="main-content" className="site-card">
+              {children}
+              <Analytics />
+            </main>
+            <SiteFooter />
+          </div>
         </Providers>
       </body>
     </html>
