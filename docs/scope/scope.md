@@ -82,7 +82,7 @@ Au clic sur un lien interne, la page devient une carte et recule ; la vraie page
   - [x] `TransitionPilot` : la page arrive complète, Lenis, verrou, haut de page, focus sur le `h1` (AC-4, AC-7, AC-8, AC-9)
   - [x] Le retour direct (essai), le fondu réduit, le signal d'attente, retrait de l'ancienne transition (AC-3, AC-5, AC-6)
 - [ ] Verify it: `/check verify transition de page en carrousel`
-Spec : [0002](../specs/0002-transition-de-page-en-carrousel.md) · code dans `web/components/layout/frame/TransitionPilot.tsx`, `web/components/ui/PageLink.tsx`, `web/app/styles/transition.css`, `web/lib/animations/cover.ts`
+Spec : [0002](../specs/0002-transition-de-page-en-carrousel/index.md) · code dans `web/components/layout/frame/TransitionPilot.tsx`, `web/components/ui/PageLink.tsx`, `web/app/styles/transition.css`, `web/lib/animations/cover.ts`
 
 ## Slice 1: Accueil
 
