@@ -33,7 +33,7 @@ img { display: block; max-width: 100%; }
 .nav { position: fixed; z-index: 50; top: calc(30px + var(--marge)); left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 24px calc(var(--marge) + 24px); pointer-events: none; }
 .nav > * { pointer-events: auto; }
 /* Le logo : la photo de Jean-Marc, recadrée sur le visage */
-.logo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--noir); background: var(--noir) url(../../../../web/public/photo2.jpg) 38% 20% / 315% auto no-repeat; display: block; text-decoration: none; transition: transform 1s var(--ressort); }
+.logo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--noir); background: var(--noir) url(../../../../web/public/photo2.jpg) 38% 20% / 315% auto no-repeat; filter: grayscale(1); display: block; text-decoration: none; transition: transform 1s var(--ressort); }
 .logo:hover { transform: rotate(360deg); }
 .nav-liste { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-liste li { overflow: visible; }

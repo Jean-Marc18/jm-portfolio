@@ -299,7 +299,7 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 - **Bande** (`band`) : le texte « Disponible pour de nouveaux projets » qui défile en haut, en lavande.
 - **Pastille de navigation** (`nav-pill`, `nav-pill-face`) : deux faces empilées, blanche devant, de couleur derrière ; Contact en noir avec une face lavande. Focus visible : la face de couleur, comme au survol.
 - **Boutons** (`button`, `button-primary`) : la même bascule que les pastilles, en 52 px de haut.
-- **Logo** (`logo`) : la photo de Jean-Marc dans un rond de 46 px (40 px en mobile), cernée d'un contour noir de 2 px, recadrée sur le visage. Le noir de `primary` ne se voit que le temps qu'elle charge.
+- **Logo** (`logo`) : la photo de Jean-Marc, en noir et blanc, dans un rond de 46 px (40 px en mobile), cernée d'un contour noir de 2 px, recadrée sur le visage. Le noir de `primary` ne se voit que le temps qu'elle charge.
 - **Ligne de projet** (`project-line`, `project-line-hover`, `project-summary`, `project-preview`) : nom, phrase en `text-muted`, année ; au survol ou au focus, la couleur du projet et sa capture.
 - **Carte de fait** (`fact-card`, `fact-card-orange`, `fact-card-violet`) : un chiffre ou un mot en `stat`, une phrase en bas, sur une couleur franche.
 - **Puce** (`chip`) : rôle, année, technologies d'un projet, contour noir ; la puce d'état (« Beta gratuite ») prend la couleur du projet.
