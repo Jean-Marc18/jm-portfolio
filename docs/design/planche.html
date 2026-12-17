@@ -70,7 +70,7 @@
   .pastille.grand { min-height: 52px; padding: 0 26px; font-size: 15px; }
   .pastille.noir { background: var(--primary); color: var(--on-primary); }
   .pastille.focus { outline: 3px solid var(--border); outline-offset: 3px; }
-  .logo { width: 46px; height: 46px; border-radius: var(--full); background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font: 900 15px/1 var(--titre); font-stretch: 62%; }
+  .logo { display: inline-block; width: 46px; height: 46px; border-radius: var(--full); border: 2px solid var(--border); background: var(--primary) url(../../web/public/photo1.jpg) 79% 27% / 557% auto no-repeat; }
   .bande { background: var(--lavender); height: 30px; display: flex; align-items: center; gap: 48px; padding: 0 24px; font: 700 11px/1 var(--corps); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; border-radius: 8px; }
   .lignes { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--border); }
   .lignes li { border-bottom: 2px solid var(--border); position: relative; }
@@ -104,7 +104,7 @@
   .regle { font-weight: 600; margin: 0 0 8px; }
   .mini-nav { display: flex; justify-content: space-between; align-items: center; background: var(--surface-tint); border-radius: 22px; height: 120px; padding: 0 18px; }
   .mini-nav.colle { align-items: flex-start; padding: 0 6px; }
-  .mini-nav .logo { width: 34px; height: 34px; font-size: 12px; }
+  .mini-nav .logo { width: 34px; height: 34px; }
   .mini-nav .pastille { min-height: 30px; font-size: 11px; padding: 0 12px; }
   .creme { background: #F7F5F0; } /* design-exception: contre-exemple de la planche, la couleur rejetée par Jean-Marc */
   .orange-seul { color: #FF5A1F; } /* design-exception: contre-exemple de la planche, l'ancien orange rejeté */
@@ -224,7 +224,7 @@
     <div class="etat"><small>Page en cours</small><span class="pastille" style="background: var(--blue)">Travaux</span></div>
     <div class="etat"><small>Contact, repos</small><span class="pastille noir">Contact</span></div>
     <div class="etat"><small>Contact, survol</small><span class="pastille" style="background: var(--lavender)">Contact</span></div>
-    <div class="etat"><small>Logo</small><span class="logo">JMK</span></div>
+    <div class="etat"><small>Logo</small><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span></div>
   </div>
 
   <h3>Boutons</h3>
@@ -285,8 +285,8 @@
     <div>
       <p class="regle">La navigation a du jeu dans la carte qui la porte.</p>
       <div class="paire">
-        <div class="oui"><small></small><div class="mini-nav" style="align-items: flex-start; padding-top: 18px"><span class="logo">JMK</span><span class="pastille noir">Contact</span></div></div>
-        <div class="non"><small></small><div class="mini-nav colle" style="padding-top: 0"><span class="logo">JMK</span><span class="pastille noir">Contact</span></div></div>
+        <div class="oui"><small></small><div class="mini-nav" style="align-items: flex-start; padding-top: 18px"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span class="pastille noir">Contact</span></div></div>
+        <div class="non"><small></small><div class="mini-nav colle" style="padding-top: 0"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span class="pastille noir">Contact</span></div></div>
       </div>
     </div>
     <div>
@@ -328,7 +328,7 @@
       <figcaption>Depuis DESIGN.md</figcaption>
       <div class="reco">
         <div class="heros">
-          <div class="mini-nav" style="background: none; align-items: center"><span class="logo">JMK</span><span style="display: flex; gap: 6px"><span class="pastille">Travaux</span><span class="pastille noir">Contact</span></span></div>
+          <div class="mini-nav" style="background: none; align-items: center"><span class="logo" role="img" aria-label="Jean-Marc Koffi"></span><span style="display: flex; gap: 6px"><span class="pastille">Travaux</span><span class="pastille noir">Contact</span></span></div>
           <p class="t">Jean-Marc<br>Koffi</p>
           <p>Je construis vos applications avec des agents IA, et je m’en porte garant.</p>
           <span class="pastille">Voir les projets</span> <span class="pastille noir">Me contacter</span>

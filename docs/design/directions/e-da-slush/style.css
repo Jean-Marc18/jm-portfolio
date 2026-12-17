@@ -32,7 +32,8 @@ img { display: block; max-width: 100%; }
 /* Navigation fixe : rond du logo, pastilles à deux faces */
 .nav { position: fixed; z-index: 50; top: calc(30px + var(--marge)); left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 24px calc(var(--marge) + 24px); pointer-events: none; }
 .nav > * { pointer-events: auto; }
-.logo { width: 46px; height: 46px; border-radius: 50%; background: var(--noir); color: var(--blanc); display: grid; place-items: center; font: 900 15px/1 var(--titre); font-stretch: 62%; text-decoration: none; transition: transform 1s var(--ressort); }
+/* Le logo : la photo de Jean-Marc, recadrée sur le visage */
+.logo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--noir); background: var(--noir) url(../../../../web/public/photo1.jpg) 79% 27% / 557% auto no-repeat; display: block; text-decoration: none; transition: transform 1s var(--ressort); }
 .logo:hover { transform: rotate(360deg); }
 .nav-liste { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-liste li { overflow: visible; }
@@ -107,7 +108,7 @@ img { display: block; max-width: 100%; }
 /* Page projet */
 .tete { text-align: center; }
 .tete .dedans { padding-block: 150px 80px; }
-.retour { display: inline-block; font: 600 14px/1 var(--corps); text-transform: uppercase; margin-bottom: 28px; }
+.retour { position: relative; z-index: 1; display: inline-block; font: 600 14px/1 var(--corps); text-transform: uppercase; margin-bottom: 28px; }
 .titre-projet { font-size: clamp(96px, 20vw, 330px); line-height: .8; }
 .resume { font: 500 clamp(20px, 2vw, 28px)/1.3 var(--corps); max-width: 32ch; margin: 28px auto 32px; }
 .puces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -132,6 +133,8 @@ img { display: block; max-width: 100%; }
 
 /* Transition de page : panneaux de couleur */
 .scene { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; display: none; }
+.carte-suivante { overflow: hidden; background: var(--noir); }
+.carte-suivante iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .panneau { position: absolute; border-radius: 2em; }
 
 /* Mobile : navigation resserrée ; sous 520 px, seuls Travaux et Contact restent */
@@ -154,6 +157,7 @@ img { display: block; max-width: 100%; }
 html.js .contenu-entree { opacity: 0; }
 html.js .nav { transform: translateY(-160%); }
 @media (prefers-reduced-motion: reduce) { html.js .nav { transform: none; } }
-html.arrivee .page { visibility: hidden; }
+html.arrivee .contenu-entree { opacity: 1; }
+html.en-carte { scrollbar-width: none; }
 .panneau { inset: 0; }
 .ligne-3d { will-change: transform; }

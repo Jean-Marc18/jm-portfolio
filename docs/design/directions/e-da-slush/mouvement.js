@@ -7,12 +7,14 @@
   gsap.defaults({ ease: "net", duration: 0.525 });
 
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Dans la carte du carrousel, la page suivante se montre posée : ni entrée, ni boucle, ni défilement doux
+  const enCarte = self !== top;
   const page = document.querySelector(".page");
   const PALETTE = ["#4da2ff", "#ffd731", "#e9ccff", "#55db9c", "#fb4903", "#5c4ade"];
   let lenis = null;
 
   // Défilement doux
-  if (!calme && window.Lenis) {
+  if (!calme && !enCarte && window.Lenis) {
     lenis = new Lenis({ lerp: 0.12, autoRaf: false });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -23,7 +25,7 @@
   document.querySelectorAll(".bande").forEach((bande) => {
     const piste = bande.querySelector(".bande-piste");
     bande.appendChild(piste.cloneNode(true)).setAttribute("aria-hidden", "true");
-    if (calme) return;
+    if (calme || enCarte) return;
     const boucle = gsap.to(bande.querySelectorAll(".bande-piste"), { xPercent: -100, repeat: -1, duration: 22, ease: "none" });
     ScrollTrigger.create({ onUpdate: (s) => boucle.timeScale(s.direction) });
   });
@@ -32,7 +34,7 @@
   document.querySelectorAll(".tuiles").forEach((rang) => {
     rang.innerHTML += rang.innerHTML;
     rang.querySelectorAll("span").forEach((t, i) => { t.style.background = PALETTE[i % PALETTE.length]; if (PALETTE[i % PALETTE.length] === "#5c4ade") t.style.color = "#fff"; if (i >= rang.children.length / 2) t.setAttribute("aria-hidden", "true"); });
-    if (calme) return;
+    if (calme || enCarte) return;
     const boucle = gsap.to(rang, { xPercent: -50, repeat: -1, duration: 28, ease: "none" });
     ScrollTrigger.create({ trigger: rang, start: "top bottom", end: "bottom top", onUpdate: (s) => boucle.timeScale(s.direction) });
   });
@@ -40,7 +42,7 @@
   // Navigation : les pastilles s'escamotent en descendant, reviennent en remontant
   const items = document.querySelectorAll(".nav-liste li:not(.reste)");
   let dernier = 0, cache = false;
-  if (!calme) {
+  if (!calme && !enCarte) {
     addEventListener("scroll", () => {
       const y = scrollY;
       if (Math.abs(y - dernier) < 10) return;
@@ -94,25 +96,31 @@
     return tl;
   }
 
-  // Les apparitions au défilement
-  function apparitions() {
+  // Les apparitions au défilement. En arrivant par le carrousel, ce qui est déjà à l'écran
+  // reste tel que la carte l'a montré : le rejouer ferait sauter la page.
+  function apparitions(arrivee = false) {
     if (calme) return;
+    const vu = (el) => arrivee && el.getBoundingClientRect().top < innerHeight;
     document.querySelectorAll("[data-titre-3d]").forEach((t) => {
+      if (vu(t)) return;
       const s = SplitText.create(t, { type: "lines", linesClass: "ligne-3d" });
       gsap.set(s.lines, { transformPerspective: 1000, z: "5em", rotateY: -45, autoAlpha: 0 });
       ScrollTrigger.create({ trigger: t, start: "top 85%", once: true, onEnter: () => gsap.to(s.lines, { z: 0, rotateY: 0, autoAlpha: 1, duration: 0.85, ease: "ressort", stagger: 0.15 }) });
     });
     document.querySelectorAll("[data-incline]").forEach((t) => {
+      if (vu(t)) return;
       const s = SplitText.create(t, { type: "words, chars", charsClass: "car" });
       gsap.set(s.chars, { x: "-0.25em", autoAlpha: 0 });
       ScrollTrigger.create({ trigger: t, start: "top 85%", once: true, onEnter: () => gsap.to(s.chars, { x: 0, autoAlpha: 1, duration: 0.65, ease: "ressort", stagger: { each: 0.015, from: "end" } }) });
     });
     document.querySelectorAll("[data-cartes]").forEach((groupe) => {
+      if (vu(groupe)) return;
       const cartes = groupe.querySelectorAll("[data-carte]");
       gsap.set(cartes, { transformPerspective: 1200, x: "5em", z: "20em", rotateY: -30, scale: 0.75, autoAlpha: 0 });
       ScrollTrigger.create({ trigger: groupe, start: "top 85%", once: true, onEnter: () => gsap.to(cartes, { x: 0, z: 0, rotateY: 0, scale: 1, autoAlpha: 1, duration: 0.85, ease: "ressort", stagger: { amount: 0.2 } }) });
     });
     document.querySelectorAll("[data-lignes]").forEach((liste) => {
+      if (vu(liste)) return;
       const lignes = liste.children;
       gsap.set(lignes, { y: "1.5em", autoAlpha: 0 });
       ScrollTrigger.create({ trigger: liste, start: "top 85%", once: true, onEnter: () => gsap.to(lignes, { y: 0, autoAlpha: 1, duration: 0.85, ease: "ressort", stagger: 0.08 }) });
@@ -124,7 +132,7 @@
 
   // Au survol d'une ligne de projet, sa capture sort et suit le curseur
   function apercus() {
-    if (calme || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (calme || enCarte || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     document.querySelectorAll(".liste").forEach((liste) => liste.classList.add("suit"));
     document.querySelectorAll(".ligne-projet a").forEach((lien) => {
       const apercu = lien.querySelector(".apercu");
@@ -139,14 +147,16 @@
   }
   apercus();
 
-  // La transition de page : un carrousel 3D de cartes, sur fond noir
+  // La transition de page, comme chez Slush : la page devient une carte et recule, la page
+  // suivante, la vraie, arrive dans le carrousel par la droite, puis reprend tout l'écran.
+  // Rien ne s'intercale entre les deux. La page suivante se charge dans la carte (une iframe)
+  // dès le survol du lien ; à la fin, le navigateur ouvre cette même page, déjà à l'écran.
   const scene = document.createElement("div");
   scene.className = "scene";
-  scene.innerHTML = '<div class="panneau"></div><div class="panneau"></div><div class="panneau"></div>';
   document.body.appendChild(scene);
-  const panneaux = scene.querySelectorAll(".panneau");
+  let suivante = null;
 
-  // Les places du carrousel, comme chez Slush : au centre, sur les côtés, hors de l'écran
+  // Les places du carrousel : au centre, sur les côtés, hors de l'écran
   const PLACES = {
     centre: { xPercent: 0, rotateY: 0, z: "-85vw" },
     droite: { xPercent: 100, rotateY: -22.5, z: "-85vw" },
@@ -154,6 +164,30 @@
     horsDroite: { xPercent: 200, rotateY: -45, z: "-50vw" },
     horsGauche: { xPercent: -200, rotateY: 45, z: "-50vw" },
   };
+
+  function preparer(url) {
+    if (suivante?.url === url) return suivante;
+    suivante?.carte.remove();
+    const carte = document.createElement("div");
+    carte.className = "panneau carte-suivante";
+    const vue = document.createElement("iframe");
+    vue.src = url;
+    vue.tabIndex = -1;
+    vue.title = "Page suivante";
+    vue.setAttribute("aria-hidden", "true");
+    carte.appendChild(vue);
+    scene.appendChild(carte);
+    gsap.set(scene, { display: "block", visibility: "hidden" });
+    gsap.set(carte, { transformPerspective: 1000, borderRadius: "2em", ...PLACES.horsDroite });
+    // Chargée, puis un temps pour ses polices et sa mise en page ; 2,5 s au plus
+    const prete = new Promise((ok) => {
+      vue.addEventListener("load", () => setTimeout(ok, 150), { once: true });
+      setTimeout(ok, 2500);
+    });
+    suivante = { url, carte, prete, ok: false };
+    prete.then(() => { if (suivante?.carte === carte) suivante.ok = true; });
+    return suivante;
+  }
 
   function encadrer() {
     const cadre = document.createElement("div");
@@ -164,92 +198,61 @@
     gsap.set(page, { position: "absolute", left: 0, right: 0, top: -y });
     return cadre;
   }
-  function desencadrer(cadre) {
-    cadre.parentNode.insertBefore(page, cadre);
-    cadre.remove();
-    gsap.set(page, { clearProps: "position,left,right,top" });
-  }
 
-  // Le départ finit sur une carte de couleur qui remplit l'écran ; la page suivante
-  // s'ouvre sur cette même couleur (le rideau, posé dans son <head>), sans image noire entre les deux.
   function partir(url) {
     if (calme) { gsap.to(page, { autoAlpha: 0, duration: 0.3, onComplete: () => { location.href = url; } }); return; }
     lenis?.stop();
-    const [rideau, voisine] = gsap.utils.shuffle([...PALETTE]);
+    const prochaine = preparer(url);
     const cadre = encadrer();
-    scene.style.display = "block";
-    gsap.set(panneaux, { transformPerspective: 1000, borderRadius: "2em", display: "block", ...PLACES.horsDroite });
-    gsap.set(panneaux[0], { backgroundColor: rideau });
-    gsap.set(panneaux[1], { backgroundColor: voisine });
-    gsap.set(panneaux[2], { display: "none" });
+    gsap.set(scene, { visibility: "visible", zIndex: 42 });
     gsap.to(".nav", { yPercent: -160, duration: 0.4, ease: "net" });
-    gsap.timeline({ defaults: { ease: "net" }, onComplete: () => {
-      sessionStorage.setItem("arrivee", JSON.stringify({ couleur: rideau }));
-      document.documentElement.style.background = rideau;
+    const tl = gsap.timeline({ defaults: { ease: "net" }, onComplete: () => {
+      try { sessionStorage.setItem("arrivee", "1"); } catch (e) {}
       location.href = url;
-    } })
-      .to(cadre, { z: "-85vw", clipPath: "inset(0px round 2em)", duration: 0.5 }, 0)
-      .to(panneaux[0], { ...PLACES.droite, duration: 0.5 }, 0)
-      .to(cadre, { ...PLACES.gauche, duration: 0.55 }, 0.4)
-      .to(panneaux[0], { ...PLACES.centre, duration: 0.55 }, 0.4)
-      .to(panneaux[1], { ...PLACES.droite, duration: 0.55 }, 0.4)
-      .to(cadre, { ...PLACES.horsGauche, duration: 0.5 }, 0.85)
-      .to(panneaux[1], { ...PLACES.horsDroite, duration: 0.5 }, 0.85)
-      .to(panneaux[0], { z: 0, borderRadius: 0, duration: 0.5 }, 0.85);
-  }
-
-  // L'arrivée part de l'écran plein de la couleur du départ : la carte de couleur recule et
-  // sort à gauche, la page arrive par la droite et reprend l'écran.
-  function arriver(info) {
-    scene.style.display = "block";
-    gsap.set(panneaux, { transformPerspective: 1000, display: "none" });
-    gsap.set(panneaux[0], { display: "block", backgroundColor: info.couleur, xPercent: 0, rotateY: 0, z: 0, borderRadius: 0 });
-    const cadre = encadrer();
-    gsap.set(cadre, { ...PLACES.horsDroite, clipPath: "inset(0px round 2em)" });
-    gsap.set(page, { visibility: "visible" });
-    // Le panneau, identique au rideau, est en place : le rideau peut partir dans la même image.
-    document.documentElement.classList.remove("arrivee");
-    document.documentElement.style.background = "";
-    return gsap.timeline({ defaults: { ease: "net" }, onComplete: () => {
-      desencadrer(cadre);
-      scene.style.display = "none";
-      gsap.set(panneaux, { clearProps: "all" });
-      lenis?.start();
-      ScrollTrigger.refresh();
-    } })
-      .to(panneaux[0], { ...PLACES.centre, borderRadius: "2em", duration: 0.5 }, 0)
-      .to(cadre, { ...PLACES.droite, duration: 0.5 }, 0)
-      .to(panneaux[0], { ...PLACES.horsGauche, duration: 0.6 }, 0.4)
-      .to(cadre, { ...PLACES.centre, duration: 0.55 }, 0.4)
-      .to(cadre, { z: 0, clipPath: "inset(0px round 0em)", duration: 0.5 }, 0.9)
-      .to(".nav", { y: 0, yPercent: 0, duration: 0.8 }, 1.1);
+    } });
+    tl.to(cadre, { z: "-85vw", clipPath: "inset(0px round 2em)", duration: 0.5 }, 0)
+      // La carte suivante n'entre qu'une fois sa page prête
+      .addPause(0.1, () => (prochaine.ok ? tl.play() : prochaine.prete.then(() => tl.play())))
+      .to(prochaine.carte, { ...PLACES.droite, duration: 0.5 }, 0.1)
+      .to(cadre, { ...PLACES.gauche, duration: 0.55 }, 0.45)
+      .to(prochaine.carte, { ...PLACES.centre, duration: 0.55 }, 0.45)
+      .to(cadre, { ...PLACES.horsGauche, duration: 0.5 }, 0.9)
+      .to(prochaine.carte, { z: 0, borderRadius: 0, duration: 0.55 }, 0.9);
   }
 
   // Retour arrière : une page restaurée depuis le cache garderait l'état de fin du départ
   addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
 
+  if (!enCarte && !calme) {
+    const lien = (e) => e.target.closest?.("a[data-transition]");
+    document.addEventListener("pointerover", (e) => { const a = lien(e); if (a) preparer(a.getAttribute("href")); });
+    document.addEventListener("focusin", (e) => { const a = lien(e); if (a) preparer(a.getAttribute("href")); });
+  }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-transition]");
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || enCarte || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     partir(a.getAttribute("href"));
   });
 
   // Départ : attendre les polices, puis jouer l'entrée
-  const info = JSON.parse(sessionStorage.getItem("arrivee") || "null");
-  const polices = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, info ? 300 : 700))]);
+  let arrivee = false;
+  if (!enCarte) try { arrivee = !!sessionStorage.getItem("arrivee"); sessionStorage.removeItem("arrivee"); } catch (e) {}
+  const polices = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, arrivee ? 0 : 700))]);
   polices.then(() => {
-    sessionStorage.removeItem("arrivee");
-    window.scrollTo(0, 0);
-    if (info && !calme) {
-      const tl = arriver(info);
-      tl.call(() => { chargement(0); apparitions(); }, null, ">-=0.4");
-    } else {
-      gsap.set(page, { visibility: "visible" });
+    gsap.set(page, { visibility: "visible" });
+    if (enCarte) { gsap.set(".contenu-entree", { opacity: 1 }); return; }
+    if (arrivee && !calme) {
+      // La page est déjà à l'écran, telle que la carte l'a montrée : seule la navigation tombe
+      gsap.set(".contenu-entree", { opacity: 1 });
       document.documentElement.classList.remove("arrivee");
-      gsap.to(".nav", { y: 0, yPercent: 0, duration: calme ? 0 : 0.8, delay: calme ? 0 : 0.35, ease: "net" });
-      chargement();
-      apparitions();
+      gsap.to(".nav", { y: 0, yPercent: 0, duration: 0.8, ease: "net" });
+      apparitions(true);
+      return;
     }
+    window.scrollTo(0, 0);
+    gsap.to(".nav", { y: 0, yPercent: 0, duration: calme ? 0 : 0.8, delay: calme ? 0 : 0.35, ease: "net" });
+    chargement();
+    apparitions();
   });
 })();

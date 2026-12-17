@@ -121,7 +121,7 @@ motion:
     delay: 0ms
     timingFunction: cubic-bezier(0.34, 1.56, 0.64, 1)
   page-transition:
-    duration: 1350ms
+    duration: 1450ms
     delay: 0ms
     timingFunction: cubic-bezier(0.65, 0.05, 0, 1)
 components:
@@ -170,7 +170,6 @@ components:
     height: 52px
   logo:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
     rounded: "{rounded.full}"
     size: 46px
   project-line:
@@ -284,7 +283,7 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 - **Survol des pastilles** (`flip`) : la face blanche bascule en 3D vers le haut, la face de couleur monte avec le ressort. La page en cours garde sa face de couleur. Le rond du logo fait un tour entier.
 - **Survol d'une ligne de projet** (`fill`) : la ligne se remplit de la couleur du projet depuis le bas en 0,25 s, sur toute sa hauteur, filets du haut et du bas compris, sans arrondi ; la capture du projet sort au-dessus de la ligne avec le ressort, puis suit le curseur à l'horizontale. Pas de capture sur un écran tactile.
 - **Défilement** : la navigation escamote ses pastilles en descendant (le logo et Contact restent) et les rend en remontant ; les titres arrivent ligne par ligne en pivotant ; les lignes de projets arrivent l'une après l'autre ; la bande du haut et les tuiles du pied de page changent de sens avec le défilement.
-- **Transition de page** (`page-transition`) : au départ (1,35 s), la page devient une carte, recule et sort à gauche comme dans un carrousel ; une carte de couleur tirée de la palette prend le centre puis remplit l'écran. La page suivante s'ouvre sur cette même couleur, posée dans son `<head>` avant tout affichage : jamais d'écran noir ni de clignotement entre les deux pages. À l'arrivée (1,6 s), la carte de couleur recule et sort à gauche, la page arrive par la droite et reprend l'écran ; la navigation tombe à la fin.
+- **Transition de page** (`page-transition`, 1,45 s) : la page devient une carte et recule ; la page suivante, la vraie, arrive par la droite dans le carrousel pendant que l'autre sort à gauche, puis reprend tout l'écran. Rien ne s'intercale entre les deux : ni carte de couleur, ni écran noir. La navigation remonte au départ et tombe à l'arrivée ; ce qui était déjà à l'écran dans la carte ne se rejoue pas. La page suivante se charge dès le survol du lien, pour être prête au clic.
 - **Moins d'animation** (`prefers-reduced-motion: reduce`) : plus de défilement doux, aucune bascule ni apparition, tout est visible d'emblée ; la transition de page devient un fondu de 0,3 s.
 
 ## Voice & Content Strategy
@@ -300,7 +299,7 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 - **Bande** (`band`) : le texte « Disponible pour de nouveaux projets » qui défile en haut, en lavande.
 - **Pastille de navigation** (`nav-pill`, `nav-pill-face`) : deux faces empilées, blanche devant, de couleur derrière ; Contact en noir avec une face lavande. Focus visible : la face de couleur, comme au survol.
 - **Boutons** (`button`, `button-primary`) : la même bascule que les pastilles, en 52 px de haut.
-- **Logo** (`logo`) : un rond noir de 46 px, les initiales en Archivo.
+- **Logo** (`logo`) : la photo de Jean-Marc dans un rond de 46 px (40 px en mobile), cernée d'un contour noir de 2 px, recadrée sur le visage. Le noir de `primary` ne se voit que le temps qu'elle charge.
 - **Ligne de projet** (`project-line`, `project-line-hover`, `project-summary`, `project-preview`) : nom, phrase en `text-muted`, année ; au survol ou au focus, la couleur du projet et sa capture.
 - **Carte de fait** (`fact-card`, `fact-card-orange`, `fact-card-violet`) : un chiffre ou un mot en `stat`, une phrase en bas, sur une couleur franche.
 - **Puce** (`chip`) : rôle, année, technologies d'un projet, contour noir ; la puce d'état (« Beta gratuite ») prend la couleur du projet.
@@ -313,11 +312,11 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 - **À faire** : lister les projets en lignes, une par projet, sur toute la largeur. <!-- Jean-Marc, 17/12/2026, tour 4 : « je veux que ce soit en ligne comme sur l'inspiration du bleu ». --> Choix de Jean-Marc, raison non donnée.
 - **À faire** : au survol, remplir la ligne d'un projet de la couleur de ce projet. <!-- Jean-Marc, 17/12/2026, tour 1 : « De la couleur du projet ». --> Choix de Jean-Marc, raison non donnée.
 - **À faire** : un remplissage au survol rapide, qui couvre toute la ligne, filets compris. <!-- Jean-Marc, 17/12/2026, tour 5 : « Le remplissage de background est un peu trop lent à mon goût. Et ce serait bien que la couleur remplisse bien sans les bordures en haut en bas ». --> Choix de Jean-Marc, raison non donnée.
-- **À faire** : passer d'une page à l'autre sans écran vide entre les deux : la couleur qui finit le départ est celle qui ouvre l'arrivée. <!-- Jean-Marc, 17/12/2026, tour 5 : « Normalement, ça doit aller directement sur la prochaine page. On ne doit pas voir la séparation de la page noire ». --> Raison de Jean-Marc : la transition doit mener directement à la page suivante.
+- **À faire** : une transition qui mène directement à la page suivante : le carrousel montre la page qui part et celle qui arrive, rien d'autre entre les deux. <!-- Jean-Marc, 17/12/2026, tour 5 : « Normalement, ça doit aller directement sur la prochaine page. On ne doit pas voir la séparation de la page noire » ; tour 6 : « Juste, on quitte une page, l'animation envoie directement à l'autre page ». --> Raison de Jean-Marc : la transition doit mener directement à la page suivante.
 - **À faire** : une accroche qui se comprend à la première lecture. <!-- Jean-Marc, 17/12/2026, tour 5 : « Je dirige les agents, vos apps tiennent. Pour moi, ça n'a pas de sens ». --> Raison de Jean-Marc : sinon, elle n'a pas de sens pour qui la lit.
 - **À faire** : donner du jeu à la navigation dans la carte qui la porte, jamais collée à son bord. <!-- Jean-Marc, 17/12/2026, tour 4 : « Sépare la navbar du haut du site parce que j'ai l'impression que c'est un peu trop collé ». --> Raison de Jean-Marc : collée, elle paraît à l'étroit.
 - **À faire** : écrire chaque texte avec Jean-Marc pour sujet, celui qui dirige les agents. <!-- Jean-Marc, 17/12/2026 : « le texte fait comme si ce sont les agents qui font mon travail et non le fait que je les orchestre afin d'avoir des apps de qualité et solides ». --> Raison de Jean-Marc : c'est lui qui conduit, la qualité et la solidité viennent de son orchestration.
-- **À éviter** : une photo de Jean-Marc sur l'accueil. <!-- Jean-Marc, 17/12/2026 : « Mais sans ma photo ». --> Choix de Jean-Marc, raison non donnée ; ailleurs sur le site, à lui demander.
+- **À éviter** : une photo de Jean-Marc en grand sur l'accueil ; elle n'y paraît qu'en logo. <!-- Jean-Marc, 17/12/2026 : « Mais sans ma photo » ; tour 6 : « pour le logo, au lieu de mettre jmk la même photo ». --> Choix de Jean-Marc, raison non donnée ; ailleurs sur le site, à lui demander.
 - **À éviter** : des captures de projets en décor dans le haut de l'accueil. Seuls des objets 3D ou du même genre y auraient leur place. <!-- Jean-Marc, 17/12/2026, tour 3 : « si tu n'as pas objets 3D ou du genre retire les carrés d'images de projets ». --> Choix de Jean-Marc, raison non donnée.
 - **À éviter** : le crème et l'orange. <!-- Jean-Marc, 16/12/2026 : « cette couleur-là propre à Claude que je n'aime pas. L'orange et la couleur crème là. » --> L'orange franc `#FB4903` reste, en aplat, pour un projet et une carte de fait : ce n'est ni un accent unique ni posé sur du crème.
 - **À éviter** : du texte en couleur franche, ou une couleur hors de cette palette sans passer d'abord par ce fichier.

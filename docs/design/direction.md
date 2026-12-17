@@ -251,6 +251,15 @@ Jean-Marc, sur la planche et les écrans du tour 4 : « Voilà, et aussi pour la
 
 Jean-Marc valide la planche et `DESIGN.md` avec ces corrections, le 17/12/2026 : « Voilà », puis « juste corrige ça et avance ».
 
+### Tour 6 (17/12/2026)
+
+Jean-Marc, après validation : « il y a l'animation déjà où la page rétrécit […]. Ensuite, le carrousel vient sur une page transitoire d'une couleur qui s'affiche en grand, qui prépare pour afficher maintenant la page où elle doit partir. Et ça, je ne veux pas de ça. Normalement, si tu cliques pour aller sur une autre page, il y a l'animation, le carrousel qui affiche la page suivante. […] Juste, on quitte une page, l'animation envoie directement à l'autre page. Et puis, pour le logo, au lieu de mettre jmk la même photo. »
+
+- Changé, la transition : plus de carte de couleur. La page devient une carte et recule ; la vraie page suivante arrive par la droite dans le carrousel pendant que l'autre sort à gauche, puis reprend l'écran (1,45 s). Dans les aperçus, la page suivante se charge dans la carte (une iframe) dès le survol du lien ; à la fin, le navigateur ouvre cette même page, posée telle que la carte l'a montrée : seule la navigation tombe. Dans le produit, la migration le fera avec le routeur de Next.js, sans iframe.
+- Changé, le logo : la photo `web/public/photo1.jpg` (celle des aperçus des directions), recadrée sur le visage, dans le rond cerné de noir. Lu par l'agent : « la même photo » comme celle des aperçus ; l'autre photo du dépôt, `photo2.jpg`, sert au portrait de la page À propos du site actuel.
+- Corrigé en passant : le lien « Tous les projets » de la page projet ne se cliquait pas, les lettres du grand titre le recouvraient.
+- Vérifié à 1440 × 900 et à 390 × 844, dans les deux sens (accueil vers projet, projet vers accueil).
+
 ## DESIGN.md (17/12/2026)
 
 Écrit depuis les écrans du tour 4 (`docs/design/directions/e-da-slush/`), il remplace l'ancien (crème et orange, encore lisible dans l'historique git). Rendu en planche : `docs/design/planche.html` (couleurs et contrastes, échelle typographique, formes, ombre, courbes, composants dans leurs états, chaque règle en paire « à faire » et « à éviter », et le haut de l'accueil refait depuis les seules valeurs du fichier, à côté de l'écran approuvé : les deux concordent).
@@ -265,13 +274,13 @@ Jean-Marc valide la planche et `DESIGN.md` avec ces corrections, le 17/12/2026 :
 
 - **Les noms de projets s'écrivent en capitales condensées.** Jean-Marc, le 17/12/2026 : « Capitales condensées ». Raison : non donnée. Tient avec E.
 - **Une ligne de projet se remplit de couleur au survol.** Jean-Marc, le 17/12/2026, au tour 1 : « De la couleur du projet » ; au tour 4 : « je veux que ce soit en ligne comme sur l'inspiration du bleu ». Avec E, chaque projet a sa couleur dans la palette, et sa capture sort au survol (lecture de l'agent, voir le tour 4). Raison : non donnée.
-- **Pas de photo de Jean-Marc sur l'accueil.** Jean-Marc, le 17/12/2026 : « Mais sans ma photo ». Raison : non donnée. Portée à préciser : l'accueil seul, ou tout le site.
+- **Pas de photo de Jean-Marc en grand sur l'accueil ; elle n'y paraît qu'en logo.** Jean-Marc, le 17/12/2026 : « Mais sans ma photo » ; au tour 6 : « pour le logo, au lieu de mettre jmk la même photo ». Raison : non donnée. Portée à préciser : le reste du site.
 - **Le haut de l'accueil ne porte pas de captures de projets en décor.** Jean-Marc, le 17/12/2026, au tour 3 : « si tu n'as pas objets 3D ou du genre retire les carrés d'images de projets ». Raison : non donnée. Sa condition : des objets 3D ou du même genre y auraient leur place, des captures non.
 - **Les projets se listent en lignes, une par projet, sur toute la largeur.** Jean-Marc, le 17/12/2026, au tour 4 : « je veux que ce soit en ligne comme sur l'inspiration du bleu ». Raison : non donnée.
 - **La navigation ne touche jamais le bord de la carte qui la porte.** Jean-Marc, le 17/12/2026, au tour 4 : « Sépare la navbar du haut du site parce que j'ai l'impression que c'est un peu trop collé ». Raison donnée : collée, elle paraît à l'étroit.
 
 - **Un remplissage au survol est rapide et couvre toute la ligne, filets compris.** Jean-Marc, le 17/12/2026, au tour 5 : « Le remplissage de background est un peu trop lent à mon goût. Et ce serait bien que la couleur remplisse bien sans les bordures en haut en bas ». Raison : non donnée.
-- **Une transition ne montre jamais d'écran vide entre deux pages.** Jean-Marc, le 17/12/2026, au tour 5 : « Normalement, ça doit aller directement sur la prochaine page. On ne doit pas voir la séparation de la page noire ». Raison donnée : la transition doit mener directement à la page suivante.
+- **Une transition mène directement à la page suivante : le carrousel ne montre que la page qui part et celle qui arrive.** Jean-Marc, le 17/12/2026, au tour 5 : « Normalement, ça doit aller directement sur la prochaine page. On ne doit pas voir la séparation de la page noire » ; au tour 6, sur la carte de couleur plein écran : « Juste, on quitte une page, l'animation envoie directement à l'autre page ». Raison donnée : la transition doit mener directement à la page suivante.
 - **Une accroche se comprend à la première lecture.** Jean-Marc, le 17/12/2026, au tour 5, sur « Je dirige les agents IA. Vos apps tiennent. » : « Pour moi, ça n'a pas de sens ». Raison donnée : la phrase n'avait pas de sens pour lui.
 
 - **Les textes montrent Jean-Marc qui orchestre les agents, jamais des agents qui font le travail à sa place.** Jean-Marc, le 17/12/2026, sur le titre « Des agents IA au travail, des produits qui tiennent » : « le texte fait comme si ce sont les agents qui font mon travail et non le fait que je les orchestre afin d'avoir des apps de qualité et solides ». Raison donnée : c'est lui qui conduit, la qualité et la solidité viennent de son orchestration.

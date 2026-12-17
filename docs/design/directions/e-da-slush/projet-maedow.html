@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E. La DA de Slush : projet Maedow</title>
-<script>document.documentElement.classList.add("js");try{var a=JSON.parse(sessionStorage.getItem("arrivee")||"null");if(a&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("arrivee");h.style.setProperty("--rideau",a.couleur);h.style.background=a.couleur}}catch(e){}</script>
-<style>html.arrivee body::before{content:"";position:fixed;inset:0;z-index:100;background:var(--rideau)}</style>
+<script>(function(h){h.classList.add("js");if(self!==top)h.classList.add("en-carte");else try{if(sessionStorage.getItem("arrivee"))h.classList.add("arrivee")}catch(e){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
@@ -15,7 +14,7 @@
 </head>
 <body>
 <nav class="nav" aria-label="Navigation principale">
-  <a class="logo" href="accueil.html" data-transition aria-label="Jean-Marc Koffi, accueil">JMK</a>
+  <a class="logo" href="accueil.html" data-transition aria-label="Jean-Marc Koffi, accueil"></a>
   <ul class="nav-liste">
     <li><a class="pastille" style="--face: var(--bleu)" href="accueil.html" data-transition aria-current="page"><span class="devant">Travaux</span><span class="derriere" aria-hidden="true">Travaux</span></a></li>
     <li><a class="pastille" style="--face: var(--jaune)" href="#"><span class="devant">Services</span><span class="derriere" aria-hidden="true">Services</span></a></li>
