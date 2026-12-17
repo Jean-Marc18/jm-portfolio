@@ -51,7 +51,7 @@ Les valeurs de `DESIGN.md` deviennent les seules du code : couleurs, tailles, es
   - [x] Archivo et General Sans chargées depuis le site, `themeColor` à la palette (AC-3, AC-7)
   - [x] `tokens.css`, thème Tailwind et classes `type-*` (AC-1, AC-2, AC-3)
   - [x] `palette.ts` et gabarit du courriel, puis comparaison des six pages avant et après (AC-5, AC-6, AC-7)
-- [ ] Verify it: `/check verify tokens, polices et contrôle des couleurs`
+- [x] Verify it: `/check verify tokens, polices et contrôle des couleurs`
 Spec : [0001](../specs/0001-tokens-polices-controle-couleurs/index.md) · code dans `web/app/styles/tokens.css`, `web/tailwind.config.ts`, `web/lib/design/palette.ts`, `web/scripts/polices.mjs`
 
 ### 2. Retrait du mode sombre

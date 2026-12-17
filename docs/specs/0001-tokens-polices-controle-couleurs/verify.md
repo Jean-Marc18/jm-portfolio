@@ -9,7 +9,7 @@ _Steps derived from spec 0001 acceptance criteria. `/check verify` runs these; `
 - [x] Même page, panneau Performance, connexion « Fast 4G », cache vide → décalage dû aux polices au plus 0,05 (mesuré : 0,004 à 1440 px, 0 à 390 px) ; cache plein → 0 → AC-3
 - [x] Même page, polices bloquées (`*.woff2`) → les titres s'affichent en Arial Narrow (repli condensé), pas en Arial, avec le même nombre de lignes → AC-3
 - [x] Rendu du courriel (`ContactEmail` avec ses `PreviewProps`) → bandeau noir, logo blanc, carte blanche, encadré et pastille `surface-tint` avec filet noir de 2 px, bouton noir à texte blanc, filet de séparation contenu dans la carte, aucune police web → AC-5
-- [ ] `npm --prefix web run email`, page `ContactEmail` → l’aperçu s’affiche (échoue au 17/12/2026 : « Incompatible React versions », react 19.3.0 contre react-dom 19.2.6 dans `web/package-lock.json`, désaccord antérieur à la feature) → AC-5
+- [x] `npm --prefix web run email`, page `ContactEmail` → l’aperçu s’affiche (bloqué jusqu’au 17/12/2026 par un désaccord entre react et react-dom, désormais épinglés tous deux à 19.3.1) → AC-5
 - [x] Les six pages (`/`, `/travaux`, `/services`, `/a-propos`, `/contact`, `/projets/ciblea`), en FR et en EN (cookie `jmk-locale`), à 1440 et à 390 px, mouvement réduit, capturées avant et après la feature → aucun pixel différent → AC-7
 
 ## Commands
