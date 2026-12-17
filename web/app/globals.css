@@ -280,18 +280,6 @@ html.jmk-preloaded .jm-preloader {
   display: none;
 }
 
-/* ÔöÇÔöÇ Page transition overlay (cover sweep) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ */
-.jm-page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: #1a1a18;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
 /* ÔöÇÔöÇ SplitText line wrapper (used by Hero intro) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ */
 .ho-h1-line {
   overflow: hidden;

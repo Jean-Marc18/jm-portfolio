@@ -1,0 +1,215 @@
+/*
+ * Le carrousel entre les pages (spec 0002, DESIGN.md « page-transition »).
+ *
+ * La page qui part est la capture de toute la fenêtre (la racine). En trois
+ * temps sur 1,45 s : elle devient une carte à 80 % (0 à 24 %), glisse vers la
+ * gauche pendant que la vraie page suivante entre par la droite (24 à 72 %),
+ * puis la nouvelle carte reprend l'écran (72 à 100 %). La navigation est sortie
+ * de la capture : elle monte au départ et redescend à l'arrivée.
+ *
+ * Tout est conditionné au type `carrousel-avant`, que seul `PageLink` pose :
+ * aucune autre mise à jour n'anime quoi que ce soit.
+ */
+
+:root {
+  /* Le rayon voulu à l'écran, divisé par l'échelle de la carte. */
+  --vt-echelle: 0.8;
+  --vt-rayon: calc(var(--radius-card) / var(--vt-echelle));
+  --vt-ecart: var(--space-page-margin);
+}
+@media (max-width: 760px) {
+  :root {
+    --vt-rayon: calc(var(--radius-card-mobile) / var(--vt-echelle));
+  }
+}
+
+/* Le témoin qui déclenche la transition : un pixel invisible, hors du flux. */
+.vt-temoin {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+}
+::view-transition-group(.vt-temoin),
+::view-transition-old(.vt-temoin),
+::view-transition-new(.vt-temoin) {
+  animation: none;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+/* Autour des cartes : le fond noir du site, jamais un écran vide. */
+:root:active-view-transition-type(carrousel-avant)::view-transition {
+  background: var(--color-background);
+}
+
+:root:active-view-transition-type(carrousel-avant)::view-transition-group(root) {
+  animation: none;
+}
+
+:root:active-view-transition-type(carrousel-avant)::view-transition-old(root),
+:root:active-view-transition-type(carrousel-avant)::view-transition-new(root) {
+  transform-origin: 50% 50%;
+  overflow: clip;
+  mix-blend-mode: normal;
+  animation-duration: var(--motion-page-transition-duration);
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+:root:active-view-transition-type(carrousel-avant)::view-transition-old(root) {
+  animation-name: vt-carte-part;
+}
+:root:active-view-transition-type(carrousel-avant)::view-transition-new(root) {
+  animation-name: vt-carte-arrive;
+}
+
+@keyframes vt-carte-part {
+  0% {
+    transform: none;
+    border-radius: 0;
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  24% {
+    transform: scale(var(--vt-echelle));
+    border-radius: var(--vt-rayon);
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  72%,
+  100% {
+    transform: translateX(calc(-100% - var(--vt-ecart))) scale(var(--vt-echelle));
+    border-radius: var(--vt-rayon);
+  }
+}
+
+@keyframes vt-carte-arrive {
+  0%,
+  24% {
+    transform: translateX(calc(100% + var(--vt-ecart))) scale(var(--vt-echelle));
+    border-radius: var(--vt-rayon);
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  72% {
+    transform: scale(var(--vt-echelle));
+    border-radius: var(--vt-rayon);
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  100% {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+/* La navigation : elle monte pendant le recul, redescend pendant la reprise. */
+:root:active-view-transition-type(carrousel-avant)::view-transition-group(site-nav) {
+  animation: none;
+}
+:root:active-view-transition-type(carrousel-avant)::view-transition-old(site-nav),
+:root:active-view-transition-type(carrousel-avant)::view-transition-new(site-nav) {
+  animation-duration: var(--motion-page-transition-duration);
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+:root:active-view-transition-type(carrousel-avant)::view-transition-old(site-nav) {
+  animation-name: vt-nav-monte;
+}
+:root:active-view-transition-type(carrousel-avant)::view-transition-new(site-nav) {
+  animation-name: vt-nav-descend;
+}
+
+@keyframes vt-nav-monte {
+  0% {
+    transform: none;
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  24%,
+  100% {
+    transform: translateY(-150%);
+  }
+}
+
+@keyframes vt-nav-descend {
+  0%,
+  72% {
+    transform: translateY(-150%);
+    animation-timing-function: var(--motion-page-transition-easing);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Moins d'animation : un fondu enchaîné de 0,3 s, rien ne bouge ni ne rétrécit. */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    view-transition-name: none;
+  }
+  :root:active-view-transition-type(carrousel-avant)::view-transition-old(root),
+  :root:active-view-transition-type(carrousel-avant)::view-transition-new(root) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--motion-fade-easing);
+  }
+  :root:active-view-transition-type(carrousel-avant)::view-transition-old(root) {
+    animation-name: vt-fondu-sort;
+  }
+  :root:active-view-transition-type(carrousel-avant)::view-transition-new(root) {
+    animation-name: vt-fondu-entre;
+  }
+}
+
+@keyframes vt-fondu-sort {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fondu-entre {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Le titre qui reçoit le focus à l'arrivée : pas d'anneau pour un focus posé par le code. */
+main h1[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* La pastille cliquée, quand la page suivante tarde : elle reste retournée et pulse. */
+.flip-pill__attente {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.flip-pill:has(.flip-pill__attente[data-pending]) .flip-pill__front {
+  opacity: 0;
+  transform: translateY(-0.9em) rotateX(85deg);
+}
+.flip-pill:has(.flip-pill__attente[data-pending]) .flip-pill__back {
+  opacity: 1;
+  transform: none;
+  animation: vt-pastille-attente 900ms ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-pill:has(.flip-pill__attente[data-pending]) .flip-pill__back {
+    animation: none;
+  }
+}
+@keyframes vt-pastille-attente {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}

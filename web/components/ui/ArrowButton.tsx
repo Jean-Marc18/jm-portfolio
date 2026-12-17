@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
 import {
   forwardRef,
   type AnchorHTMLAttributes,
@@ -99,7 +99,7 @@ export const ArrowLink = forwardRef<HTMLAnchorElement, ArrowLinkProps>(
 
     if (isInternal(href)) {
       return (
-        <Link
+        <PageLink
           ref={ref}
           href={href}
           className={classes}
@@ -108,7 +108,7 @@ export const ArrowLink = forwardRef<HTMLAnchorElement, ArrowLinkProps>(
         >
           {icon ?? renderIcon(size)}
           {children}
-        </Link>
+        </PageLink>
       );
     }
 

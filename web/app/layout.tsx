@@ -6,10 +6,12 @@ import { Analytics } from "@vercel/analytics/next";
 import "./styles/tokens.css";
 import "./globals.css";
 import "./styles/frame.css";
+import "./styles/transition.css";
 import { Providers } from "./providers";
 import SiteBand from "@/components/layout/frame/SiteBand";
 import SiteFooter from "@/components/layout/frame/SiteFooter";
 import SiteNav from "@/components/layout/frame/SiteNav";
+import TransitionPilot from "@/components/layout/frame/TransitionPilot";
 import {
   LOCALE_COOKIE,
   detectLocaleFromAcceptLanguage,
@@ -18,7 +20,6 @@ import {
 import type { Locale } from "@/lib/i18n/dictionaries";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import RevealObserver from "@/components/common/Reveal";
-import PageTransition from "@/components/common/PageTransition";
 import Preloader from "@/components/common/Preloader";
 import { getProjects } from "@/lib/projects/getProjects";
 import { getSiteContent } from "@/lib/content/getSiteContent";
@@ -279,12 +280,14 @@ export default async function RootLayout({
         </a>
         <Providers initialLocale={initialLocale} projects={projects} content={content}>
           <Preloader />
-          {/* <PageTransition /> */}
           <SmoothScroll />
           <RevealObserver />
           {/* La navigation, fixe, passe en premier au clavier. La page est une pile
               de cartes sur le fond noir (DESIGN.md, « Layout ») : la bande, le
               contenu dans sa carte, le pied de page. */}
+          {/* Le pilote de la transition passe avant la page : ses effets de mise
+              en page s'exécutent avant ceux de la page qui arrive (spec 0002). */}
+          <TransitionPilot />
           <SiteNav />
           <div className="site-page">
             <SiteBand />

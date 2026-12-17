@@ -1,7 +1,7 @@
 # 0002. Transition de page en carrousel par les View Transitions
 
 **Date**: 2026-12-17
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 
@@ -25,13 +25,13 @@ Les contraintes qui pèsent : la page qui arrive doit être la vraie page, pas u
 **Acceptance criteria**:
 - **AC-1**: Un clic sur un lien interne vers une autre page joue le carrousel en 1,45 s et en trois temps. D'abord 0,35 s : l'écran visible rétrécit à 80 % et prend les coins arrondis de la carte. Puis 0,7 s : il part vers la gauche pendant que la nouvelle page, en carte de 80 %, entre par la droite. Enfin 0,4 s : la nouvelle carte reprend tout l'écran. Autour des cartes, on voit le fond noir du site ; jamais d'écran vide, de carte de couleur ni de clignotement.
 - **AC-2**: Ce qui recule est tout l'écran visible au moment du clic (bande, carte ou pied selon le défilement). La navigation n'en fait pas partie : elle monte au départ et redescend à l'arrivée.
-- **AC-3**: Le bouton retour du navigateur ramène la page précédente à sa position de défilement. Si le routeur permet d'animer le retour (essai de l'étape 1 du plan), il joue le carrousel inversé : la page précédente entre par la gauche, et le bouton suivant joue le carrousel de l'aller. Sinon, retour et suivant changent de page directement, sans contourner le routeur.
+- **AC-3**: Le bouton retour du navigateur ramène la page précédente à sa position de défilement, sans animation : l'essai de l'étape 1 a montré que Next 16.2 ne lance aucune transition sur `popstate`. (Texte d'origine : si le routeur permet d'animer le retour (essai de l'étape 1 du plan), il joue le carrousel inversé : la page précédente entre par la gauche, et le bouton suivant joue le carrousel de l'aller. Sinon, retour et suivant changent de page directement, sans contourner le routeur.)
 - **AC-4**: Une page qui arrive par un lien commence en haut.
 - **AC-5**: Si la page suivante n'est pas encore prête, l'ancienne reste affichée telle quelle. La pastille cliquée (nav ou pied) reste retournée et pulse doucement jusqu'au départ du carrousel.
 - **AC-6**: Avec `prefers-reduced-motion: reduce`, la transition est un fondu enchaîné de 0,3 s, sans déplacement ni changement de taille. La nav ne bouge pas et la pastille ne pulse pas.
 - **AC-7**: Un navigateur sans View Transitions change de page directement, sans animation, et les intros de la nouvelle page ne sont pas retardées.
 - **AC-8**: Après la transition, l'URL et le titre de l'onglet sont ceux de la nouvelle page. Le focus clavier est sur son titre principal (`h1`), et le lecteur d'écran annonce la nouvelle page.
-- **AC-9**: Les animations d'entrée de la nouvelle page attendent la fin du carrousel (ou du fondu) pour jouer en entier.
+- **AC-9**: Après un carrousel (ou le fondu), la nouvelle page arrive complète : ses animations d'entrée se posent dans leur état final sans jouer, pour que la carte qui glisse ne soit jamais vide. Elles jouent toujours au premier chargement et sans support ; les apparitions au défilement restent. (Révisé pendant le build, décision de l'engineer : la version « après le carrousel » faisait glisser une carte vide.)
 - **AC-10**: Pas de carrousel pour le changement de langue, une ancre dans la même page, un lien vers la page courante, un lien externe ou un téléchargement.
 - **AC-11**: Sur téléphone, le carrousel est le même, avec le rayon de carte mobile du cadre (1,6em).
 
@@ -79,7 +79,8 @@ Choix tranchés à la conception :
 
 - **Le retour arrière passe d'abord par un essai.** La documentation de React indique qu'une navigation par `popstate` n'est pas animée tant que le routeur n'utilise pas la Navigation API, et Next 16.2 passe par `popstate`. Un écouteur externe ne peut pas ajouter de type à la transition interne du routeur. L'étape 1 du plan le vérifie. Si l'animation est impossible, le retour change de page directement (décision de l'engineer) : on ne contourne pas le routeur, ce qui serait fragile et doublerait le balayage natif de Safari. Si l'animation est possible, le sens se lit par la Navigation API (`navigationType === "traverse"`, comparaison des index).
 - **Un composant `PageLink` remplace `next/link` partout.** Il pose `transitionTypes={["carrousel-avant"]}`. Sinon, il faudrait se souvenir du prop sur chaque lien, et un lien oublié perdrait le carrousel en silence.
-- **Le délai des intros se réserve en deux fois.** Au clic, un écouteur global en phase de capture pose une réserve de garde, pour que la nouvelle page ne lance rien avant le départ. Puis le `useLayoutEffect` de `TransitionPilot` sur `usePathname` (monté avant `main`, donc exécuté avant les effets des pages) remplace cette réserve par la durée réelle mesurée depuis ce moment : 1,45 s + 0,1 s, ou 0,3 s + 0,1 s en mouvement réduit, ou 0 sans support. Une réserve posée seulement au clic expirerait sur un réseau lent, et les intros joueraient sous le carrousel. `cover.ts` gagne donc un `setCover(durée)` qui remplace, à côté de `reserveCover` qui garde le maximum. Rien n'est réservé tant que le préchargeur est actif.
+- **Le déclencheur est un témoin, la racine garde son nom.** L'essai a montré que React ne lance une View Transition que si une frontière `<ViewTransition>` a une animation à jouer, et qu'il neutralise la capture de la fenêtre quand aucune frontière ne la touche, sauf si `html` porte déjà `view-transition-name` en style direct. `TransitionPilot` rend donc un témoin d'un pixel, réglé sur l'adresse (`key={pathname}`), animé seulement pour `carrousel-avant`, et pose `view-transition-name: root` en style direct sur `html`. Ce point dépend du comportement interne de React 19.3 : à revérifier à chaque montée de React.
+- **(Remplacé pendant le build, voir AC-9) Le délai des intros se réserve en deux fois.** Au clic, un écouteur global en phase de capture pose une réserve de garde, pour que la nouvelle page ne lance rien avant le départ. Puis le `useLayoutEffect` de `TransitionPilot` sur `usePathname` (monté avant `main`, donc exécuté avant les effets des pages) remplace cette réserve par la durée réelle mesurée depuis ce moment : 1,45 s + 0,1 s, ou 0,3 s + 0,1 s en mouvement réduit, ou 0 sans support. Une réserve posée seulement au clic expirerait sur un réseau lent, et les intros joueraient sous le carrousel. `cover.ts` gagne donc un `setCover(durée)` qui remplace, à côté de `reserveCover` qui garde le maximum. Rien n'est réservé tant que le préchargeur est actif.
 - **Le signal d'attente passe par `useLinkStatus`** (Next), dans `FlipPill`. Il ne s'allume que si la route n'était pas préchargée, donc il reste rare.
 
 ## Feature design
@@ -132,7 +133,7 @@ Choix tranchés à la conception :
 | Fond autour des cartes | noir | jeton `--color-background` sur `::view-transition` |
 | Fondu réduit | 0,3 s | `@media (prefers-reduced-motion: reduce)` dans `transition.css` |
 | Support | animer ou non | `typeof document.startViewTransition === "function"` |
-| Délai des intros | 1,55 s, 0,4 s ou 0 | support × `prefersReducedMotion()` (`lib/gsap.ts`), passé à `setCover` dans le `useLayoutEffect` de `TransitionPilot` ; réserve de garde au clic |
+| Intros sautées | pendant 1,55 s ou 0,4 s après l'arrivée | `marquerArrivee(durée)` dans le `useLayoutEffect` de `TransitionPilot` ; `introSautee()` lu par `useSplitIntro`, `Reveal` et la page Contact (`lib/animations/cover.ts`). Ligne d'origine, remplacée : | support × `prefersReducedMotion()` (`lib/gsap.ts`), passé à `setCover` dans le `useLayoutEffect` de `TransitionPilot` ; réserve de garde au clic |
 | Défilement pendant la transition | bloqué | `lenisInstance?.stop()` au départ, `start()` à `transition.finished` ; Lenis est nul sous mouvement réduit |
 | Pastille en attente | `pending` | `useLinkStatus()` dans `FlipPill` |
 | Position au retour | défilement restauré | restauration du navigateur et de Next ; Lenis resynchronisé (`lenisInstance.resize()`, puis `scrollTo` sur `window.scrollY` sans animation) |
@@ -199,5 +200,5 @@ Tracer Bullet : d'abord un essai sur le point incertain, puis un trajet complet 
 
 - [ ] Ajouter au `DESIGN.md` (prose du mouvement `page-transition`) les trois temps, les 80 % et le signal d'attente, une fois validés à l'écran.
 - [ ] Au `/sync` : consigner dans `AGENTS.md` la règle « un lien interne passe par `PageLink` ».
-- [ ] Résultat de l'essai de l'étape 1 (déclencheur de la racine, retour animé ou non) : à consigner ici.
+- [x] Résultat de l'essai de l'étape 1 : une enveloppe sans animation ne déclenche rien, React neutralise la racine sans nom en style direct, et le retour arrière (`popstate`) ne lance aucune transition. Le build suit ces trois constats.
 - [ ] Vérifier dans Safari et Firefox récents (les View Transitions entre documents du même site y sont arrivées plus tard que dans Chromium).

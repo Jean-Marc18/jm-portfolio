@@ -43,6 +43,8 @@
   --radius-media: 16px;
   --radius-tile: 28px;
   --radius-card: 40px;
+  /* La carte sous 760 px : 1,6em à 16 px, lisible hors de la carte (spec 0002). */
+  --radius-card-mobile: 25.6px;
   --radius-full: 9999px;
 
   /* Mouvement : « net » pour ce qui se déplace, ressort pour ce qui apparaît,

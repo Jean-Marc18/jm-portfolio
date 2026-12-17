@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@/components/ui/icons";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { useSiteContent } from "@/lib/content/SiteContentContext";
 import { useSplitIntro } from "@/lib/animations/useSplitIntro";
-import { getCoverRemainingDelay } from "@/lib/animations/cover";
+import { getCoverRemainingDelay, introSautee } from "@/lib/animations/cover";
 import { gsap, motion, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { useRef, useState, type FormEvent } from "react";
 
@@ -89,6 +89,11 @@ export default function ContactPage() {
       if (!root) return;
       const targets = root.querySelectorAll<HTMLElement>("[data-ct-reveal]");
       if (targets.length === 0) return;
+      // Arrivée par le carrousel : le formulaire est déjà en place.
+      if (introSautee()) {
+        gsap.set(targets, { autoAlpha: 1, y: 0 });
+        return;
+      }
 
       const coverDelay = getCoverRemainingDelay();
       gsap.set(targets, { autoAlpha: 0, y: 24 });

@@ -9,7 +9,7 @@ import { pick } from "@/lib/content/localize";
 import type { CaseStudy } from "@/lib/case-studies/types";
 import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
 import Image from "next/image";
 import { useMemo, useRef } from "react";
 
@@ -102,7 +102,7 @@ export default function CaseStudyView({
   return (
     <>
       <div className="pj-back">
-        <Link
+        <PageLink
           href="/travaux"
           className="pf-link"
           style={{
@@ -114,7 +114,7 @@ export default function CaseStudyView({
         >
           <BackIcon />
           {t.projectPage.back}
-        </Link>
+        </PageLink>
       </div>
 
       <section className="pj-hero" ref={heroRef}>
@@ -419,7 +419,7 @@ export default function CaseStudyView({
         </div>
 
         {next && (
-          <Link
+          <PageLink
             {...nextLinkProps}
             style={{ textDecoration: "none", color: "inherit", display: "block" }}
             className="pf-reveal"
@@ -467,7 +467,7 @@ export default function CaseStudyView({
                 </span>
               </div>
             </div>
-          </Link>
+          </PageLink>
         )}
       </section>
     </>

@@ -8,7 +8,7 @@ import {
   prefersReducedMotion,
   useGSAP,
 } from "@/lib/gsap";
-import { getCoverRemainingDelay } from "./cover";
+import { getCoverRemainingDelay, introSautee } from "./cover";
 
 export type SplitIntroOptions = {
   titleSelector: string;
@@ -44,7 +44,8 @@ export const useSplitIntro = (
         .map((s) => root.querySelector<HTMLElement>(s))
         .filter((el): el is HTMLElement => el !== null);
 
-      if (prefersReducedMotion()) {
+      // Moins d'animation, ou une page arrivée par le carrousel : déjà en place.
+      if (prefersReducedMotion() || introSautee()) {
         gsap.set([titleEl, ...followupEls], { autoAlpha: 1, y: 0 });
         return;
       }

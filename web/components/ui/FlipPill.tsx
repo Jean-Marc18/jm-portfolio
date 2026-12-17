@@ -1,4 +1,5 @@
-import Link from "next/link";
+import PageLink from "./PageLink";
+import PillAttente from "./PillAttente";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Les couleurs d'accent de DESIGN.md, pour la face cachée d'une pastille. */
@@ -78,14 +79,15 @@ const FlipPill = ({
   }
 
   return (
-    <Link
+    <PageLink
       className={classes}
       style={style}
       href={href}
       aria-current={current ? "page" : undefined}
     >
       {faces}
-    </Link>
+      <PillAttente />
+    </PageLink>
   );
 };
 

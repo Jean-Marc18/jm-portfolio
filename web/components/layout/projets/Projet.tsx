@@ -10,7 +10,7 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 import Image from "next/image";
-import Link from "next/link";
+import PageLink from "@/components/ui/PageLink";
 import { useRef } from "react";
 
 const Projet = () => {
@@ -95,7 +95,7 @@ const Projet = () => {
                 rel: "noopener noreferrer" as const,
               };
           return (
-            <Link
+            <PageLink
               key={p.slug + i}
               {...linkProps}
               style={{ textDecoration: "none", color: "inherit" }}
@@ -186,7 +186,7 @@ const Projet = () => {
                   <TagList items={p.stack} max={5} />
                 </div>
               </Card>
-            </Link>
+            </PageLink>
           );
         })}
       </div>
