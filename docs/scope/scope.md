@@ -48,7 +48,7 @@ Les valeurs de `DESIGN.md` deviennent les seules du code : couleurs, tailles, es
 - [x] Design it (spec): `/architect tokens, polices et contrôle des couleurs`
 - [ ] Build it: `/develop tokens, polices et contrôle des couleurs`
   - [x] Contrôle du kit et General Sans téléchargée au build, vérifiée par empreinte (AC-4, AC-6)
-  - [ ] Archivo et General Sans chargées depuis le site, `themeColor` à la palette (AC-3, AC-7)
+  - [x] Archivo et General Sans chargées depuis le site, `themeColor` à la palette (AC-3, AC-7)
   - [ ] `tokens.css`, thème Tailwind et classes `type-*` (AC-1, AC-2, AC-3)
   - [ ] `palette.ts` et gabarit du courriel, puis comparaison des six pages avant et après (AC-5, AC-6, AC-7)
 - [ ] Verify it: `/check verify tokens, polices et contrôle des couleurs`

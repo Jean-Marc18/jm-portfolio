@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, Geist, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
+import "./styles/tokens.css";
 import "./globals.css";
 import { Providers } from "./providers";
 import Header from "@/components/layout/header/Header";
@@ -34,6 +36,28 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
+});
+
+// Polices de la direction (DESIGN.md, spec 0001). Archivo porte les titres, à la largeur
+// 62 % de son axe wdth : les métriques d'Arial ne peuvent pas l'imiter, d'où un repli
+// condensé (fontFamily.display) plutôt qu'un ajustement automatique.
+const archivo = Archivo({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+// General Sans est téléchargée avant chaque build par scripts/polices.mjs : sa licence
+// interdit de la versionner dans ce dépôt public.
+const generalSans = localFont({
+  src: "./fonts/fontshare/GeneralSans-Variable.woff2",
+  weight: "200 700",
+  variable: "--font-general-sans",
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const SITE_URL = "https://jmk-portfolio.vercel.app";
@@ -135,10 +159,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F5F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#13110E" },
-  ],
+  // Token `background` de DESIGN.md.
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -223,7 +245,7 @@ export default async function RootLayout({
   return (
     <html
       lang={initialLocale}
-      className={`${geist.variable} ${plusJakarta.variable} antialiased`}
+      className={`${geist.variable} ${plusJakarta.variable} ${archivo.variable} ${generalSans.variable} antialiased`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
