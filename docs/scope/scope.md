@@ -16,7 +16,7 @@ La migration part de la branche de la direction (`feat/direction`) : une seule p
 | A | Site bilingue (six pages) | Existant | existing |
 | B | Contenu géré dans Sanity | Existant | existing |
 | C | Formulaire de contact | Existant | existing |
-| 1 | Tokens, polices et contrôle des couleurs | Foundation | planned |
+| 1 | Tokens, polices et contrôle des couleurs | Foundation | in-progress |
 | 2 | Retrait du mode sombre | Foundation | planned |
 | 3 | Mouvement de base | Foundation | planned |
 | 4 | Cadre des pages : navigation, bande, pied de page | Foundation | planned |
@@ -42,10 +42,17 @@ Envoi du message par courriel (`web/app/api/contact/`, `web/emails/`). Son gabar
 
 ## Foundations
 
-### 1. Tokens, polices et contrôle des couleurs · needs a decision
+### 1. Tokens, polices et contrôle des couleurs · in-progress
 Les valeurs de `DESIGN.md` deviennent les seules du code : couleurs, tailles, espacements, rayons et courbes, servis au CSS et à Tailwind ; les polices Archivo et General Sans remplacent les anciennes. On recopie d'abord le `design.mjs` du kit, qui ne lit plus `docs/design/`.
 **Done when:** chaque token de `DESIGN.md` a un nom dans le code et un seul ; les deux polices se chargent sans décalage visible et avec une licence vérifiée ; le gabarit du courriel de contact n'utilise que la palette ; `design.mjs` ne signale plus que ce que les pages restantes doivent migrer.
-- [ ] Design it (spec): `/architect tokens, polices et contrôle des couleurs`
+- [x] Design it (spec): `/architect tokens, polices et contrôle des couleurs`
+- [ ] Build it: `/develop tokens, polices et contrôle des couleurs`
+  - [ ] Contrôle du kit et General Sans téléchargée au build, vérifiée par empreinte (AC-4, AC-6)
+  - [ ] Archivo et General Sans chargées depuis le site, `themeColor` à la palette (AC-3, AC-7)
+  - [ ] `tokens.css`, thème Tailwind et classes `type-*` (AC-1, AC-2, AC-3)
+  - [ ] `palette.ts` et gabarit du courriel, puis comparaison des six pages avant et après (AC-5, AC-6, AC-7)
+- [ ] Verify it: `/check verify tokens, polices et contrôle des couleurs`
+Spec : [0001](../specs/0001-tokens-polices-controle-couleurs.md)
 
 ### 2. Retrait du mode sombre
 `DESIGN.md` ne déclare qu'un thème : le bouton de thème, `next-themes` et les variantes sombres partent.
