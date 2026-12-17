@@ -78,6 +78,26 @@ typography:
     fontWeight: 600
     lineHeight: 1
     letterSpacing: 0.02em
+  # Les boutons de 52 px (pied de page, haut de l'accueil) : action, un cran plus grand.
+  action-lg:
+    fontFamily: General Sans
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0.02em
+  # Les pastilles de navigation sous 760 px.
+  action-sm:
+    fontFamily: General Sans
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0.02em
+  # Les liens du pied de page.
+  small:
+    fontFamily: General Sans
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: General Sans
     fontSize: 11px
@@ -120,6 +140,16 @@ motion:
     duration: 850ms
     delay: 0ms
     timingFunction: cubic-bezier(0.34, 1.56, 0.64, 1)
+  # Le fondu d'une face de pastille pendant qu'elle bascule.
+  fade:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0, 0, 0.58, 1)
+  # Le tour entier du logo et du rond de langue au survol.
+  spin:
+    duration: 1000ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.34, 1.56, 0.64, 1)
   page-transition:
     duration: 1450ms
     delay: 0ms
@@ -157,14 +187,14 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.action}"
+    typography: "{typography.action-lg}"
     rounded: "{rounded.full}"
     padding: 26px
     height: 52px
   button:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
-    typography: "{typography.action}"
+    typography: "{typography.action-lg}"
     rounded: "{rounded.full}"
     padding: 26px
     height: 52px
@@ -172,6 +202,12 @@ components:
     backgroundColor: "{colors.primary}"
     rounded: "{rounded.full}"
     size: 46px
+  # Les ronds de la navigation : la langue, et le « + » sous 520 px.
+  nav-round:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.full}"
+    size: 40px
   project-line:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
@@ -217,7 +253,7 @@ components:
   footer-link:
     backgroundColor: "{colors.background}"
     textColor: "{colors.on-background-muted}"
-    typography: "{typography.body}"
+    typography: "{typography.small}"
   chip:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
@@ -248,21 +284,23 @@ Le portfolio d'un développeur qui construit des produits complets en dirigeant 
 
 Pas de mode sombre : le noir est déjà le fond de page, et les cartes restent claires.
 
+Seule couleur hors palette : les drapeaux du rond de langue, aux couleurs officielles de leur pays. Elles ne servent à rien d'autre.
+
 ## Typography
 
 - **Archivo** (Google Fonts, OFL), en capitales, largeur 62 % (`font-stretch: 62%`), graisse 900, interlignage serré (0,8 à 0,86) : tous les titres. Elle remplace Lateral, la police de Slush, payante. L'italique sert aux titres qu'on veut en mouvement (la méthode, les cartes de faits, les tuiles du pied de page, le projet suivant).
 - **General Sans** (Fontshare, licence ITF FFL), de 400 à 700 : le texte, les pastilles, les étiquettes. Elle remplace Aeonik Pro, payante.
 - Les tailles de l'en-tête sont les maximums ; chaque titre suit la largeur de l'écran entre un minimum et ce maximum (`clamp()`) : `display` de 64 à 290 px pour le nom (jusqu'à 330 px pour le titre d'une page projet), `title-xl` de 54 à 150 px, `project-name` de 44 à 124 px, `title` de 48 à 104 px, `stat` de 38 à 72 px, `lede` de 22 à 34 px. Le corps reste à 18 px (19 px dans le récit d'une page projet).
-- `action` et `label` s'écrivent en capitales.
+- `action`, `action-lg`, `action-sm` et `label` s'écrivent en capitales. `action-lg` sert aux boutons de 52 px, `action-sm` aux pastilles de navigation sous 760 px, `small` aux liens du pied de page.
 
 ## Layout
 
 - La page est une pile de cartes, chacune à 12 px des bords de l'écran et de sa voisine, sur le fond noir. Une bande lavande de 30 px défile tout en haut.
 - Le contenu d'une carte tient dans 1320 px, centré, avec des marges intérieures de 20 à 64 px sur les côtés et de 64 à 140 px en haut et en bas.
 - Le texte courant ne dépasse pas 34 caractères dans les résumés et reste sous 70 dans le récit.
-- La navigation est fixe : le rond du logo à gauche, les pastilles à droite, à 24 px du bord haut et des bords latéraux de la première carte (16 px sous 760 px).
+- La navigation est fixe : le rond du logo à gauche, les pastilles à droite, puis le rond de langue et Contact, à 24 px du bord haut et des bords latéraux de la première carte (16 px sous 760 px). Les pastilles gardent 40 px de haut à toutes les largeurs.
 - Les projets se listent en lignes sur toute la largeur de la carte blanche : nom, phrase, année ; un filet noir de 2 px entre deux lignes.
-- Points de rupture : 960 px (les cartes de faits passent de quatre à deux colonnes), 760 px (les lignes de projets passent la phrase sous le nom, les rayons de carte tombent à 1,6em), 520 px (les cartes de faits sur une colonne, la navigation ne garde que Travaux et Contact). Lisible dès 320 px.
+- Points de rupture : 960 px (les cartes de faits passent de quatre à deux colonnes), 760 px (les lignes de projets passent la phrase sous le nom, les rayons de carte tombent à 1,6em), 520 px (les cartes de faits sur une colonne ; la navigation garde le rond « + », le rond de langue et Contact, et le « + » fait entrer Travaux, Services et À propos par la droite, sur une seconde ligne). Lisible dès 320 px.
 
 ## Elevation & Depth
 
@@ -280,9 +318,10 @@ Une seule ombre, dure et noire, décalée vers le bas à droite sans flou : `8px
 GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défilement doux. Trois courbes : `default` (« net », `cubic-bezier(0.65, 0.05, 0, 1)`) pour ce qui se déplace, le ressort de `flip` et `enter` pour ce qui apparaît, et « vif » (`cubic-bezier(0.2, 0.9, 0.2, 1)`) pour les survols, qui doivent répondre tout de suite. Le ressort exact, celui du code, dépasse d'environ 14 % puis se pose ; en CSS : `linear(0, 0.5737 7.6%, 0.8382 11.87%, 0.9463 14.19%, 1.0292 16.54%, 1.0886 18.97%, 1.1258 21.53%, 1.137 22.97%, 1.1424 24.48%, 1.1423 26.1%, 1.1366 27.86%, 1.1165 31.01%, 1.0507 38.62%, 1.0219 42.57%, 0.9995 46.99%, 0.9872 51.63%, 0.9842 58.77%, 1.0011 81.26%, 1)`. Le `cubic-bezier` de l'en-tête n'en est qu'une approximation, faute de mieux dans le format.
 
 - **Chargement** : les lettres du nom roulent comme une machine à sous ; l'accroche et les boutons montent de 3em ; la navigation tombe du haut. Sur une page projet, les lettres du titre glissent une à une en partant de la dernière.
-- **Survol des pastilles** (`flip`) : la face blanche bascule en 3D vers le haut, la face de couleur monte avec le ressort. La page en cours garde sa face de couleur. Le rond du logo fait un tour entier.
+- **Survol des pastilles** (`flip`, le fondu des faces en `fade`) : la face blanche bascule en 3D vers le haut, la face de couleur monte avec le ressort. La page en cours garde sa face de couleur, son libellé souligné pour se reconnaître sans la couleur. Le rond du logo et celui de la langue font un tour entier (`spin`).
+- **Menu « + »** (sous 520 px) : au toucher, Travaux, Services et À propos entrent par la droite avec le ressort, l'un après l'autre à 30 ms d'écart, en partant du dernier ; le « + » tourne d'un quart de tour et devient « − ». Échap, un toucher ailleurs ou un changement de page le referment.
 - **Survol d'une ligne de projet** (`fill`) : la ligne se remplit de la couleur du projet depuis le bas en 0,25 s, sur toute sa hauteur, filets du haut et du bas compris, sans arrondi ; la capture du projet sort au-dessus de la ligne avec le ressort, puis suit le curseur à l'horizontale. Pas de capture sur un écran tactile.
-- **Défilement** : la navigation escamote ses pastilles en descendant (le logo et Contact restent) et les rend en remontant ; les titres arrivent ligne par ligne en pivotant ; les lignes de projets arrivent l'une après l'autre ; la bande du haut et les tuiles du pied de page changent de sens avec le défilement.
+- **Défilement** : la navigation escamote ses pastilles en descendant (le logo et Contact restent) et les rend en remontant, l'une après l'autre à 30 ms d'écart, ou dès que l'une reçoit le focus du clavier ; les titres arrivent ligne par ligne en pivotant ; les lignes de projets arrivent l'une après l'autre ; la bande du haut et les tuiles du pied de page changent de sens avec le défilement. Un bouton au bord droit de la bande arrête et relance les deux.
 - **Transition de page** (`page-transition`, 1,45 s) : la page devient une carte et recule ; la page suivante, la vraie, arrive par la droite dans le carrousel pendant que l'autre sort à gauche, puis reprend tout l'écran. Rien ne s'intercale entre les deux : ni carte de couleur, ni écran noir. La navigation remonte au départ et tombe à l'arrivée ; ce qui était déjà à l'écran dans la carte ne se rejoue pas. La page suivante se charge dès le survol du lien, pour être prête au clic.
 - **Moins d'animation** (`prefers-reduced-motion: reduce`) : plus de défilement doux, aucune bascule ni apparition, tout est visible d'emblée ; la transition de page devient un fondu de 0,3 s.
 
@@ -296,15 +335,16 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 ## Components
 
 - **Carte** (`card`, `card-tint`) : un bloc de page, blanc ou bleu pâle ; ou couleur franche pour une carte de projet (le grand visuel vert de Maedow, le projet suivant en lavande).
-- **Bande** (`band`) : le texte « Disponible pour de nouveaux projets » qui défile en haut, en lavande.
-- **Pastille de navigation** (`nav-pill`, `nav-pill-face`) : deux faces empilées, blanche devant, de couleur derrière ; Contact en noir avec une face lavande. Focus visible : la face de couleur, comme au survol.
+- **Bande** (`band`) : le texte de disponibilité (réglages du Studio) qui défile en haut, en lavande, avec son bouton pause au bord droit.
+- **Pastille de navigation** (`nav-pill`, `nav-pill-face`) : deux faces empilées, blanche devant, de couleur derrière ; Contact en noir avec une face lavande. Focus visible : la face de couleur, comme au survol, et un contour violet de 3 px.
+- **Ronds de navigation** (`nav-round`) : 40 px, contour noir de 2 px. Le rond de langue porte le drapeau de l'autre langue (britannique sur la page française, français sur la page anglaise) ; le « + » n'apparaît que sous 520 px.
 - **Boutons** (`button`, `button-primary`) : la même bascule que les pastilles, en 52 px de haut.
 - **Logo** (`logo`) : la photo de Jean-Marc, en noir et blanc, dans un rond de 46 px (40 px en mobile), cernée d'un contour noir de 2 px, recadrée sur le visage. Le noir de `primary` ne se voit que le temps qu'elle charge.
 - **Ligne de projet** (`project-line`, `project-line-hover`, `project-summary`, `project-preview`) : nom, phrase en `text-muted`, année ; au survol ou au focus, la couleur du projet et sa capture.
 - **Carte de fait** (`fact-card`, `fact-card-orange`, `fact-card-violet`) : un chiffre ou un mot en `stat`, une phrase en bas, sur une couleur franche.
 - **Puce** (`chip`) : rôle, année, technologies d'un projet, contour noir ; la puce d'état (« Beta gratuite ») prend la couleur du projet.
 - **Filet** (`divider`) : 2 px noirs entre deux lignes de projets.
-- **Pied de page** (`footer`, `footer-link`) : sur le fond noir, « Un produit à construire ? », deux boutons, les liens, puis le nom en tuiles de couleur qui défilent.
+- **Pied de page** (`footer`, `footer-link`) : sur le fond noir, le titre d'appel (réglages du Studio), deux boutons, les liens soulignés, puis le nom en tuiles de couleur qui défilent.
 
 ## Do's and Don'ts
 
@@ -316,6 +356,8 @@ GSAP 3.15.1 (ScrollTrigger, SplitText, CustomEase) et Lenis 1.3.31 pour le défi
 - **À faire** : une accroche qui se comprend à la première lecture. <!-- Jean-Marc, 17/12/2026, tour 5 : « Je dirige les agents, vos apps tiennent. Pour moi, ça n'a pas de sens ». --> Raison de Jean-Marc : sinon, elle n'a pas de sens pour qui la lit.
 - **À faire** : donner du jeu à la navigation dans la carte qui la porte, jamais collée à son bord. <!-- Jean-Marc, 17/12/2026, tour 4 : « Sépare la navbar du haut du site parce que j'ai l'impression que c'est un peu trop collé ». --> Raison de Jean-Marc : collée, elle paraît à l'étroit.
 - **À faire** : écrire chaque texte avec Jean-Marc pour sujet, celui qui dirige les agents. <!-- Jean-Marc, 17/12/2026 : « le texte fait comme si ce sont les agents qui font mon travail et non le fait que je les orchestre afin d'avoir des apps de qualité et solides ». --> Raison de Jean-Marc : c'est lui qui conduit, la qualité et la solidité viennent de son orchestration.
+- **À faire** : sous 520 px, un rond « + » qui fait entrer les pastilles, comme sur Slush. <!-- Jean-Marc, 17/12/2026, construction de la feature 4 : « Le cercle avec le + comme sur le site d'inspiration ». --> Choix de Jean-Marc, raison non donnée.
+- **À faire** : la langue suit d'abord celle du navigateur, puis se change d'un rond au drapeau dans la navigation. <!-- Jean-Marc, 17/12/2026, construction de la feature 4 : « Traduction automatique en fonction de la langue du navigateur » ; « Ne fais pas le switcher de langue de cette façon » (des mots dans le pied) ; choix « Dans la navigation » ; « Tu peux mettre des flag ». --> Choix de Jean-Marc, raison non donnée.
 - **À éviter** : une photo de Jean-Marc en grand sur l'accueil ; elle n'y paraît qu'en logo. <!-- Jean-Marc, 17/12/2026 : « Mais sans ma photo » ; tour 6 : « pour le logo, au lieu de mettre jmk la même photo ». --> Choix de Jean-Marc, raison non donnée ; ailleurs sur le site, à lui demander.
 - **À éviter** : des captures de projets en décor dans le haut de l'accueil. Seuls des objets 3D ou du même genre y auraient leur place. <!-- Jean-Marc, 17/12/2026, tour 3 : « si tu n'as pas objets 3D ou du genre retire les carrés d'images de projets ». --> Choix de Jean-Marc, raison non donnée.
 - **À éviter** : le crème et l'orange. <!-- Jean-Marc, 16/12/2026 : « cette couleur-là propre à Claude que je n'aime pas. L'orange et la couleur crème là. » --> L'orange franc `#FB4903` reste, en aplat, pour un projet et une carte de fait : ce n'est ni un accent unique ni posé sur du crème.
