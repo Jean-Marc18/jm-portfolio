@@ -14,12 +14,20 @@ export const PROJECTS_QUERY = defineQuery(`
     "description": { "fr": description[language == "fr"][0].value, "en": description[language == "en"][0].value },
     "role": { "fr": role[language == "fr"][0].value, "en": role[language == "en"][0].value },
     coverImage { asset, alt, hotspot, crop },
-    hasCaseStudy
+    hasCaseStudy,
+    color
   }
 `);
 
 export const SITE_CONTENT_QUERY = defineQuery(`{
     "settings": *[_id == "siteSettings"][0]{
+      heroName,
+      "heroTagline": { "fr": heroTagline[language == "fr"][0].value, "en": heroTagline[language == "en"][0].value },
+      "projectsIntro": { "fr": projectsIntro[language == "fr"][0].value, "en": projectsIntro[language == "en"][0].value },
+      "methodTitle": { "fr": methodTitle[language == "fr"][0].value, "en": methodTitle[language == "en"][0].value },
+      "methodHighlight": { "fr": methodHighlight[language == "fr"][0].value, "en": methodHighlight[language == "en"][0].value },
+      "methodText": { "fr": methodText[language == "fr"][0].value, "en": methodText[language == "en"][0].value },
+      "methodLinks": methodLinks[]{ "label": { "fr": label[language == "fr"][0].value, "en": label[language == "en"][0].value }, url },
       "availabilityHeadline": { "fr": availabilityHeadline[language == "fr"][0].value, "en": availabilityHeadline[language == "en"][0].value },
       "availabilityShort": { "fr": availabilityShort[language == "fr"][0].value, "en": availabilityShort[language == "en"][0].value },
       "availabilityDetail": { "fr": availabilityDetail[language == "fr"][0].value, "en": availabilityDetail[language == "en"][0].value },

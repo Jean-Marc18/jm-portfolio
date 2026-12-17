@@ -21,6 +21,23 @@ const [sectorEn, locationEn, contextEn] = en.about.roleCtx.split(" · ");
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   settings: {
+    // L'accueil : les textes de la maquette validée (docs/design/directions/e-da-slush/accueil.html).
+    heroName: "Jean-Marc Koffi",
+    heroTagline: both(
+      "Je construis vos applications avec des agents IA, et je m’en porte garant.",
+      "I build your applications with AI agents, and I stand behind them.",
+    ),
+    projectsIntro: both("Ce que j’ai construit.", "What I’ve built."),
+    methodTitle: both("Ma méthode, en", "My method is"),
+    methodHighlight: both("open source", "open source"),
+    methodText: both(
+      "Maedow Flow\u00a0: un workflow pour construire des applications solides avec des agents IA, du premier prompt à la production. Maedow Arch\u00a0: un standard d’architecture modulaire pour TypeScript, React et Next.js.",
+      "Maedow Flow: a workflow for building solid applications with AI agents, from the first prompt to production. Maedow Arch: a modular architecture standard for TypeScript, React and Next.js.",
+    ),
+    methodLinks: [
+      { label: both("Lire Maedow Flow", "Read Maedow Flow"), url: "https://maedow-flow.vercel.app" },
+      { label: both("Lire Maedow Arch", "Read Maedow Arch"), url: "https://maedow-arch-docs.vercel.app" },
+    ],
     availabilityHeadline: both(fr.nav.available, en.nav.available),
     availabilityShort: both(fr.contact.status, en.contact.status),
     availabilityDetail: both(fr.aboutPage.avail, en.aboutPage.avail),

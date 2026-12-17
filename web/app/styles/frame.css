@@ -22,6 +22,42 @@
   padding-top: var(--nav-space);
 }
 
+/* Une page migrée est une pile de cartes (la maquette, « .carte ») : la carte de
+   page s'efface et chaque section porte la sienne. La navigation flotte au-dessus
+   de la première, qui lui laisse la place dans sa propre marge. */
+.site-card:has(> .page-cartes) {
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  margin-bottom: 0;
+  padding-top: 0;
+}
+.page-carte {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-page-margin);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-general-sans), Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.page-carte--tint {
+  background: var(--color-surface-tint);
+}
+.page-dedans {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 140px) clamp(20px, 4vw, 64px);
+}
+.page-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
 /* ── La bande du haut ── */
 .site-band {
   position: relative;
@@ -359,6 +395,9 @@
   .site-card {
     --nav-space: calc(2 * var(--space-md) + 40px);
     border-radius: 1.6em;
+  }
+  .page-carte {
+    border-radius: var(--radius-card-mobile);
   }
   .site-nav {
     padding: var(--space-md) calc(var(--space-page-margin) + var(--space-md));

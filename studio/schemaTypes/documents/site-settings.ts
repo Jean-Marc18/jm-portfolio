@@ -8,11 +8,70 @@ export const siteSettings = defineType({
   icon: CogIcon,
   groups: [
     {name: 'availability', title: 'Disponibilité', default: true},
+    {name: 'home', title: 'Accueil'},
     {name: 'contact', title: 'Contact'},
     {name: 'stats', title: 'Chiffres & stack'},
     {name: 'seo', title: 'SEO'},
   ],
   fields: [
+    defineField({
+      name: 'heroName',
+      title: 'Nom du héros',
+      type: 'string',
+      group: 'home',
+      description: 'Le grand titre de l’accueil ; un mot par ligne à l’écran.',
+    }),
+    defineField({
+      name: 'heroTagline',
+      title: 'Accroche',
+      type: 'internationalizedArrayString',
+      group: 'home',
+    }),
+    defineField({
+      name: 'projectsIntro',
+      title: 'Intro des projets',
+      type: 'internationalizedArrayString',
+      group: 'home',
+      description: 'Par exemple « Ce que j’ai construit. »',
+    }),
+    defineField({
+      name: 'methodTitle',
+      title: 'Titre de la méthode',
+      type: 'internationalizedArrayString',
+      group: 'home',
+      description: 'Par exemple « Ma méthode, en » ; la suite va dans la pastille.',
+    }),
+    defineField({
+      name: 'methodHighlight',
+      title: 'Mot en pastille',
+      type: 'internationalizedArrayString',
+      group: 'home',
+      description: 'Par exemple « open source ».',
+    }),
+    defineField({
+      name: 'methodText',
+      title: 'Texte de la méthode',
+      type: 'internationalizedArrayText',
+      group: 'home',
+    }),
+    defineField({
+      name: 'methodLinks',
+      title: 'Liens de la méthode',
+      type: 'array',
+      group: 'home',
+      validation: (rule) => rule.max(2),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'methodLink',
+          fields: [
+            defineField({name: 'label', title: 'Libellé', type: 'internationalizedArrayString', validation: (rule) => rule.required()}),
+            defineField({name: 'url', title: 'Adresse', type: 'url', validation: (rule) => rule.required().uri({scheme: ['https']})}),
+          ],
+          preview: {select: {title: 'url'}},
+        }),
+      ],
+    }),
     defineField({
       name: 'availabilityHeadline',
       title: 'Disponibilité (en-tête)',

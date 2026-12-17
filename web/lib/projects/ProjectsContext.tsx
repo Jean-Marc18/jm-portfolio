@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { caseStudyHref, projectsFromDictionary } from "./fallback";
 import { pick } from "@/lib/content/localize";
-import type { CmsProject, ProjectItem } from "./types";
+import { projectColor, type CmsProject, type ProjectItem } from "./types";
 
 const ProjectsContext = createContext<CmsProject[] | null>(null);
 
@@ -26,7 +26,7 @@ export const useProjects = (): ProjectItem[] => {
 
   return useMemo(() => {
     if (!cms?.length) return projectsFromDictionary(t);
-    return cms.map((p) => ({
+    return cms.map((p, i) => ({
       slug: p.slug,
       name: p.name,
       shortName: p.shortName,
@@ -39,6 +39,7 @@ export const useProjects = (): ProjectItem[] => {
       role: pick(p.role, locale) || undefined,
       cover: p.cover ?? undefined,
       caseStudyHref: caseStudyHref(p.slug, p.hasCaseStudy),
+      color: projectColor(p.color, i),
     }));
   }, [cms, t, locale]);
 };

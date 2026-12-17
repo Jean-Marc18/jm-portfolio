@@ -32,6 +32,7 @@ export async function getProjects(): Promise<CmsProject[] | null> {
       description: doc.description,
       role: doc.role,
       hasCaseStudy: doc.hasCaseStudy,
+      color: doc.color,
       cover: doc.coverImage?.asset
         ? {
             src: urlFor(doc.coverImage).width(1600).fit("max").auto("format").url(),

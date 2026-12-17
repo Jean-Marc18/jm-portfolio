@@ -28,6 +28,15 @@ export async function getSiteContent(): Promise<
       projectCount: data.projectCount,
       settings: s
         ? {
+            heroName: s.heroName ?? undefined,
+            heroTagline: loc(s.heroTagline),
+            projectsIntro: loc(s.projectsIntro),
+            methodTitle: loc(s.methodTitle),
+            methodHighlight: loc(s.methodHighlight),
+            methodText: loc(s.methodText),
+            methodLinks: list(s.methodLinks).flatMap((l) =>
+              l.url && (l.label?.fr || l.label?.en) ? [{ label: loc(l.label), url: l.url }] : [],
+            ),
             availabilityHeadline: loc(s.availabilityHeadline),
             availabilityShort: loc(s.availabilityShort),
             availabilityDetail: loc(s.availabilityDetail),

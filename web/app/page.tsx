@@ -1,21 +1,17 @@
-import RevealObserver from "@/components/common/Reveal";
-import About from "@/components/layout/about/About";
-import Contact from "@/components/layout/contact/Contact";
-import Hero from "@/components/layout/hero/Hero";
-import Projet from "@/components/layout/projets/Projet";
-import Services from "@/components/layout/services/Services";
-import StackStrip from "@/components/layout/stack/StackStrip";
+import "./styles/accueil.css";
+import FaitsAccueil from "@/components/layout/accueil/FaitsAccueil";
+import HerosAccueil from "@/components/layout/accueil/HerosAccueil";
+import ListeProjets from "@/components/layout/accueil/ListeProjets";
+import MethodeAccueil from "@/components/layout/accueil/MethodeAccueil";
 
+/** L'accueil (spec 0003) : une pile de cartes, reprise de la maquette validée. */
 export default function Home() {
   return (
-    <>
-      <RevealObserver />
-      <Hero />
-      <StackStrip />
-      <Services />
-      <Projet />
-      <About />
-      <Contact />
-    </>
+    <div className="page-cartes">
+      <HerosAccueil />
+      <ListeProjets />
+      <MethodeAccueil />
+      <FaitsAccueil />
+    </div>
   );
 }
